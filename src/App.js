@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from "react";
 
-const D='#141314',BG='#FCF9F5',TX='#141314',MU='#7A7069',BO='rgba(20,19,20,0.12)';
+const D='#252630',BG='#FBF8F6',TX='#252630',MU='#625D59',BO='rgba(37,38,48,0.12)';
 const FORMSPREE='https://formspree.io/f/xgoqqepp';
 
 const BP_META = {
-  quote:        { name:'Quote Blueprint',        color:'#3041F0', cta:'Get a Free Quote',     industry:'local service businesses' },
-  consultation: { name:'Consultation Blueprint', color:'#3041F0', cta:'Book a Call',           industry:'coaches, consultants, therapists, advisors' },
-  booking:      { name:'Booking Blueprint',      color:'#3041F0', cta:'Book an Appointment',  industry:'salons, spas, appointment-based businesses' },
-  inquiry:      { name:'Inquiry Blueprint',      color:'#3041F0', cta:'Start Your Inquiry',   industry:'photographers, event vendors, creative businesses' },
-  shop:         { name:'Shop Blueprint',         color:'#3041F0', cta:'Shop Now',             industry:'makers, artisans, product-based businesses' },
-  speaker:      { name:'Speaker Blueprint',      color:'#3041F0', cta:'Inquire About Booking', industry:'professional speakers, trainers, and workshop facilitators' },
+  quote:        { name:'Quote Blueprint',        color:'#062372', cta:'Get a Free Quote',     industry:'local service businesses' },
+  consultation: { name:'Consultation Blueprint', color:'#062372', cta:'Book a Call',           industry:'coaches, consultants, therapists, advisors' },
+  booking:      { name:'Booking Blueprint',      color:'#062372', cta:'Book an Appointment',  industry:'salons, spas, appointment-based businesses' },
+  inquiry:      { name:'Inquiry Blueprint',      color:'#062372', cta:'Start Your Inquiry',   industry:'photographers, event vendors, creative businesses' },
+  shop:         { name:'Shop Blueprint',         color:'#062372', cta:'Shop Now',             industry:'makers, artisans, product-based businesses' },
+  speaker:      { name:'Speaker Blueprint',      color:'#062372', cta:'Inquire About Booking', industry:'professional speakers, trainers, and workshop facilitators' },
 };
 
 function getBlueprintPages(bp, tier) {
@@ -152,7 +152,7 @@ function BusinessDetailsStep({profile,details,setDetails,bpKey,bpMeta,onBack,onN
   const [copied,setCopied]=useState('');
   const questions=detailQuestions(bpKey);
   const setAnswer=(id,key,value)=>setDetails(old=>({...old,[id]:{...(old[id]||{}),[key]:value}}));
-  return <div className="tpc-stage" style={{flex:1,overflowY:'auto',padding:'32px 22px 70px',background:'#FCF9F5'}}><div style={{maxWidth:840,margin:'0 auto'}}>
+  return <div className="tpc-stage" style={{flex:1,overflowY:'auto',padding:'32px 22px 70px',background:'#FBF8F6'}}><div style={{maxWidth:840,margin:'0 auto'}}>
     <div className="tpc-eyebrow">01 / Getting to know your business</div>
     <h1 className="tpc-heading">Let's get the details straight.</h1>
     <p className="tpc-intro">Your Business Profile gives us the basics. These answers explain what you actually offer, how you work, and what clients should expect. Answer what you know. If you're still figuring something out, there's help for that.</p>
@@ -160,7 +160,7 @@ function BusinessDetailsStep({profile,details,setDetails,bpKey,bpMeta,onBack,onN
     {questions.map((q,i)=>{const v=details[q.id]||{};const mode=v.mode||'ready';return <div key={q.id} className="tpc-question">
       <div className="tpc-eyebrow">QUESTION {String(i+1).padStart(2,'0')} / {String(questions.length).padStart(2,'0')}</div>
       <h2 style={{fontSize:19,fontWeight:550,margin:'5px 0 6px'}}>{q.label}</h2>
-      {q.hint&&<p style={{fontSize:13,color:'#7A7069',lineHeight:1.6,marginBottom:13}}>{q.hint}</p>}
+      {q.hint&&<p style={{fontSize:13,color:'#625D59',lineHeight:1.6,marginBottom:13}}>{q.hint}</p>}
       <div className="tpc-choice-row">{[['ready','I know this'],['help','Help me figure this out'],['later',"I'll decide later"]].map(([id,label])=><button key={id} type="button" className={'tpc-choice '+(mode===id?'selected':'')} onClick={()=>setAnswer(q.id,'mode',id)}>{label}</button>)}</div>
       {mode==='help'&&<div className="tpc-ai-help"><strong>✦ Work through this decision with AI</strong><p>Copy this personalized prompt into a new or existing AI conversation. It includes your Business Profile and previously confirmed details. No Business Learning Prompt is needed yet. You'll get guidance tailored to this exact question, with practical next steps rather than made-up business facts.</p><button type="button" className="tpc-primary" onClick={async()=>{try{await navigator.clipboard.writeText(buildDecisionPrompt(q,profile,bpKey,details));setCopied(q.id);}catch{setCopied('');}}}>{copied===q.id?'✓ Copied':'Copy planning prompt'}</button></div>}
       {mode==='later'?<div className="tpc-note">Marked as undecided. You can return later. This will be flagged in your final submission and won't be treated as an established fact by your AI.</div>:<textarea style={{...st.input,minHeight:100,lineHeight:1.65,resize:'vertical'}} value={v.answer||''} onChange={e=>setAnswer(q.id,'answer',e.target.value)} placeholder={mode==='help'?'After choosing an approach, paste your confirmed decision here.':'Write your actual business details here. Short notes or bullet points are fine.'}/>}
@@ -376,12 +376,12 @@ function LearningStep({profile,details,bpKey,tier,bpMeta,onBack,onNext}){
   const [copied,setCopied]=useState(false);
   const prompt=buildLearningPrompt(profile,bpKey,tier,details);
   const copy=async()=>{try{await navigator.clipboard.writeText(prompt);setCopied(true);}catch{setCopied(false);}};
-  return <div style={{flex:1,overflowY:'auto',background:'#FCF9F5',padding:'32px 34px 50px'}}>
+  return <div style={{flex:1,overflowY:'auto',background:'#FBF8F6',padding:'32px 34px 50px'}}>
     <div style={{maxWidth:820,margin:'0 auto'}}>
-      <div style={{fontSize:11,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,marginBottom:10}}>Your AI writing setup</div>
+      <div style={{fontSize:11,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:10}}>Your AI writing setup</div>
       <h1 style={{fontSize:32,fontWeight:400,marginBottom:14}}>Teach your AI about your business first.</h1>
       <p style={{fontSize:15,lineHeight:1.75,marginBottom:14}}>Your Business Profile and Business Details become one learning prompt. It helps your chosen AI understand who you serve, what makes your business different, and how your website should sound. That way, you won't have to explain your business from scratch for every page.</p>
-      <div style={{background:'#fff',border:'1px solid rgba(20,19,20,0.12)',borderRadius:20,padding:22,marginBottom:20}}>
+      <div style={{background:'#fff',border:'1px solid rgba(37,38,48,0.12)',borderRadius:20,padding:22,marginBottom:20}}>
         <div style={{fontWeight:600,marginBottom:10}}>Do this once before you write your pages</div>
         <ol style={{paddingLeft:20,lineHeight:1.85,fontSize:14}}>
           <li>Click <strong>Copy my learning prompt</strong> below.</li>
@@ -390,9 +390,9 @@ function LearningStep({profile,details,bpKey,tier,bpMeta,onBack,onNext}){
           <li><strong>Keep that same AI conversation open.</strong> On each page of this guide, copy the section's writing prompt into that conversation.</li>
           <li>Review every draft, correct facts, and paste your final wording into the matching fields in this guide.</li>
         </ol>
-        <p style={{fontSize:12,color:'#7A7069',lineHeight:1.65,marginTop:12}}>Privacy tip: The prompt includes details you entered about your business. Review it before sharing with a third-party AI. Do not add confidential client information, passwords, or sensitive personal data.</p>
+        <p style={{fontSize:12,color:'#625D59',lineHeight:1.65,marginTop:12}}>Privacy tip: The prompt includes details you entered about your business. Review it before sharing with a third-party AI. Do not add confidential client information, passwords, or sensitive personal data.</p>
       </div>
-      <div style={{background:'#141314',color:'#fff',borderRadius:20,padding:22,marginBottom:22}}>
+      <div style={{background:'#252630',color:'#fff',borderRadius:20,padding:22,marginBottom:22}}>
         <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12,flexWrap:'wrap',marginBottom:12}}>
           <strong style={{fontSize:14}}>Your personalized business learning prompt</strong>
           <button onClick={copy} style={{background:bpMeta.color,color:'#fff',border:0,borderRadius:9999,padding:'11px 20px',cursor:'pointer'}}>{copied?'✓ Copied':'Copy my learning prompt'}</button>
@@ -474,56 +474,56 @@ function wc(t){return t?t.trim().split(/\s+/).filter(Boolean).length:0;}
 function wcRange(g){const m=(g||'').match(/\d+/g);return m&&m.length>=2?[+m[0],+m[m.length-1]]:null;}
 
 const st={
-  input:{width:'100%',background:'#fff',border:'1px solid rgba(20,19,20,0.12)',borderRadius:12,padding:'11px 14px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:15,color:'#141314',outline:'none',boxSizing:'border-box'},
-  xbtn:{background:'none',border:'1px solid rgba(20,19,20,0.12)',borderRadius:12,width:32,height:36,cursor:'pointer',color:'#7A7069',flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center',fontSize:13},
-  addbtn:{background:'none',border:'1px dashed rgba(20,19,20,0.12)',borderRadius:12,padding:'6px 14px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:12,letterSpacing:'0.04em',textTransform:'uppercase',color:'#7A7069',cursor:'pointer',display:'inline-flex',alignItems:'center',gap:5,marginTop:4},
-  card:{background:'#fff',border:'1px solid rgba(20,19,20,0.12)',borderRadius:20,padding:14,marginBottom:10},
-  cardHd:{fontFamily:"'Google Sans Flex', sans-serif",fontSize:11,letterSpacing:'0.04em',textTransform:'uppercase',color:'#7A7069',marginBottom:9,display:'flex',justifyContent:'space-between',alignItems:'center'},
-  cardLabel:{fontSize:14,fontWeight:500,color:'#141314',marginBottom:3,display:'flex',justifyContent:'space-between'},
-  hint:{fontFamily:"'Google Sans Flex', sans-serif",fontSize:13,color:'#7A7069'},
-  wc:{fontFamily:"'Google Sans Flex', sans-serif",fontSize:13,color:'#7A7069',marginTop:3,display:'block'},
+  input:{width:'100%',background:'#fff',border:'1px solid rgba(37,38,48,0.12)',borderRadius:12,padding:'11px 14px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:15,color:'#252630',outline:'none',boxSizing:'border-box'},
+  xbtn:{background:'none',border:'1px solid rgba(37,38,48,0.12)',borderRadius:12,width:32,height:36,cursor:'pointer',color:'#625D59',flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center',fontSize:13},
+  addbtn:{background:'none',border:'1px dashed rgba(37,38,48,0.12)',borderRadius:12,padding:'6px 14px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:12,letterSpacing:'0.04em',textTransform:'uppercase',color:'#625D59',cursor:'pointer',display:'inline-flex',alignItems:'center',gap:5,marginTop:4},
+  card:{background:'#fff',border:'1px solid rgba(37,38,48,0.12)',borderRadius:20,padding:14,marginBottom:10},
+  cardHd:{fontFamily:"'Google Sans Flex', sans-serif",fontSize:11,letterSpacing:'0.04em',textTransform:'uppercase',color:'#625D59',marginBottom:9,display:'flex',justifyContent:'space-between',alignItems:'center'},
+  cardLabel:{fontSize:14,fontWeight:500,color:'#252630',marginBottom:3,display:'flex',justifyContent:'space-between'},
+  hint:{fontFamily:"'Google Sans Flex', sans-serif",fontSize:13,color:'#625D59'},
+  wc:{fontFamily:"'Google Sans Flex', sans-serif",fontSize:13,color:'#625D59',marginTop:3,display:'block'},
 };
 
 const FONTS=`
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&display=swap');
 `;
 const INTAKE_CSS=`
-  :root{--bp-color:#3041F0;--tpc-blue:#3041F0;}
-  body{background:#FCF9F5;color:#141314;}
+  :root{--bp-color:#062372;--tpc-blue:#062372;}
+  body{background:#FBF8F6;color:#252630;}
   button{font-family:'Google Sans Flex',sans-serif!important;}
-  .tpc-eyebrow{font-size:11px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:#3041F0;margin-bottom:10px;}
+  .tpc-eyebrow{font-size:11px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:#062372;margin-bottom:10px;}
   .tpc-heading{font-size:clamp(28px,4vw,38px);font-weight:500;line-height:1.15;margin:0 0 14px;}
   .tpc-intro{font-size:15px;line-height:1.75;color:#625D59;margin-bottom:20px;}
-  .tpc-note{background:#F3ECE4;border-radius:20px;padding:16px 20px;font-size:13px;line-height:1.7;margin:18px 0;color:#141314;}
-  .tpc-question{background:#fff;border:1px solid rgba(20,19,20,.12);border-radius:20px;padding:22px;margin:16px 0;}
+  .tpc-note{background:#F0E9E4;border-radius:20px;padding:16px 20px;font-size:13px;line-height:1.7;margin:18px 0;color:#252630;}
+  .tpc-question{background:#fff;border:1px solid rgba(37,38,48,.12);border-radius:20px;padding:22px;margin:16px 0;}
   .tpc-choice-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px;}
-  .tpc-choice{background:#FCF9F5;border:1px solid #ddd6d0;border-radius:999px;padding:9px 14px;font-size:12.5px;cursor:pointer;color:#141314;}
-  .tpc-choice.selected{background:#3041F0;color:white;border-color:#3041F0;}
-  .tpc-ai-help{background:#F3ECE4;border-radius:16px;padding:16px;margin:12px 0;font-size:13px;line-height:1.65;}
+  .tpc-choice{background:#FBF8F6;border:1px solid #D8D0C8;border-radius:999px;padding:9px 14px;font-size:12.5px;cursor:pointer;color:#252630;}
+  .tpc-choice.selected{background:#062372;color:white;border-color:#062372;}
+  .tpc-ai-help{background:#F0E9E4;border-radius:16px;padding:16px;margin:12px 0;font-size:13px;line-height:1.65;}
   .tpc-ai-help p{margin:7px 0 12px;}
-  .tpc-primary{background:#3041F0;color:white;border:0;border-radius:999px;padding:11px 20px;font-size:13px;cursor:pointer;}
-  .tpc-secondary{background:transparent;color:#141314;border:1px solid #d6d0ca;border-radius:999px;padding:11px 20px;font-size:13px;cursor:pointer;}
+  .tpc-primary{background:#062372;color:white;border:0;border-radius:999px;padding:11px 20px;font-size:13px;cursor:pointer;}
+  .tpc-secondary{background:transparent;color:#252630;border:1px solid #D8D0C8;border-radius:999px;padding:11px 20px;font-size:13px;cursor:pointer;}
   .tpc-sidebar-link{display:block;background:none;border:0;padding:5px 6px;color:rgba(255,255,255,.55);font-size:11px;text-align:left;cursor:pointer;}
   .tpc-sidebar-link:hover{color:white;}
 
   *{box-sizing:border-box;margin:0;padding:0;font-family:'Google Sans Flex','Instrument Sans',sans-serif;}
   input,textarea,select{font-family:'Google Sans Flex','Instrument Sans',sans-serif;}
   input:focus,textarea:focus,select:focus{outline:none;border-color:var(--bp-color)!important;}
-  ::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-thumb{background:rgba(20,19,20,0.18);border-radius:2px;}
+  ::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-thumb{background:rgba(37,38,48,0.18);border-radius:2px;}
   .sb-s{padding:5px 12px 5px 20px;font-size:13px;color:rgba(255,255,255,0.45);cursor:pointer;display:flex;align-items:center;gap:7px;border-left:2px solid transparent;transition:all 0.15s;font-family:'Google Sans Flex',sans-serif;}
   .sb-s:hover{color:rgba(255,255,255,0.7);}
   .sb-s.on{color:#fff;border-left-color:var(--bp-color);background:rgba(255,255,255,0.08);}
   .sb-s.dn{color:rgba(255,255,255,0.28);}
   .addbtn:hover{border-color:var(--bp-color)!important;color:var(--bp-color)!important;}
-  .ai-btn:hover{border-color:#3041F0!important;color:#3041F0!important;}
+  .ai-btn:hover{border-color:#062372!important;color:#062372!important;}
   .lp-btn:hover{filter:brightness(1.08);}
   .tour-next:hover{filter:brightness(1.1);}
   @keyframes tourPulse{0%{opacity:1;}50%{opacity:0.7;}100%{opacity:1;}}
   .tour-icon{animation:tourPulse 2s ease infinite;}
-  .tpc-mobile-nav-bar{background:#141314;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid rgba(255,255,255,.10);min-height:62px;}
-  .tpc-nav-trigger{background:#3041F0;color:#fff;border:0;border-radius:999px;padding:12px 17px;font-size:15px;font-weight:600;white-space:nowrap;min-height:44px;cursor:pointer;}
+  .tpc-mobile-nav-bar{background:#252630;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid rgba(255,255,255,.10);min-height:62px;}
+  .tpc-nav-trigger{background:#062372;color:#fff;border:0;border-radius:999px;padding:12px 17px;font-size:15px;font-weight:600;white-space:nowrap;min-height:44px;cursor:pointer;}
   .tpc-current-location{font-size:13px;color:rgba(255,255,255,.8);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
-  .tpc-mobile-menu{position:absolute;z-index:35;left:0;right:0;top:106px;bottom:72px;background:#141314;color:#fff;display:flex;flex-direction:column;box-shadow:0 15px 35px rgba(0,0,0,.25);}
+  .tpc-mobile-menu{position:absolute;z-index:35;left:0;right:0;top:106px;bottom:72px;background:#252630;color:#fff;display:flex;flex-direction:column;box-shadow:0 15px 35px rgba(0,0,0,.25);}
   .tpc-menu-heading{padding:17px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.16);font-size:17px;}
   .tpc-menu-heading button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;width:44px;height:44px;font-size:18px;cursor:pointer;}
   .tpc-menu-scroll{overflow-y:auto;overscroll-behavior:contain;padding:10px 14px 30px;}
@@ -532,10 +532,10 @@ const INTAKE_CSS=`
   .tpc-menu-page-btn{justify-content:space-between;border-top:1px solid rgba(255,255,255,.09);font-weight:600;}
   .tpc-menu-page-btn.current{color:#fff;background:rgba(255,255,255,.11);}
   .tpc-menu-section{padding-left:26px;gap:12px;color:rgba(255,255,255,.74);}
-  .tpc-menu-section.active{background:#3041F0;color:#fff;font-weight:650;border-radius:10px;}
+  .tpc-menu-section.active{background:#062372;color:#fff;font-weight:650;border-radius:10px;}
   .tpc-menu-dot{width:18px;flex-shrink:0;color:inherit;}
   .sb-s{color:rgba(255,255,255,.70);}
-  .sb-s.on{color:#fff;background:rgba(48,65,240,.26);font-weight:650;}
+  .sb-s.on{color:#fff;background:rgba(6,35,114,.26);font-weight:650;}
   .sb-s.dn{color:rgba(255,255,255,.62);}
   .tpc-sidebar-link{color:rgba(255,255,255,.75);}
   @media(max-width:699px){
@@ -551,13 +551,38 @@ const INTAKE_CSS=`
     .tpc-primary,.tpc-secondary{min-height:44px;font-size:15px;}
     .tpc-intake-footer>button{min-height:46px;flex:1;font-size:15px!important;}
   }
+
+  :root{--tpc-cta:#062372;--tpc-cta-hover:#0D1573;--tpc-text:#252630;--tpc-background:#FBF8F6;--tpc-soft-background:#F0E9E4;--tpc-divider:#D8D0C8;--tpc-accent-gold:#D6A03B;--tpc-text-gold:#A77518;--tpc-dark-bg-text:#F1F1F1;}
+  body{font-family:'Google Sans Flex',sans-serif;line-height:1.6;}
+  .tpc-eyebrow{color:var(--tpc-text-gold);font-weight:500;letter-spacing:.05em;}
+  .tpc-heading{letter-spacing:-.025em;}
+  input,textarea,select{border-color:var(--tpc-divider)!important;color:var(--tpc-text);}
+  input::placeholder,textarea::placeholder{color:#756F6B;opacity:1;}
+  input:focus,textarea:focus,select:focus{border-color:var(--tpc-cta)!important;box-shadow:0 0 0 2px rgba(6,35,114,.15);}
+  button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--tpc-text-gold);outline-offset:3px;}
+  .tpc-primary,.tpc-secondary,.lp-btn,.tour-next,.tpc-nav-trigger,.tpc-intake-footer>button{font-size:.875rem!important;font-weight:500!important;letter-spacing:.05em;text-transform:uppercase;border-radius:9999px!important;padding:14px 28px!important;}
+  .tpc-primary,.lp-btn,.tour-next{background:var(--tpc-cta)!important;color:var(--tpc-background)!important;}
+  .tpc-primary:hover,.lp-btn:hover,.tour-next:hover,.tpc-intake-footer>button:last-child:hover:not(:disabled){background:var(--tpc-cta-hover)!important;filter:none;}
+  .tpc-secondary{color:var(--tpc-cta);border:1px solid var(--tpc-cta);}
+  .tpc-secondary:hover,.ai-btn:hover{background:var(--tpc-cta-hover)!important;color:var(--tpc-background)!important;border-color:var(--tpc-cta-hover)!important;}
+  .tpc-nav-trigger{background:var(--tpc-background);color:var(--tpc-text);}
+  .tpc-nav-trigger:hover{background:var(--tpc-soft-background);}
+  .tpc-menu-group-label{color:var(--tpc-accent-gold);font-weight:500;}
+  .sb-s,.sb-s.dn,.tpc-sidebar-link,.tpc-menu-section{color:#C5C5CD;}
+  .sb-s.on,.tpc-menu-section.active{background:#393B46;color:#F1F1F1;border-left:3px solid var(--tpc-accent-gold);font-weight:600;}
+  .sb-s:hover,.tpc-menu-section:hover,.tpc-menu-link:hover{color:#F1F1F1;background:rgba(255,255,255,.08);}
+  .tpc-desktop-sidebar button:focus-visible,.tpc-mobile-menu button:focus-visible,.tpc-mobile-nav-bar button:focus-visible{outline-color:var(--tpc-accent-gold);}
+  .tpc-intake-footer>button:first-child{border:1px solid var(--tpc-cta)!important;color:var(--tpc-cta)!important;}
+  .tpc-intake-footer>button:first-child:hover:not(:disabled){background:var(--tpc-cta-hover)!important;color:var(--tpc-background)!important;}
+  @media(max-width:699px){.tpc-intake-footer>button:first-child{background:var(--tpc-background)!important;color:var(--tpc-text)!important;border-color:transparent!important;}.tpc-intake-footer>button:first-child:hover:not(:disabled){background:var(--tpc-soft-background)!important;color:var(--tpc-text)!important;}.tpc-nav-trigger,.tpc-intake-footer>button{padding:14px 16px!important;font-size:12px!important;}.tpc-current-location{flex:1;}.tpc-intake-footer>button:last-child{background:var(--tpc-background)!important;color:var(--tpc-text)!important;}.tpc-intake-footer>button:last-child:hover:not(:disabled){background:var(--tpc-soft-background)!important;}}
+
 `;
 
 function WC({text,guidance}){
   const c=wc(text||''),r=wcRange(guidance||'');
   if(!r)return<span style={st.wc}>{c} words</span>;
   const[mn,mx]=r;
-  return<span style={{...st.wc,color:c>=mn&&c<=mx?'#5B6D4A':c>mx?'#3041F0':'#7A7069'}}>{c} / {guidance}</span>;
+  return<span style={{...st.wc,color:c>=mn&&c<=mx?'#5B6D4A':c>mx?'#062372':'#625D59'}}>{c} / {guidance}</span>;
 }
 
 function Repeater({value=[],onChange,ph,min=1,max=5}){
@@ -597,12 +622,12 @@ function Field({f,val,onChange,driveUrl,bpColor}){
   if(f.type==='textarea')return<><textarea style={{...st.input,minHeight:88,resize:'vertical',lineHeight:1.6}} value={val||''} onChange={e=>onChange(e.target.value)} placeholder={f.ph}/>{f.guidance&&f.guidance!=='Optional'&&<WC text={val||''} guidance={f.guidance}/>}</>;
   if(f.type==='rep')return<Repeater value={val} onChange={onChange} ph={f.ph} min={f.min||1} max={f.max||8}/>;
   if(f.type==='cards')return<Cards value={val} onChange={onChange} subs={f.subs} min={f.min||1} max={f.max||5} lbl={f.lbl||'Item'}/>;
-  if(f.type==='checks')return<div>{f.options.map(o=>{const chk=(val||[]).includes(o);return<label key={o} style={{display:'flex',alignItems:'center',gap:9,marginBottom:9,fontSize:13.5,cursor:'pointer',color:'#141314'}}><input type="checkbox" checked={chk} style={{width:14,height:14,accentColor:bpColor||'#5B6D4A',cursor:'pointer',flexShrink:0}} onChange={()=>onChange(chk?(val||[]).filter(x=>x!==o):[...(val||[]),o])}/>{o}</label>})}</div>;
+  if(f.type==='checks')return<div>{f.options.map(o=>{const chk=(val||[]).includes(o);return<label key={o} style={{display:'flex',alignItems:'center',gap:9,marginBottom:9,fontSize:13.5,cursor:'pointer',color:'#252630'}}><input type="checkbox" checked={chk} style={{width:14,height:14,accentColor:bpColor||'#5B6D4A',cursor:'pointer',flexShrink:0}} onChange={()=>onChange(chk?(val||[]).filter(x=>x!==o):[...(val||[]),o])}/>{o}</label>})}</div>;
   if(f.type==='sel')return<select style={{...st.input,cursor:'pointer'}} value={val||''} onChange={e=>onChange(e.target.value)}><option value="">Select one</option>{f.options.map(o=><option key={o} value={o}>{o}</option>)}</select>;
   if(f.type==='upnote')return<div style={{marginBottom:12}}>
     {driveUrl?<button onClick={()=>window.open(driveUrl,'_blank','noopener,noreferrer')} style={{background:bpColor||'#5B6D4A',color:'white',border:'none',borderRadius:9999,padding:'10px 18px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:13.5,fontWeight:500,cursor:'pointer',display:'inline-flex',alignItems:'center',gap:8}}>📁 Open my project folder →</button>
-    :<div style={{background:'rgba(20,19,20,0.04)',border:'1px dashed rgba(20,19,20,0.16)',borderRadius:12,padding:'12px 16px',fontSize:13,color:'#7A7069',fontStyle:'italic'}}>No project folder linked yet — Victoria will add this before sending your intake link.</div>}
-    <div style={{marginTop:8,fontSize:12,color:'#7A7069',fontFamily:"'Google Sans Flex', sans-serif",letterSpacing:'0.04em'}}>{f.guidance}</div>
+    :<div style={{background:'rgba(37,38,48,0.04)',border:'1px dashed rgba(37,38,48,0.16)',borderRadius:12,padding:'12px 16px',fontSize:13,color:'#625D59',fontStyle:'italic'}}>No project folder linked yet — Victoria will add this before sending your intake link.</div>}
+    <div style={{marginTop:8,fontSize:12,color:'#625D59',fontFamily:"'Google Sans Flex', sans-serif",letterSpacing:'0.04em'}}>{f.guidance}</div>
   </div>;
   return null;
 }
@@ -1948,13 +1973,13 @@ function DesignStep({bpKey,bpMeta,design,setDesign,onNext,onBack}){
 
   // Palette cards
   const paletteCards=<div style={{marginBottom:32}}>
-    <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,marginBottom:6}}>Color palette</div>
-    <p style={{fontSize:13,color:'#7A7069',marginBottom:14}}>Choose the palette that feels most like your brand — or the direction you want to grow into.</p>
+    <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:6}}>Color palette</div>
+    <p style={{fontSize:13,color:'#625D59',marginBottom:14}}>Choose the palette that feels most like your brand — or the direction you want to grow into.</p>
     <div style={{display:'grid',gridTemplateColumns:isMobile?'1fr':'repeat(3,1fr)',gap:12}}>
       {dd.palettes.map(pal=>{
         const isSel=design.paletteId===pal.id||((!design.paletteId)&&pal.id==='A');
         return<div key={pal.id} onClick={()=>setPal(pal.id)} style={{
-          border:`2px solid ${isSel?bpMeta.color:'rgba(20,19,20,0.12)'}`,
+          border:`2px solid ${isSel?bpMeta.color:'rgba(37,38,48,0.12)'}`,
           borderRadius:16,padding:12,cursor:'pointer',background:isSel?`${bpMeta.color}06`:'#fff',
           transition:'all 0.15s',
         }}>
@@ -1963,8 +1988,8 @@ function DesignStep({bpKey,bpMeta,design,setDesign,onNext,onBack}){
               <div key={i} style={{flex:1,height:22,borderRadius:3,background:c,border:'1px solid rgba(0,0,0,0.06)'}}/>
             ))}
           </div>
-          <div style={{fontSize:12,fontWeight:500,color:'#141314',marginBottom:2}}>{pal.name}</div>
-          <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,color:'#7A7069',letterSpacing:'0.04em'}}>{pal.vibe}</div>
+          <div style={{fontSize:12,fontWeight:500,color:'#252630',marginBottom:2}}>{pal.name}</div>
+          <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,color:'#625D59',letterSpacing:'0.04em'}}>{pal.vibe}</div>
           {isSel&&<div style={{marginTop:6,fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,color:bpMeta.color,letterSpacing:'0.06em',textTransform:'uppercase'}}>✓ Selected</div>}
         </div>;
       })}
@@ -1973,39 +1998,39 @@ function DesignStep({bpKey,bpMeta,design,setDesign,onNext,onBack}){
 
   // Font cards
   const fontCards=<div style={{marginBottom:32}}>
-    <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,marginBottom:6}}>Font pairing</div>
-    <p style={{fontSize:13,color:'#7A7069',marginBottom:14}}>All three options are curated for {bpMeta.industry}. See how each one feels in the preview above.</p>
+    <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:6}}>Font pairing</div>
+    <p style={{fontSize:13,color:'#625D59',marginBottom:14}}>All three options are curated for {bpMeta.industry}. See how each one feels in the preview above.</p>
     <div style={{display:'grid',gridTemplateColumns:isMobile?'1fr':'repeat(3,1fr)',gap:12}}>
       {dd.fonts.map(font=>{
         const isSel=design.fontId===font.id||((!design.fontId)&&font.id==='A');
         return<div key={font.id} onClick={()=>setFont(font.id)} style={{
-          border:`2px solid ${isSel?bpMeta.color:'rgba(20,19,20,0.12)'}`,
+          border:`2px solid ${isSel?bpMeta.color:'rgba(37,38,48,0.12)'}`,
           borderRadius:16,padding:14,cursor:'pointer',background:isSel?`${bpMeta.color}06`:'#fff',
           transition:'all 0.15s',
         }}>
-          <div style={{fontFamily:`'${font.eyebrow}', monospace`,fontSize:8.5,letterSpacing:'0.1em',textTransform:'uppercase',color:'#7A7069',marginBottom:5}}>{font.eyebrow}</div>
-          <div style={{fontFamily:`'${font.heading}', serif`,fontSize:17,fontWeight:700,color:'#141314',lineHeight:1.2,marginBottom:5}}>{font.heading}</div>
-          <div style={{fontFamily:`'${font.body}', sans-serif`,fontSize:11.5,color:'#141314',lineHeight:1.5,marginBottom:8}}>Body text in {font.body}. Clear and readable.</div>
-          <div style={{fontSize:11,fontWeight:500,color:'#141314',marginBottom:1}}>{font.name}</div>
-          <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,color:'#7A7069',letterSpacing:'0.03em'}}>{font.vibe}</div>
+          <div style={{fontFamily:`'${font.eyebrow}', monospace`,fontSize:8.5,letterSpacing:'0.1em',textTransform:'uppercase',color:'#625D59',marginBottom:5}}>{font.eyebrow}</div>
+          <div style={{fontFamily:`'${font.heading}', serif`,fontSize:17,fontWeight:700,color:'#252630',lineHeight:1.2,marginBottom:5}}>{font.heading}</div>
+          <div style={{fontFamily:`'${font.body}', sans-serif`,fontSize:11.5,color:'#252630',lineHeight:1.5,marginBottom:8}}>Body text in {font.body}. Clear and readable.</div>
+          <div style={{fontSize:11,fontWeight:500,color:'#252630',marginBottom:1}}>{font.name}</div>
+          <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,color:'#625D59',letterSpacing:'0.03em'}}>{font.vibe}</div>
           {isSel&&<div style={{marginTop:6,fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,color:bpMeta.color,letterSpacing:'0.06em',textTransform:'uppercase'}}>✓ Selected</div>}
         </div>;
       })}
     </div>
   </div>;
 
-  return<div style={{flex:1,overflowY:'auto',padding:isMobile?'18px 16px 40px':'26px 34px 40px',background:'#FCF9F5'}}>
-    <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,marginBottom:6}}>Step 02 of 03</div>
-    <h1 style={{fontSize:26,fontWeight:400,color:'#141314',lineHeight:1.2,margin:'0 0 4px'}}>
+  return<div style={{flex:1,overflowY:'auto',padding:isMobile?'18px 16px 40px':'26px 34px 40px',background:'#FBF8F6'}}>
+    <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:6}}>Step 02 of 03</div>
+    <h1 style={{fontSize:26,fontWeight:400,color:'#252630',lineHeight:1.2,margin:'0 0 4px'}}>
       <span style={{fontFamily:"'Google Sans Flex', sans-serif"}}>Design </span>
-      <span style={{fontFamily:"'Google Sans Flex', sans-serif",color:'#141314'}}>preferences</span>
+      <span style={{fontFamily:"'Google Sans Flex', sans-serif",color:'#252630'}}>preferences</span>
     </h1>
-    <p style={{fontSize:13,color:'#7A7069',marginBottom:24,lineHeight:1.6}}>Choose a color palette and font pairing. The preview above updates live as you select. You can always change these — this just gives Victoria a strong starting point for your build.</p>
+    <p style={{fontSize:13,color:'#625D59',marginBottom:24,lineHeight:1.6}}>Choose a color palette and font pairing. The preview above updates live as you select. You can always change these — this just gives Victoria a strong starting point for your build.</p>
     {preview}
     {paletteCards}
     {fontCards}
     <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',paddingTop:8}}>
-      <button onClick={onBack} style={{background:'none',color:'#141314',border:'1px solid rgba(20,19,20,0.12)',borderRadius:9999,padding:'10px 24px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:13.5,cursor:'pointer'}}>← Back</button>
+      <button onClick={onBack} style={{background:'none',color:'#252630',border:'1px solid rgba(37,38,48,0.12)',borderRadius:9999,padding:'10px 24px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:13.5,cursor:'pointer'}}>← Back</button>
       <button onClick={onNext} style={{background:bpMeta.color,color:'#fff',border:'none',borderRadius:9999,padding:'12px 28px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:13.5,fontWeight:500,cursor:'pointer',display:'inline-flex',alignItems:'center',gap:6}}>
         Start content intake →
       </button>
@@ -2047,29 +2072,29 @@ function TourOverlay({bpMeta,onDone,isMobile}){
     display:'flex',alignItems:'center',justifyContent:'center',padding:20,
   }}>
     <div style={{
-      background:'#FCF9F5',borderRadius:16,padding:'28px 28px 24px',
+      background:'#FBF8F6',borderRadius:16,padding:'28px 28px 24px',
       maxWidth:400,width:'100%',boxShadow:'0 24px 80px rgba(0,0,0,0.35)',
       position:'relative',
     }}>
       {/* Step dots */}
       <div style={{display:'flex',gap:5,marginBottom:20,justifyContent:'center'}}>
         {TOUR_STOPS.map((_,i)=>(
-          <div key={i} style={{width:i===step?18:6,height:6,borderRadius:3,background:i===step?bpMeta.color:i<step?`${bpMeta.color}55`:'rgba(20,19,20,0.12)',transition:'all 0.3s'}}/>
+          <div key={i} style={{width:i===step?18:6,height:6,borderRadius:3,background:i===step?bpMeta.color:i<step?`${bpMeta.color}55`:'rgba(37,38,48,0.12)',transition:'all 0.3s'}}/>
         ))}
       </div>
       {/* Icon */}
       <div className="tour-icon" style={{fontSize:32,textAlign:'center',marginBottom:12}}>{stop.icon}</div>
       {/* Title */}
-      <h2 style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:22,fontWeight:400,color:'#141314',textAlign:'center',marginBottom:10,lineHeight:1.2}}>{stop.title}</h2>
+      <h2 style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:22,fontWeight:400,color:'#252630',textAlign:'center',marginBottom:10,lineHeight:1.2}}>{stop.title}</h2>
       {/* Text */}
-      <p style={{fontSize:13.5,color:'#141314',lineHeight:1.7,textAlign:'center',marginBottom:hint?8:20}}>{stop.text}</p>
+      <p style={{fontSize:13.5,color:'#252630',lineHeight:1.7,textAlign:'center',marginBottom:hint?8:20}}>{stop.text}</p>
       {/* Hint */}
       {hint&&<div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9.5,color:bpMeta.color,letterSpacing:'0.08em',textTransform:'uppercase',textAlign:'center',marginBottom:18}}>{hint}</div>}
       {/* Mobile note for sidebar step */}
-      {showSidebarNote&&<div style={{background:`${bpMeta.color}0e`,borderLeft:`2px solid ${bpMeta.color}`,padding:'8px 12px',borderRadius:'0 2px 2px 0',fontSize:12,color:'#141314',marginBottom:14}}>On mobile, use the Back and Next buttons to move between sections — the section indicator below the header shows where you are.</div>}
+      {showSidebarNote&&<div style={{background:`${bpMeta.color}0e`,borderLeft:`2px solid ${bpMeta.color}`,padding:'8px 12px',borderRadius:'0 2px 2px 0',fontSize:12,color:'#252630',marginBottom:14}}>On mobile, use the Back and Next buttons to move between sections — the section indicator below the header shows where you are.</div>}
       {/* Buttons */}
       <div style={{display:'flex',gap:10,justifyContent:'center'}}>
-        <button onClick={onDone} style={{background:'none',border:'1px solid rgba(20,19,20,0.16)',borderRadius:9999,padding:'10px 22px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:13,color:'#7A7069',cursor:'pointer'}}>
+        <button onClick={onDone} style={{background:'none',border:'1px solid rgba(37,38,48,0.16)',borderRadius:9999,padding:'10px 22px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:13,color:'#625D59',cursor:'pointer'}}>
           Skip tour
         </button>
         <button className="tour-next" onClick={()=>isLast?onDone():setStep(s=>s+1)} style={{background:bpMeta.color,color:'white',border:'none',borderRadius:9999,padding:'10px 24px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:13,fontWeight:500,cursor:'pointer',transition:'filter 0.15s'}}>
@@ -2077,7 +2102,7 @@ function TourOverlay({bpMeta,onDone,isMobile}){
         </button>
       </div>
       {/* Counter */}
-      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,color:'rgba(20,19,20,0.25)',textAlign:'center',marginTop:14,letterSpacing:'0.06em'}}>{step+1} of {TOUR_STOPS.length}</div>
+      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,color:'rgba(37,38,48,0.25)',textAlign:'center',marginTop:14,letterSpacing:'0.06em'}}>{step+1} of {TOUR_STOPS.length}</div>
     </div>
   </div>;
 }
@@ -2102,14 +2127,14 @@ function LinkGenerator({onBack}){
     if(pw===PW){try{sessionStorage.setItem('tpc_gen_auth','1');}catch(e){}setUnlocked(true);setErr(false);}
     else{setErr(true);setPw('');}
   };
-  if(!unlocked)return<div style={{minHeight:'100vh',background:'#141314',display:'flex',alignItems:'center',justifyContent:'center',padding:24}}>
-    <div style={{background:'#FCF9F5',borderRadius:16,padding:'36px 32px',maxWidth:380,width:'100%',boxShadow:'0 24px 80px rgba(0,0,0,0.4)'}}>
-      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#C98D26',marginBottom:8}}>Victoria only</div>
-      <h2 style={{fontSize:24,fontWeight:400,color:'#141314',marginBottom:6}}>
+  if(!unlocked)return<div style={{minHeight:'100vh',background:'#252630',display:'flex',alignItems:'center',justifyContent:'center',padding:24}}>
+    <div style={{background:'#FBF8F6',borderRadius:16,padding:'36px 32px',maxWidth:380,width:'100%',boxShadow:'0 24px 80px rgba(0,0,0,0.4)'}}>
+      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:8}}>Victoria only</div>
+      <h2 style={{fontSize:24,fontWeight:400,color:'#252630',marginBottom:6}}>
         <span style={{fontFamily:"'Google Sans Flex', sans-serif"}}>Link </span>
-        <span style={{fontFamily:"'Google Sans Flex', sans-serif",color:'#141314'}}>Generator</span>
+        <span style={{fontFamily:"'Google Sans Flex', sans-serif",color:'#252630'}}>Generator</span>
       </h2>
-      <p style={{fontSize:13,color:'#7A7069',lineHeight:1.65,marginBottom:24}}>This tool is for Victoria to generate client intake links. Enter the password to continue.</p>
+      <p style={{fontSize:13,color:'#625D59',lineHeight:1.65,marginBottom:24}}>This tool is for Victoria to generate client intake links. Enter the password to continue.</p>
       <div style={{marginBottom:12}}>
         <input
           type="password"
@@ -2117,67 +2142,67 @@ function LinkGenerator({onBack}){
           onChange={e=>{setPw(e.target.value);setErr(false);}}
           onKeyDown={e=>e.key==='Enter'&&tryUnlock()}
           placeholder="Password"
-          style={{...st.input,marginBottom:err?8:0,borderColor:err?'#3041F0':'rgba(20,19,20,0.12)'}}
+          style={{...st.input,marginBottom:err?8:0,borderColor:err?'#062372':'rgba(37,38,48,0.12)'}}
           autoFocus
         />
-        {err&&<div style={{fontSize:12,color:'#3041F0',marginTop:4}}>Incorrect password. Try again.</div>}
+        {err&&<div style={{fontSize:12,color:'#062372',marginTop:4}}>Incorrect password. Try again.</div>}
       </div>
-      <button onClick={tryUnlock} style={{background:'#141314',color:'white',border:'none',borderRadius:9999,padding:'12px 28px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:13.5,fontWeight:500,cursor:'pointer',width:'100%'}}>
+      <button onClick={tryUnlock} style={{background:'#252630',color:'white',border:'none',borderRadius:9999,padding:'12px 28px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:13.5,fontWeight:500,cursor:'pointer',width:'100%'}}>
         Unlock →
       </button>
-      <button onClick={onBack} style={{background:'none',border:'none',padding:0,fontFamily:"'Google Sans Flex', sans-serif",fontSize:12,color:'#7A7069',cursor:'pointer',marginTop:16,display:'block'}}>← Back to client view</button>
+      <button onClick={onBack} style={{background:'none',border:'none',padding:0,fontFamily:"'Google Sans Flex', sans-serif",fontSize:12,color:'#625D59',cursor:'pointer',marginTop:16,display:'block'}}>← Back to client view</button>
     </div>
   </div>;
-  return<div style={{minHeight:'100vh',background:'#FCF9F5',fontFamily:"'Google Sans Flex', sans-serif",color:'#141314'}}>
-    <div style={{height:50,background:'#141314',display:'flex',alignItems:'center',gap:12,padding:'0 24px'}}>
+  return<div style={{minHeight:'100vh',background:'#FBF8F6',fontFamily:"'Google Sans Flex', sans-serif",color:'#252630'}}>
+    <div style={{height:50,background:'#252630',display:'flex',alignItems:'center',gap:12,padding:'0 24px'}}>
       <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:14,fontWeight:400,color:'white',letterSpacing:'0.02em'}}>The Blueprint System</span>
-      <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,color:'#C98D26',background:'rgba(201,141,38,0.2)',padding:'3px 8px',borderRadius:12,letterSpacing:'0.08em',textTransform:'uppercase'}}>Link Generator · Victoria</span>
+      <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,color:'#D6A03B',background:'rgba(214,160,59,0.2)',padding:'3px 8px',borderRadius:12,letterSpacing:'0.08em',textTransform:'uppercase'}}>Link Generator · Victoria</span>
     </div>
     <div style={{maxWidth:560,margin:'0 auto',padding:'48px 24px'}}>
-      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#C98D26',marginBottom:8}}>For Victoria only</div>
-      <h1 style={{fontSize:28,fontWeight:400,color:'#141314',marginBottom:8}}>
+      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:8}}>For Victoria only</div>
+      <h1 style={{fontSize:28,fontWeight:400,color:'#252630',marginBottom:8}}>
         <span style={{fontFamily:"'Google Sans Flex', sans-serif"}}>Generate a client </span>
-        <span style={{fontFamily:"'Google Sans Flex', sans-serif",color:'#141314'}}>intake link</span>
+        <span style={{fontFamily:"'Google Sans Flex', sans-serif",color:'#252630'}}>intake link</span>
       </h1>
-      <p style={{fontSize:14,color:'#7A7069',lineHeight:1.7,marginBottom:32}}>Select the blueprint and tier, paste the client's Drive folder link, and copy the URL for their welcome email.</p>
+      <p style={{fontSize:14,color:'#625D59',lineHeight:1.7,marginBottom:32}}>Select the blueprint and tier, paste the client's Drive folder link, and copy the URL for their welcome email.</p>
       <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16,marginBottom:20}}>
         <div>
-          <div style={{fontSize:13,fontWeight:500,color:'#141314',marginBottom:6}}>Blueprint</div>
+          <div style={{fontSize:13,fontWeight:500,color:'#252630',marginBottom:6}}>Blueprint</div>
           <select style={{...st.input,cursor:'pointer'}} value={bp} onChange={e=>setBp(e.target.value)}>
             {Object.entries(BP_META).map(([k,v])=><option key={k} value={k}>{v.name}</option>)}
           </select>
         </div>
         {bp!=='speaker'&&<div>
-          <div style={{fontSize:13,fontWeight:500,color:'#141314',marginBottom:6}}>Tier</div>
+          <div style={{fontSize:13,fontWeight:500,color:'#252630',marginBottom:6}}>Tier</div>
           <select style={{...st.input,cursor:'pointer'}} value={tier} onChange={e=>setTier(e.target.value)}>
             <option value="emerge">Emerge — $149/mo</option>
             <option value="elevate">Elevate — $349/mo</option>
           </select>
         </div>}
         {bp==='speaker'&&<div style={{background:`${meta.color}0e`,border:`1px solid ${meta.color}33`,borderRadius:12,padding:'10px 14px',display:'flex',alignItems:'center'}}>
-          <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.08em',textTransform:'uppercase',color:meta.color}}>Flat Rate — $1,000</span>
+          <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.08em',textTransform:'uppercase',color:'#A77518'}}>Flat Rate — $1,000</span>
         </div>}
       </div>
       <div style={{marginBottom:20}}>
-        <div style={{fontSize:13,fontWeight:500,color:'#141314',marginBottom:6}}>Client Google Drive folder link</div>
+        <div style={{fontSize:13,fontWeight:500,color:'#252630',marginBottom:6}}>Client Google Drive folder link</div>
         <input style={st.input} value={drive} onChange={e=>setDrive(e.target.value)} placeholder='Paste the shared Drive folder URL here'/>
-        <div style={{fontSize:12,color:'#7A7069',marginTop:5}}>Set folder to "Anyone with the link can view" before sending.</div>
+        <div style={{fontSize:12,color:'#625D59',marginTop:5}}>Set folder to "Anyone with the link can view" before sending.</div>
       </div>
-      <div style={{background:'#fff',border:'1px solid rgba(20,19,20,0.12)',borderRadius:12,padding:16,marginBottom:16}}>
+      <div style={{background:'#fff',border:'1px solid rgba(37,38,48,0.12)',borderRadius:12,padding:16,marginBottom:16}}>
         <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:10}}>
           <div style={{width:10,height:10,borderRadius:'50%',background:meta.color,flexShrink:0}}/>
-          <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',color:'#7A7069'}}>{meta.name} · {meta.name==='Speaker Blueprint'?'One-Page':(tier==='elevate'?'Elevate':'Emerge')}</span>
+          <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',color:'#625D59'}}>{meta.name} · {meta.name==='Speaker Blueprint'?'One-Page':(tier==='elevate'?'Elevate':'Emerge')}</span>
         </div>
-        <div style={{fontSize:12,color:'#141314',wordBreak:'break-all',lineHeight:1.6,marginBottom:12}}>{link}</div>
-        <button onClick={copy} style={{background:copied?'rgba(91,109,74,0.12)':'rgba(20,19,20,0.04)',border:'1px solid rgba(20,19,20,0.12)',borderRadius:9999,padding:'7px 14px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.06em',textTransform:'uppercase',color:copied?'#5B6D4A':'#7A7069',cursor:'pointer',transition:'all 0.15s'}}>
+        <div style={{fontSize:12,color:'#252630',wordBreak:'break-all',lineHeight:1.6,marginBottom:12}}>{link}</div>
+        <button onClick={copy} style={{background:copied?'rgba(91,109,74,0.12)':'rgba(37,38,48,0.04)',border:'1px solid rgba(37,38,48,0.12)',borderRadius:9999,padding:'7px 14px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.06em',textTransform:'uppercase',color:copied?'#5B6D4A':'#625D59',cursor:'pointer',transition:'all 0.15s'}}>
           {copied?'✓ Copied!':'Copy link'}
         </button>
       </div>
-      <div style={{background:'rgba(91,109,74,0.06)',borderLeft:'2px solid #5B6D4A',borderRadius:'0 2px 2px 0',padding:'12px 16px',fontSize:13,color:'#141314',lineHeight:1.65,marginBottom:32}}>
+      <div style={{background:'rgba(91,109,74,0.06)',borderLeft:'2px solid #5B6D4A',borderRadius:'0 2px 2px 0',padding:'12px 16px',fontSize:13,color:'#252630',lineHeight:1.65,marginBottom:32}}>
         <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',color:'#5B6D4A',marginBottom:4}}>How to use</div>
         Select the blueprint and tier from the discovery call. Paste the client's Drive folder link. Copy the URL and paste into their welcome email. The intake loads pre-configured for their build.
       </div>
-      <button onClick={onBack} style={{background:'none',border:'none',padding:0,fontFamily:"'Google Sans Flex', sans-serif",fontSize:13,color:'#7A7069',cursor:'pointer'}}>← Back</button>
+      <button onClick={onBack} style={{background:'none',border:'none',padding:0,fontFamily:"'Google Sans Flex', sans-serif",fontSize:13,color:'#625D59',cursor:'pointer'}}>← Back</button>
     </div>
   </div>;
 }
@@ -2202,44 +2227,44 @@ function LandingPage({onStart,driveUrl,bpMeta,tier,onGenerator}){
     'Any credentials, certifications, or professional standing',
     'Your social media profile links',
   ];
-  return<div style={{minHeight:'100vh',background:'#FCF9F5',fontFamily:"'Google Sans Flex', sans-serif",color:'#141314'}}>
-    <div style={{height:50,background:'#141314',display:'flex',alignItems:'center',gap:12,padding:'0 24px'}}>
+  return<div style={{minHeight:'100vh',background:'#FBF8F6',fontFamily:"'Google Sans Flex', sans-serif",color:'#252630'}}>
+    <div style={{height:50,background:'#252630',display:'flex',alignItems:'center',gap:12,padding:'0 24px'}}>
       <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:14,fontWeight:400,color:'white',letterSpacing:'0.02em'}}>The Blueprint System</span>
       <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,color:'rgba(255,255,255,0.9)',background:'rgba(255,255,255,0.12)',padding:'3px 8px',borderRadius:12,letterSpacing:'0.04em',textTransform:'uppercase',flexShrink:0}}>{bpMeta.name} · {bpMeta.name==='Speaker Blueprint'?'One-Page':(tier==='elevate'?'Elevate':'Emerge')}</span>
     </div>
     <div style={{maxWidth:600,margin:'0 auto',padding:'36px 18px 60px'}}>
-      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,marginBottom:10}}>Your website starts here</div>
-      <h1 style={{fontSize:38,fontWeight:400,color:'#141314',lineHeight:1.2,marginBottom:16,letterSpacing:'-0.01em'}}>
+      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:10}}>Your website starts here</div>
+      <h1 style={{fontSize:38,fontWeight:400,color:'#252630',lineHeight:1.2,marginBottom:16,letterSpacing:'-0.01em'}}>
         <span style={{fontFamily:"'Google Sans Flex', sans-serif"}}>Let's build your site.</span><br/>
-        <span style={{fontFamily:"'Google Sans Flex', sans-serif",color:'#141314'}}>Start with your content.</span>
+        <span style={{fontFamily:"'Google Sans Flex', sans-serif",color:'#252630'}}>Start with your content.</span>
       </h1>
-      <p style={{fontSize:16,color:'#141314',lineHeight:1.7,marginBottom:12}}>This intake walks you through every section of your {bpMeta.name} — one at a time, in the same order your site is built. For each section you will find clear guidance on what to write, how long it should be, and why it matters.</p>
-      <p style={{fontSize:16,color:'#141314',lineHeight:1.7,marginBottom:32}}>When you submit, Victoria receives everything organized and ready to build from. Most clients finish in <strong>{timeEstimate}</strong>.</p>
-      <div style={{background:'#fff',border:'1px solid rgba(20,19,20,0.12)',borderRadius:12,padding:20,marginBottom:32}}>
-        <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,marginBottom:14}}>Before you start — have these ready</div>
-        {checklist.map((item,i)=><div key={i} style={{display:'flex',gap:12,marginBottom:10,fontSize:13.5,color:'#141314',lineHeight:1.5}}>
+      <p style={{fontSize:16,color:'#252630',lineHeight:1.7,marginBottom:12}}>This intake walks you through every section of your {bpMeta.name} — one at a time, in the same order your site is built. For each section you will find clear guidance on what to write, how long it should be, and why it matters.</p>
+      <p style={{fontSize:16,color:'#252630',lineHeight:1.7,marginBottom:32}}>When you submit, Victoria receives everything organized and ready to build from. Most clients finish in <strong>{timeEstimate}</strong>.</p>
+      <div style={{background:'#fff',border:'1px solid rgba(37,38,48,0.12)',borderRadius:12,padding:20,marginBottom:32}}>
+        <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:14}}>Before you start — have these ready</div>
+        {checklist.map((item,i)=><div key={i} style={{display:'flex',gap:12,marginBottom:10,fontSize:13.5,color:'#252630',lineHeight:1.5}}>
           <div style={{width:20,height:20,background:`${bpMeta.color}18`,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,fontSize:11,color:bpMeta.color,fontWeight:500,marginTop:1}}>{i+1}</div>
           {item}
         </div>)}
       </div>
       {driveUrl&&<div style={{background:`${bpMeta.color}0e`,border:`1px solid ${bpMeta.color}33`,borderRadius:12,padding:16,marginBottom:28,display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,flexWrap:'wrap'}}>
         <div>
-          <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,marginBottom:3}}>Your project folder</div>
-          <div style={{fontSize:13,color:'#141314'}}>Upload your photos and files here as you go through the intake.</div>
+          <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:3}}>Your project folder</div>
+          <div style={{fontSize:13,color:'#252630'}}>Upload your photos and files here as you go through the intake.</div>
         </div>
         <button onClick={()=>window.open(driveUrl,'_blank','noopener,noreferrer')} style={{background:bpMeta.color,color:'white',border:'none',borderRadius:9999,padding:'10px 22px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:13,fontWeight:500,cursor:'pointer',flexShrink:0}}>
           📁 Open folder →
         </button>
       </div>}
-      <div style={{background:'#141314',borderRadius:12,padding:'16px 20px',marginBottom:32,fontSize:13,color:'rgba(255,255,255,0.65)',lineHeight:1.7}}>
-        <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,display:'block',marginBottom:4}}>AI writing prompts</span>
+      <div style={{background:'#252630',borderRadius:12,padding:'16px 20px',marginBottom:32,fontSize:13,color:'rgba(255,255,255,0.65)',lineHeight:1.7}}>
+        <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',display:'block',marginBottom:4}}>AI writing prompts</span>
         After completing your Business Profile, you will receive a personalized learning prompt. Paste it into your chosen AI first, then use each page and section prompt in that same conversation. Check every draft for accuracy and make it yours.
       </div>
       <button className="lp-btn" onClick={onStart} style={{background:bpMeta.color,color:'white',border:'none',borderRadius:9999,padding:'15px 36px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:18,fontWeight:400,cursor:'pointer',letterSpacing:'0.01em',transition:'all 0.15s',display:'inline-flex',alignItems:'center',gap:10}}>
         Start my intake →
       </button>
-      <div style={{marginTop:40,paddingTop:24,borderTop:'1px solid rgba(20,19,20,0.12)'}}>
-        <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.08em',textTransform:'uppercase',color:'#7A7069',marginBottom:8}}>For Victoria</div>
+      <div style={{marginTop:40,paddingTop:24,borderTop:'1px solid rgba(37,38,48,0.12)'}}>
+        <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.08em',textTransform:'uppercase',color:'#625D59',marginBottom:8}}>For Victoria</div>
         <button onClick={onGenerator} style={{background:'none',border:'none',padding:0,fontFamily:"'Google Sans Flex', sans-serif",fontSize:13,color:bpMeta.color,cursor:'pointer',textDecoration:'underline',textUnderlineOffset:3}}>Generate a client intake link →</button>
       </div>
     </div>
@@ -2253,19 +2278,19 @@ function ProfileStep({profile,setProfile,onNext,bpMeta}){
   const isMobile=useIsMobile();
   const upd=(k,v)=>setProfile(p=>({...p,[k]:v}));
   const pf=(label,key,ph,hint)=><div style={{marginBottom:20}}>
-    <div style={{fontSize:13,fontWeight:500,color:'#141314',marginBottom:4}}>{label}</div>
-    {hint&&<div style={{fontSize:12,color:'#7A7069',marginBottom:6}}>{hint}</div>}
+    <div style={{fontSize:13,fontWeight:500,color:'#252630',marginBottom:4}}>{label}</div>
+    {hint&&<div style={{fontSize:12,color:'#625D59',marginBottom:6}}>{hint}</div>}
     <input style={st.input} value={profile[key]||''} onChange={e=>upd(key,e.target.value)} placeholder={ph}/>
   </div>;
-  return<div style={{flex:1,overflowY:'auto',padding:'26px 34px 40px',background:'#FCF9F5'}}>
-    <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,marginBottom:6}}>Step 01 of 03</div>
-    <h1 style={{fontSize:26,fontWeight:400,color:'#141314',lineHeight:1.2,margin:'0 0 4px'}}>
+  return<div style={{flex:1,overflowY:'auto',padding:'26px 34px 40px',background:'#FBF8F6'}}>
+    <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:6}}>Step 01 of 03</div>
+    <h1 style={{fontSize:26,fontWeight:400,color:'#252630',lineHeight:1.2,margin:'0 0 4px'}}>
       <span style={{fontFamily:"'Google Sans Flex', sans-serif"}}>Business </span>
-      <span style={{fontFamily:"'Google Sans Flex', sans-serif",color:'#141314'}}>profile</span>
+      <span style={{fontFamily:"'Google Sans Flex', sans-serif",color:'#252630'}}>profile</span>
     </h1>
-    <p style={{fontSize:13,color:'#7A7069',marginBottom:20}}>First, tell us about your business. Next, you will get one personalized prompt to teach your chosen AI about it before you start writing your website.</p>
-    <div style={{background:`${bpMeta.color}0e`,borderLeft:`2px solid ${bpMeta.color}`,padding:'10px 14px',marginBottom:24,fontSize:13,lineHeight:1.65,color:'#141314'}}>
-      <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,display:'block',marginBottom:4}}>How this is used</span>
+    <p style={{fontSize:13,color:'#625D59',marginBottom:20}}>First, tell us about your business. Next, you will get one personalized prompt to teach your chosen AI about it before you start writing your website.</p>
+    <div style={{background:`${bpMeta.color}0e`,borderLeft:`2px solid ${bpMeta.color}`,padding:'10px 14px',marginBottom:24,fontSize:13,lineHeight:1.65,color:'#252630'}}>
+      <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',display:'block',marginBottom:4}}>How this is used</span>
       Your answers will be used to generate a business learning prompt for you to review and copy into an AI tool of your choice. They are also included in your completed intake submission. Only share information you are comfortable sending to that AI provider.
     </div>
     {pf(bpMeta.name==='Speaker Blueprint'?'Your name':'Business name','biz',bpMeta.name==='Speaker Blueprint'?'e.g. Dr. Sabrina Jackson':'e.g. Austin Greenworks · Naomi Crawford Photography',null)}
@@ -2275,68 +2300,68 @@ function ProfileStep({profile,setProfile,onNext,bpMeta}){
     {pf('In business since (year)','since','e.g. 2014',null)}
     {pf(bpMeta.name==='Speaker Blueprint'?'Your ideal audience or event type':'Your ideal customer','ideal',bpMeta.name==='Speaker Blueprint'?'e.g. corporate leadership conferences · university audiences · women\'s retreats':'e.g. busy Austin homeowners · couples planning intimate Portland weddings',bpMeta.name==='Speaker Blueprint'?'The audience or event type you\'re the best fit for.':'The person most likely to hire you or buy from you.')}
     <div style={{marginBottom:20}}>
-      <div style={{fontSize:13,fontWeight:500,color:'#141314',marginBottom:4}}>What sets you apart</div>
-      <div style={{fontSize:12,color:'#7A7069',marginBottom:6}}>The one or two things that genuinely differentiate you from anyone else doing what you do.</div>
+      <div style={{fontSize:13,fontWeight:500,color:'#252630',marginBottom:4}}>What sets you apart</div>
+      <div style={{fontSize:12,color:'#625D59',marginBottom:6}}>The one or two things that genuinely differentiate you from anyone else doing what you do.</div>
       <textarea style={{...st.input,minHeight:72,resize:'vertical',lineHeight:1.6}} value={profile.differentiator||''} onChange={e=>upd('differentiator',e.target.value)} placeholder='e.g. Same-day quotes guaranteed · or · I only take 20 weddings a year so every client gets my full attention · or · All products handmade in small batches with organic ingredients'/>
     </div>
     <div style={{marginBottom:24}}>
-      <div style={{fontSize:13,fontWeight:500,color:'#141314',marginBottom:8}}>Tone preference</div>
+      <div style={{fontSize:13,fontWeight:500,color:'#252630',marginBottom:8}}>Tone preference</div>
       <div style={{display:'flex',flexWrap:'wrap',gap:8}}>
-        {TONE_OPTIONS.map(t=><button key={t} onClick={()=>upd('tone',t)} style={{background:profile.tone===t?bpMeta.color:'#fff',color:profile.tone===t?'white':'#141314',border:`1px solid ${profile.tone===t?bpMeta.color:'rgba(20,19,20,0.12)'}`,borderRadius:9999,padding:'7px 14px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:13,cursor:'pointer',transition:'all 0.15s'}}>{t}</button>)}
+        {TONE_OPTIONS.map(t=><button key={t} onClick={()=>upd('tone',t)} style={{background:profile.tone===t?bpMeta.color:'#fff',color:profile.tone===t?'white':'#252630',border:`1px solid ${profile.tone===t?bpMeta.color:'rgba(37,38,48,0.12)'}`,borderRadius:9999,padding:'7px 14px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:13,cursor:'pointer',transition:'all 0.15s'}}>{t}</button>)}
       </div>
     </div>
 
     {/* ── Contact details ── */}
-    <div style={{marginTop:28,paddingTop:24,borderTop:'1px solid rgba(20,19,20,0.10)'}}>
-      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,marginBottom:14}}>Contact details</div>
+    <div style={{marginTop:28,paddingTop:24,borderTop:'1px solid rgba(37,38,48,0.10)'}}>
+      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:14}}>Contact details</div>
       {pf('Business email address','email','e.g. hello@yourbusiness.com','This will be used for site contact forms and is not shared with anyone.')}
       {pf('Business phone number (optional)','phone','e.g. (512) 555-0123',null)}
       {pf('Business address (if brick and mortar or service area)','address','e.g. 123 Main St, Austin TX 78701 · or · Serving all of Metro Detroit',null)}
     </div>
     {/* ── Online presence ── */}
-    <div style={{marginTop:28,paddingTop:24,borderTop:'1px solid rgba(20,19,20,0.10)'}}>
-      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,marginBottom:14}}>Online presence</div>
+    <div style={{marginTop:28,paddingTop:24,borderTop:'1px solid rgba(37,38,48,0.10)'}}>
+      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:14}}>Online presence</div>
       {pf('Existing website URL (if you have one)','existingUrl','e.g. https://www.yoursite.com · or · None',null)}
       {pf('Any other online presence','otherLinks','e.g. Linktree, Etsy shop, Google Business Profile — paste links separated by commas',null)}
     </div>
     {/* ── Existing brand ── */}
-    <div style={{marginTop:28,paddingTop:24,borderTop:'1px solid rgba(20,19,20,0.10)'}}>
-      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,marginBottom:6}}>Existing brand (if you have one)</div>
-      <p style={{fontSize:12,color:'#7A7069',marginBottom:14,lineHeight:1.6}}>If you already have brand colors and fonts, enter them here. If you are starting fresh, leave these blank — you will choose your palette and font pairing on the next step.</p>
+    <div style={{marginTop:28,paddingTop:24,borderTop:'1px solid rgba(37,38,48,0.10)'}}>
+      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:6}}>Existing brand (if you have one)</div>
+      <p style={{fontSize:12,color:'#625D59',marginBottom:14,lineHeight:1.6}}>If you already have brand colors and fonts, enter them here. If you are starting fresh, leave these blank — you will choose your palette and font pairing on the next step.</p>
       {pf('Existing brand colors (hex codes)','existingColors','e.g. #2C4A3E, #F5F0E8, #C4956A · or · None yet — I\'ll choose on the next step',null)}
       {pf('Existing brand fonts (if you know them)','existingFonts','e.g. Playfair Display for headings, Lato for body · or · None yet',null)}
     </div>
     {/* ── Inspiration ── */}
-    <div style={{marginTop:28,paddingTop:24,borderTop:'1px solid rgba(20,19,20,0.10)'}}>
-      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,marginBottom:14}}>Design inspiration</div>
+    <div style={{marginTop:28,paddingTop:24,borderTop:'1px solid rgba(37,38,48,0.10)'}}>
+      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:14}}>Design inspiration</div>
       <div style={{marginBottom:20}}>
-        <div style={{fontSize:13,fontWeight:500,color:'#141314',marginBottom:4}}>Websites you love the look or feel of</div>
-        <div style={{fontSize:12,color:'#7A7069',marginBottom:6}}>Paste URLs if possible — can be any industry, not just yours.</div>
+        <div style={{fontSize:13,fontWeight:500,color:'#252630',marginBottom:4}}>Websites you love the look or feel of</div>
+        <div style={{fontSize:12,color:'#625D59',marginBottom:6}}>Paste URLs if possible — can be any industry, not just yours.</div>
         <textarea style={{...st.input,minHeight:68,resize:'vertical',lineHeight:1.6}} value={profile.inspoLove||''} onChange={e=>upd('inspoLove',e.target.value)} placeholder={'e.g. https://www.tonyrobbins.com · https://www.studiodiy.com\nWhat I love about them: clean layouts, strong CTAs, confident copy'}/>
       </div>
       <div style={{marginBottom:20}}>
-        <div style={{fontSize:13,fontWeight:500,color:'#141314',marginBottom:4}}>Styles or vibes to avoid</div>
-        <div style={{fontSize:12,color:'#7A7069',marginBottom:6}}>Anything you definitely do not want — colors, styles, layouts, energy.</div>
+        <div style={{fontSize:13,fontWeight:500,color:'#252630',marginBottom:4}}>Styles or vibes to avoid</div>
+        <div style={{fontSize:12,color:'#625D59',marginBottom:6}}>Anything you definitely do not want — colors, styles, layouts, energy.</div>
         <textarea style={{...st.input,minHeight:56,resize:'vertical',lineHeight:1.6}} value={profile.inspoAvoid||''} onChange={e=>upd('inspoAvoid',e.target.value)} placeholder={'e.g. Dark backgrounds, overly corporate feels, clip art, Comic Sans energy'}/>
       </div>
     </div>
     {/* ── Privacy policy ── */}
-    <div style={{marginTop:28,paddingTop:24,borderTop:'1px solid rgba(20,19,20,0.10)'}}>
-      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,marginBottom:6}}>Privacy policy</div>
-      <div style={{background:'rgba(20,19,20,0.04)',borderLeft:'2px solid rgba(20,19,20,0.16)',padding:'10px 14px',marginBottom:14,fontSize:12.5,color:'#141314',lineHeight:1.7}}>
+    <div style={{marginTop:28,paddingTop:24,borderTop:'1px solid rgba(37,38,48,0.10)'}}>
+      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:6}}>Privacy policy</div>
+      <div style={{background:'rgba(37,38,48,0.04)',borderLeft:'2px solid rgba(37,38,48,0.16)',padding:'10px 14px',marginBottom:14,fontSize:12.5,color:'#252630',lineHeight:1.7}}>
         Because your site will collect visitor information through forms, a privacy policy is a legal requirement. The Pier Collective offers Termageddon — an auto-updating privacy policy service that keeps you covered as laws change. Setup is $49 + $129/year, and we handle everything.
       </div>
-      <div style={{fontSize:13,fontWeight:500,color:'#141314',marginBottom:8}}>Would you like to add Termageddon to your plan?</div>
+      <div style={{fontSize:13,fontWeight:500,color:'#252630',marginBottom:8}}>Would you like to add Termageddon to your plan?</div>
       <div style={{display:'flex',flexWrap:'wrap',gap:8}}>
         {['Yes — please add Termageddon to my plan','No — I already have a privacy policy','No — I will handle it myself later'].map(opt=>(
-          <button key={opt} onClick={()=>upd('termageddon',opt)} style={{background:profile.termageddon===opt?bpMeta.color:'#fff',color:profile.termageddon===opt?'white':'#141314',border:`1px solid ${profile.termageddon===opt?bpMeta.color:'rgba(20,19,20,0.12)'}`,borderRadius:9999,padding:'7px 14px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:12.5,cursor:'pointer',transition:'all 0.15s'}}>{opt}</button>
+          <button key={opt} onClick={()=>upd('termageddon',opt)} style={{background:profile.termageddon===opt?bpMeta.color:'#fff',color:profile.termageddon===opt?'white':'#252630',border:`1px solid ${profile.termageddon===opt?bpMeta.color:'rgba(37,38,48,0.12)'}`,borderRadius:9999,padding:'7px 14px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:12.5,cursor:'pointer',transition:'all 0.15s'}}>{opt}</button>
         ))}
       </div>
     </div>
     {/* ── Anything else ── */}
-    <div style={{marginTop:28,paddingTop:24,borderTop:'1px solid rgba(20,19,20,0.10)',marginBottom:28}}>
-      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,marginBottom:6}}>Anything else?</div>
-      <div style={{fontSize:12,color:'#7A7069',marginBottom:8}}>Anything else you would like Victoria to know about your business or your vision for the site.</div>
+    <div style={{marginTop:28,paddingTop:24,borderTop:'1px solid rgba(37,38,48,0.10)',marginBottom:28}}>
+      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:6}}>Anything else?</div>
+      <div style={{fontSize:12,color:'#625D59',marginBottom:8}}>Anything else you would like Victoria to know about your business or your vision for the site.</div>
       <textarea style={{...st.input,minHeight:80,resize:'vertical',lineHeight:1.6}} value={profile.anythingElse||''} onChange={e=>upd('anythingElse',e.target.value)} placeholder={'e.g. I want the site to feel very different from competitors in my area. I also have a launch date in mind — April 1st.'}/>
     </div>
     <button onClick={onNext} style={{background:bpMeta.color,color:'#fff',border:'none',borderRadius:9999,padding:'12px 28px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:13.5,fontWeight:500,cursor:'pointer',display:'inline-flex',alignItems:'center',gap:6}}>
@@ -2386,15 +2411,15 @@ function Intake({profile,details,driveUrl,bpMeta,pages,bpKey,tier,design,onGoToP
     finally{setSubmitting(false);}
   };
 
-  if(submitted)return<div style={{height:'100%',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',background:'#FCF9F5',textAlign:'center',padding:40}}>
+  if(submitted)return<div style={{height:'100%',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',background:'#FBF8F6',textAlign:'center',padding:40}}>
     <div style={{width:52,height:52,background:bpMeta.color,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',marginBottom:16,fontSize:22,color:'white'}}>✓</div>
-    <h1 style={{fontSize:32,fontWeight:400,color:'#141314',marginBottom:8}}>
+    <h1 style={{fontSize:32,fontWeight:400,color:'#252630',marginBottom:8}}>
       <span style={{fontFamily:"'Google Sans Flex', sans-serif"}}>Content </span>
-      <span style={{fontFamily:"'Google Sans Flex', sans-serif",color:'#141314'}}>submitted</span>
+      <span style={{fontFamily:"'Google Sans Flex', sans-serif",color:'#252630'}}>submitted</span>
     </h1>
-    <p style={{fontSize:14,color:'#7A7069',lineHeight:1.7,maxWidth:380,marginBottom:24}}>Your content is on its way to Victoria. She will review everything and be in touch within 2 business days. Your site will be live within two weeks of receiving complete content.</p>
-    <div style={{padding:'14px 20px',background:`${bpMeta.color}0e`,borderRadius:12,borderLeft:`2px solid ${bpMeta.color}`,fontSize:13,color:'#141314',maxWidth:380,textAlign:'left'}}>
-      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,marginBottom:6}}>What happens next</div>
+    <p style={{fontSize:14,color:'#625D59',lineHeight:1.7,maxWidth:380,marginBottom:24}}>Your content is on its way to Victoria. She will review everything and be in touch within 2 business days. Your site will be live within two weeks of receiving complete content.</p>
+    <div style={{padding:'14px 20px',background:`${bpMeta.color}0e`,borderRadius:12,borderLeft:`2px solid ${bpMeta.color}`,fontSize:13,color:'#252630',maxWidth:380,textAlign:'left'}}>
+      <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:6}}>What happens next</div>
       Victoria reviews your content and follows up with any clarifying questions. Once confirmed, your build begins.
     </div>
   </div>;
@@ -2402,13 +2427,13 @@ function Intake({profile,details,driveUrl,bpMeta,pages,bpKey,tier,design,onGoToP
   return<>
     {showTour&&<TourOverlay bpMeta={bpMeta} onDone={dismissTour} isMobile={isMobile}/>}
     {/* Top header bar */}
-    <div style={{minHeight:isMobile?54:50,background:'#141314',display:'flex',alignItems:'center',gap:isMobile?8:12,padding:isMobile?'0 16px':'0 20px',flexShrink:0}}>
+    <div style={{minHeight:isMobile?54:50,background:'#252630',display:'flex',alignItems:'center',gap:isMobile?8:12,padding:isMobile?'0 16px':'0 20px',flexShrink:0}}>
       {!isMobile&&<span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:14,fontWeight:400,color:'white',letterSpacing:'0.02em'}}>The Blueprint System</span>}
       <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,color:'rgba(255,255,255,0.9)',background:'rgba(255,255,255,0.12)',padding:'3px 8px',borderRadius:12,letterSpacing:'0.04em',textTransform:'uppercase',flexShrink:0}}>{bpMeta.name.replace(' Blueprint','')}</span>
       <div style={{flex:1,height:3,background:'rgba(255,255,255,0.1)',borderRadius:2,overflow:'hidden'}}>
         <div style={{height:'100%',background:bpMeta.color,width:pct+'%',transition:'width 0.4s ease'}}/>
       </div>
-      <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,color:'rgba(255,255,255,0.35)',flexShrink:0}}>{done.size}/{total}</span>
+      <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,color:'#C5C5CD',flexShrink:0}}>{done.size}/{total}</span>
       {isMobile&&<button onClick={()=>setShowTour(true)} style={{background:'none',border:'none',color:'rgba(255,255,255,0.4)',fontSize:16,cursor:'pointer',padding:'0 4px',flexShrink:0}} title="Show tour">?</button>}
     </div>
     {/* Mobile page and section navigation */}
@@ -2446,25 +2471,25 @@ function Intake({profile,details,driveUrl,bpMeta,pages,bpKey,tier,design,onGoToP
     </div>}
     <div style={{flex:1,display:'flex',overflow:'hidden'}}>
       {/* Sidebar — desktop only */}
-      {!isMobile&&<div style={{width:196,background:'#141314',overflowY:'auto',flexShrink:0,padding:'8px 0 24px'}}>
+      {!isMobile&&<div className="tpc-desktop-sidebar" style={{width:220,background:'#252630',overflowY:'auto',flexShrink:0,padding:'8px 0 24px'}}>
         {/* Back to earlier steps */}
         <div style={{padding:'10px 14px 6px',borderBottom:'1px solid rgba(255,255,255,0.06)',marginBottom:6}}>
-          <button onClick={onGoToProfile} style={{display:'flex',alignItems:'center',gap:6,background:'none',border:'none',padding:'4px 6px 4px 0',cursor:'pointer',color:'rgba(255,255,255,0.35)',fontFamily:"'Google Sans Flex', sans-serif",fontSize:11,width:'100%',textAlign:'left',transition:'color 0.15s'}}
+          <button onClick={onGoToProfile} style={{display:'flex',alignItems:'center',gap:6,background:'none',border:'none',padding:'4px 6px 4px 0',cursor:'pointer',color:'#C5C5CD',fontFamily:"'Google Sans Flex', sans-serif",fontSize:11,width:'100%',textAlign:'left',transition:'color 0.15s'}}
             onMouseEnter={e=>e.currentTarget.style.color='rgba(255,255,255,0.7)'}
-            onMouseLeave={e=>e.currentTarget.style.color='rgba(255,255,255,0.35)'}>
+            onMouseLeave={e=>e.currentTarget.style.color='#C5C5CD'}>
             <span style={{fontSize:9}}>←</span> Business Profile
           </button>
           {ACTIVE_BLUEPRINTS.includes(bpKey)&&<><button className="tpc-sidebar-link" onClick={onGoToDetails}>← Business Details</button><button className="tpc-sidebar-link" onClick={onGoToLearning}>← AI Learning Prompt</button></>}
-          <button onClick={onGoToDesign} style={{display:'flex',alignItems:'center',gap:6,background:'none',border:'none',padding:'4px 6px 4px 0',cursor:'pointer',color:'rgba(255,255,255,0.35)',fontFamily:"'Google Sans Flex', sans-serif",fontSize:11,width:'100%',textAlign:'left',transition:'color 0.15s'}}
+          <button onClick={onGoToDesign} style={{display:'flex',alignItems:'center',gap:6,background:'none',border:'none',padding:'4px 6px 4px 0',cursor:'pointer',color:'#C5C5CD',fontFamily:"'Google Sans Flex', sans-serif",fontSize:11,width:'100%',textAlign:'left',transition:'color 0.15s'}}
             onMouseEnter={e=>e.currentTarget.style.color='rgba(255,255,255,0.7)'}
-            onMouseLeave={e=>e.currentTarget.style.color='rgba(255,255,255,0.35)'}>
+            onMouseLeave={e=>e.currentTarget.style.color='#C5C5CD'}>
             <span style={{fontSize:9}}>←</span> Design Preferences
           </button>
         </div>
         {pages.map(pg=>{
           const si=ALL.findIndex(s=>s.page.id===pg.id);
           return<div key={pg.id}>
-            <div onClick={()=>jump(si)} style={{padding:'8px 14px 5px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:9.5,letterSpacing:'0.1em',textTransform:'uppercase',color:'rgba(255,255,255,0.28)',display:'flex',alignItems:'center',gap:6,cursor:'pointer',userSelect:'none'}}>
+            <div onClick={()=>jump(si)} style={{padding:'8px 14px 5px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:9.5,letterSpacing:'0.1em',textTransform:'uppercase',color:'#D6A03B',display:'flex',alignItems:'center',gap:6,cursor:'pointer',userSelect:'none'}}>
               <span style={{fontSize:8.5,background:'rgba(255,255,255,0.07)',borderRadius:12,padding:'1px 5px'}}>{pg.num}</span>
               {pg.name}
               {pg.tag&&<span style={{fontSize:8,color:bpMeta.color,opacity:0.7}}>E</span>}
@@ -2473,7 +2498,7 @@ function Intake({profile,details,driveUrl,bpMeta,pages,bpKey,tier,design,onGoToP
               const idx=ALL.findIndex(s=>s.id===sec.id&&s.page.id===pg.id);
               const isOn=idx===step,isDn=done.has(idx);
               return<div key={sec.id} className={`sb-s${isOn?' on':''}${isDn&&!isOn?' dn':''}`} style={{'--bp-color':bpMeta.color}} onClick={()=>jump(idx)}>
-                <div style={{width:5,height:5,borderRadius:'50%',background:isDn?bpMeta.color:'rgba(255,255,255,0.15)',flexShrink:0}}/>
+                <div style={{width:5,height:5,borderRadius:'50%',background:isDn?'#D6A03B':'rgba(255,255,255,0.15)',flexShrink:0}}/>
                 {sec.name.replace(' [Elevate]','').replace(' [New]','').substring(0,30)}
               </div>;
             })}
@@ -2481,48 +2506,48 @@ function Intake({profile,details,driveUrl,bpMeta,pages,bpKey,tier,design,onGoToP
         })}
       </div>}
       {/* Main content area */}
-      <div key={step} className="tpc-intake-main" style={{flex:1,minWidth:0,overflowY:'auto',padding:isMobile?'22px 18px 42px':'26px 34px 40px',background:'#FCF9F5'}}>
-        {!isMobile&&<div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color}}>
+      <div key={step} className="tpc-intake-main" style={{flex:1,minWidth:0,overflowY:'auto',padding:isMobile?'22px 18px 42px':'26px 34px 40px',background:'#FBF8F6'}}>
+        {!isMobile&&<div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518'}}>
           Page {cur.page.num} — {cur.page.name}
         </div>}
-        <h1 style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:isMobile?22:26,fontWeight:400,color:'#141314',lineHeight:1.2,margin:isMobile?'6px 0 2px':'4px 0 2px'}}>
+        <h1 style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:isMobile?22:26,fontWeight:400,color:'#252630',lineHeight:1.2,margin:isMobile?'6px 0 2px':'4px 0 2px'}}>
           {cur.name.replace(' [Elevate]','').replace(' [New]','')}
           {cur.tag&&<span style={{fontSize:12,fontWeight:400,color:bpMeta.color,marginLeft:8,fontFamily:"'Google Sans Flex', sans-serif"}}>{cur.tag}</span>}
         </h1>
-        {cur.sub&&<p style={{fontSize:13,color:'#7A7069',marginBottom:16}}>{cur.sub}</p>}
-        {cur.why&&<div style={{background:`${bpMeta.color}0e`,borderLeft:`2px solid ${bpMeta.color}`,padding:'10px 14px',marginBottom:22,fontSize:13,lineHeight:1.65,color:'#141314'}}>
-          <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',color:bpMeta.color,display:'block',marginBottom:4}}>Why it matters</span>
+        {cur.sub&&<p style={{fontSize:13,color:'#625D59',marginBottom:16}}>{cur.sub}</p>}
+        {cur.why&&<div style={{background:`${bpMeta.color}0e`,borderLeft:`2px solid ${bpMeta.color}`,padding:'10px 14px',marginBottom:22,fontSize:13,lineHeight:1.65,color:'#252630'}}>
+          <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',display:'block',marginBottom:4}}>Why it matters</span>
           {cur.why}
         </div>}
         {sectionAIPlan(cur)?.kind==='faq'&&<div className="tpc-note">Start by adding any questions and answers you already have in the fields below. Then open the optional AI prompt. It will use your existing FAQs and suggest additional questions without repeating them. You can add up to 12 FAQs here.</div>}
         {sectionAIPlan(cur)?.kind==='reviews'&&<div className="tpc-note">Enter your genuine customer reviews below first. The optional AI prompt can help refine their wording for clarity, not create new reviews. Get the reviewer's approval for substantive edits before publishing.</div>}
         {sectionAIPlan(cur)?.kind==='story'&&<div className="tpc-note">Write a few rough notes about how you started, what drew you to the work, and why you do it. The optional AI prompt can help shape your own story into finished copy.</div>}
         {promptText&&<div style={{marginTop:4}}>
-          <div style={{fontSize:13,marginBottom:9,color:'#7A7069'}}>Optional: use AI to work on this specific section, or complete the fields yourself. For FAQs and reviews, enter your existing content below before copying the prompt.</div><button className="ai-btn" onClick={()=>setAi(!ai)} style={{background:'none',border:'1px solid rgba(20,19,20,0.12)',borderRadius:9999,padding:'6px 12px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.06em',textTransform:'uppercase',color:'#7A7069',cursor:'pointer',display:'inline-flex',alignItems:'center',gap:5,transition:'all 0.15s'}}>
+          <div style={{fontSize:13,marginBottom:9,color:'#625D59'}}>Optional: use AI to work on this specific section, or complete the fields yourself. For FAQs and reviews, enter your existing content below before copying the prompt.</div><button className="ai-btn" onClick={()=>setAi(!ai)} style={{background:'none',border:'1px solid rgba(37,38,48,0.12)',borderRadius:9999,padding:'6px 12px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.06em',textTransform:'uppercase',color:'#625D59',cursor:'pointer',display:'inline-flex',alignItems:'center',gap:5,transition:'all 0.15s'}}>
             ✦ {aiPlan?.count===1?'Help me prepare this section':'Help me write this section'} {ai?'↑':'↓'}
           </button>
-          {ai&&<div style={{background:'#141314',borderRadius:20,padding:14,marginTop:9}}>
-            <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',color:'rgba(255,255,255,0.28)',marginBottom:7}}>Copy into the same AI conversation as your business learning prompt</div>
+          {ai&&<div style={{background:'#252630',borderRadius:20,padding:14,marginTop:9}}>
+            <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',color:'#D6A03B',marginBottom:7}}>Copy into the same AI conversation as your business learning prompt</div>
             <button onClick={()=>navigator.clipboard?.writeText(promptText)} style={{background:bpMeta.color,color:'#fff',border:0,borderRadius:9999,padding:'8px 14px',cursor:'pointer',marginBottom:10}}>Copy section prompt</button>
             <div style={{fontSize:12,color:'rgba(255,255,255,0.75)',lineHeight:1.75,whiteSpace:'pre-wrap'}}>{promptText}</div>
           </div>}
         </div>}
         {cur.fields.map(f=><div key={f.id} style={{marginBottom:20}}>
-          <div style={{fontSize:13,fontWeight:500,color:'#141314',marginBottom:4,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+          <div style={{fontSize:13,fontWeight:500,color:'#252630',marginBottom:4,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
             <span>{f.label}</span>
-            {f.guidance&&(f.type==='text'||f.type==='sel'||f.type==='checks')&&<span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,color:'#7A7069'}}>{f.guidance}</span>}
+            {f.guidance&&(f.type==='text'||f.type==='sel'||f.type==='checks')&&<span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,color:'#625D59'}}>{f.guidance}</span>}
           </div>
           <Field f={f} val={get(cur.id,f.id,f.type==='checks'||f.type==='cards'||f.type==='rep'?[]:'')} onChange={v=>setField(cur.id,f.id,v)} driveUrl={driveUrl} bpColor={bpMeta.color}/>
         </div>)}
-        {error&&<div style={{marginTop:16,padding:'10px 14px',background:'rgba(48,65,240,0.06)',borderLeft:'2px solid #3041F0',borderRadius:12,fontSize:13,color:'#3041F0'}}>{error}</div>}
+        {error&&<div style={{marginTop:16,padding:'10px 14px',background:'rgba(6,35,114,0.06)',borderLeft:'2px solid #062372',borderRadius:12,fontSize:13,color:'#062372'}}>{error}</div>}
       </div>
     </div>
-    <div className="tpc-intake-footer" style={{minHeight:isMobile?72:60,background:isMobile?'#141314':'#fff',borderTop:'1px solid rgba(20,19,20,0.12)',display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,padding:isMobile?'10px 16px':'0 34px',flexShrink:0,position:'relative',zIndex:10}}>
-      <button onClick={back} disabled={step===0||submitting} style={{background:'none',color:isMobile?'#fff':'#141314',border:isMobile?'1px solid rgba(255,255,255,0.75)':'1px solid rgba(20,19,20,0.12)',borderRadius:9999,padding:isMobile?'12px 18px':'8px 20px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:isMobile?13:13.5,cursor:step===0?'not-allowed':'pointer',opacity:step===0?0.35:1}}>← Back</button>
-      {!isMobile&&<span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,color:'#7A7069'}}>{cur.page.name}</span>}
+    <div className="tpc-intake-footer" style={{minHeight:isMobile?72:60,background:isMobile?'#252630':'#fff',borderTop:'1px solid rgba(37,38,48,0.12)',display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,padding:isMobile?'10px 16px':'0 34px',flexShrink:0,position:'relative',zIndex:10}}>
+      <button onClick={back} disabled={step===0||submitting} style={{background:'none',color:isMobile?'#fff':'#252630',border:isMobile?'1px solid rgba(255,255,255,0.75)':'1px solid rgba(37,38,48,0.12)',borderRadius:9999,padding:isMobile?'12px 18px':'8px 20px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:isMobile?13:13.5,cursor:step===0?'not-allowed':'pointer',opacity:step===0?0.35:1}}>← Back</button>
+      {!isMobile&&<span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,color:'#625D59'}}>{cur.page.name}</span>}
       {step<total-1
         ?<button onClick={next} style={{background:bpMeta.color,color:'#fff',border:'none',borderRadius:9999,padding:isMobile?'12px 18px':'8px 20px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:isMobile?13:13.5,fontWeight:500,cursor:'pointer'}}>Next →</button>
-        :<button onClick={handleSubmit} disabled={submitting} style={{background:submitting?'#7A7069':bpMeta.color,color:'#fff',border:'none',borderRadius:9999,padding:isMobile?'12px 16px':'8px 20px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:isMobile?12.5:13.5,fontWeight:500,cursor:submitting?'not-allowed':'pointer',transition:'background 0.2s'}}>
+        :<button onClick={handleSubmit} disabled={submitting} style={{background:submitting?'#625D59':bpMeta.color,color:'#fff',border:'none',borderRadius:9999,padding:isMobile?'12px 16px':'8px 20px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:isMobile?12.5:13.5,fontWeight:500,cursor:submitting?'not-allowed':'pointer',transition:'background 0.2s'}}>
           {submitting?'Sending…':'Submit content ✓'}
         </button>}
     </div>
@@ -2552,7 +2577,7 @@ export default function App(){
     document.documentElement.style.setProperty('--bp-color',bpMeta.color);
   },[]);
 
-  const Header=()=><div style={{height:50,background:'#141314',display:'flex',alignItems:'center',gap:12,padding:'0 20px',flexShrink:0}}>
+  const Header=()=><div style={{height:50,background:'#252630',display:'flex',alignItems:'center',gap:12,padding:'0 20px',flexShrink:0}}>
     <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:14,fontWeight:400,color:'white',letterSpacing:'0.02em'}}>The Blueprint System</span>
     <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,color:'rgba(255,255,255,0.9)',background:'rgba(255,255,255,0.12)',padding:'3px 8px',borderRadius:12,letterSpacing:'0.04em',textTransform:'uppercase'}}>{bpMeta.name.replace(' Blueprint','')} · {bpMeta.name==='Speaker Blueprint'?'One-Page':(tier==='elevate'?'Elevate':'Emerge')}</span>
   </div>;
