@@ -52,7 +52,7 @@ const BUSINESS_QUESTIONS = {
     {id:'process',label:'What happens from first contact through completing the work?',hint:'Describe the real steps, not a polished marketing version.',kind:'process'},
     {id:'pricing',label:'How do you charge and what can customers expect?',hint:'Include confirmed starting prices, rates, or how pricing is determined.',kind:'pricing'},
     {id:'proof',label:'What evidence of your work can you share?',hint:'Reviews, projects, results you can verify, credentials, or examples. It is fine to be new.'},
-    {id:'questions',label:'What do customers ask or worry about most?',hint:'List the questions you answer repeatedly.'},
+    {id:'questions',label:'What do customers ask or worry about most?',hint:'List questions you already hear or expect based on your actual services. If you are new, say so.'},
     {id:'response',label:'What happens immediately after someone takes the website’s main action?',hint:'Include how you respond and the realistic timeframe.',kind:'process'},
   ],
   quote:[
@@ -74,7 +74,7 @@ const BUSINESS_QUESTIONS = {
     {id:'preparation',label:'How should clients prepare, and is there any aftercare?',kind:'process'},
     {id:'cancellation',label:'What is your cancellation and rescheduling policy?',kind:'policy'},
     {id:'deposits',label:'Do you require deposits, and how are late arrivals or no-shows handled?',kind:'policy'},
-    {id:'bookingTool',label:'Which client-managed booking tool or link do you use?',hint:'Leave blank if you need to choose a compatible tool.'},
+    {id:'bookingTool',label:'Which client-managed booking tool or link do you use?',hint:'Name the booking tool and include its link if you use one; otherwise explain your established booking process.'},
   ],
   inquiry:[
     {id:'projects',label:'What project types and deliverables do you accept?',kind:'services'},
@@ -87,289 +87,272 @@ const BUSINESS_QUESTIONS = {
 };
 const ACTIVE_BLUEPRINTS=['quote','consultation','booking','inquiry'];
 function detailQuestions(bpKey){return [...BUSINESS_QUESTIONS.shared,...(BUSINESS_QUESTIONS[bpKey]||[])];}
-// Each business decision has its own discovery questions, evaluation criteria, and deliverable.
-// Keys are the existing questionnaire IDs, so this does not change saved answers.
-const DECISION_GUIDES={
-  shared:{
-    services:{ask:'Ask what work I can competently deliver now, what resources or licenses I have, and which customer problems I most want to solve.',evaluate:'Help me separate core services, optional add-ons, and services I should not promise yet. Consider demand, delivery capacity, and the difference between a service and a package.',output:'Create a practical service menu with each confirmed service name, what is included, what is excluded or still undecided, and who it serves. Offer up to three possible groupings only if useful.'},
-    audience:{ask:'Ask about the people who have the problem I solve, the circumstances that make them ready to hire, and any limits on who I can realistically serve.',evaluate:'Differentiate ideal clients from broad demographics. Consider customer needs, buying triggers, budget fit, and clients or situations outside my scope without using discriminatory criteria.',output:'Write a concise ideal-client description, service-to-client matches, and any factual fit boundaries.'},
-    process:{ask:'Ask what happens when someone first reaches out, how I prepare and deliver the work, and how I know the job is finished.',evaluate:'Map the actual customer journey, including decision points, responsibilities, communication, handoffs, and realistic follow-up. Flag steps I have not decided.',output:'Produce a numbered first-contact-to-completion workflow with what I do, what the customer does, and what happens next. Do not fabricate timeframes.'},
-    pricing:{ask:'Ask about my costs, time required, scope variability, and whether I already have rates or a pricing method.',evaluate:'Compare relevant pricing structures such as fixed fee, hourly, package, or custom quote only when suitable for this business. Consider sustainability, transparency, and customer expectations; do not invent market rates.',output:'Summarize my selected pricing approach, what determines the price, and exactly what I can truthfully tell customers. Mark any numbers not yet decided.'},
-    proof:{ask:'Ask what completed work, training, licenses, portfolio examples, customer feedback, or verifiable experience I actually have permission to share.',evaluate:'Find credible ways to build trust without requiring testimonials or making up outcomes. For a new business, consider process transparency, samples clearly labeled as samples, and verified qualifications.',output:'Create an inventory of usable trust signals, evidence still needed, and accurate descriptions I can use without exaggeration.'},
-    questions:{ask:'Ask what customers hesitate over, what they ask before hiring, and what misunderstandings come up about my services.',evaluate:'Prioritize the questions that help people decide whether to contact me. Distinguish factual answers from policies or promises I still need to set.',output:'Draft five to seven realistic FAQ question-and-answer pairs using only confirmed facts, and label unanswered items for follow-up.'},
-    response:{ask:'Ask how I receive new requests, when I can realistically check them, and what I do before replying.',evaluate:'Define an achievable acknowledgment, review, and next-step process. Avoid same-day promises unless I can support them.',output:'Write a clear post-submission sequence, a realistic response-time statement if confirmed, and the next action customers should expect.'},
-  },
-  quote:{
-    serviceArea:{ask:'Ask where I am based, how far I can travel profitably, and which job types I am equipped and qualified to take.',evaluate:'Separate geographic coverage from eligible work. Consider travel, access, remote jobs, and situations that require an exception.',output:'Write a specific service-area statement and accepted/excluded job types; mark any unconfirmed boundaries.'},
-    minimums:{ask:'Ask whether small jobs cover my travel, setup, materials, and labor, and what types of requests I cannot accept.',evaluate:'Explore job minimums, project eligibility, and exclusions without inventing dollar thresholds. Consider how to explain boundaries respectfully.',output:'State any confirmed minimums and exclusions in clear customer language, or list the decisions I still need to make.'},
-    estimates:{ask:'Ask what information I need to price a job, whether photos or measurements are enough, and when an on-site visit is necessary.',evaluate:'Design a quote workflow: intake details, completeness checks, site visit if needed, estimate fee if any, turnaround, and how revisions are handled.',output:'Create a step-by-step estimate process and a list of information customers must submit; include only confirmed fees and timeframes.'},
-    factors:{ask:'Ask what actually changes my labor, materials, travel, complexity, or scheduling needs for different jobs.',evaluate:'Separate predictable quote factors from unusual surcharges. Explain which details the customer can provide upfront to improve quote accuracy.',output:'Produce a concise list of real quote factors and corresponding intake questions, without inventing prices or charges.'},
-    validity:{ask:'Ask how long my material and labor estimates stay reliable, what approval looks like, and whether a deposit or agreement is required.',evaluate:'Help me think through expiration, revisions, scope changes, acceptance, and scheduling. Flag contractual or local legal questions for verification.',output:'Draft a quote-validity and acceptance process using only the period and terms I approve; leave undecided terms clearly marked.'},
-  },
-  consultation:{
-    fit:{ask:'Ask what problems I solve, who benefits from an initial conversation, and what situations I am not equipped to address.',evaluate:'Create fair fit criteria based on needs, scope, readiness, and service availability. Avoid implying a consultation guarantees acceptance.',output:'Draft who the call is for, who should take a different next step, and what the call can realistically accomplish.'},
-    call:{ask:'Ask how I meet clients, how long I can dedicate, whether there is a fee, and what information helps me prepare.',evaluate:'Set an achievable agenda and preparation expectations without creating unnecessary homework or implying the call includes free consulting.',output:'Write confirmed call length, format, cost if any, preparation instructions, and a short three-step call outline.'},
-    afterCall:{ask:'Ask how I decide whether I can help, what I send afterward, and how quickly I can reliably follow up.',evaluate:'Clarify recommendations, proposals, next steps, and what happens when someone is not a fit. Avoid promising deadlines I have not confirmed.',output:'Create an accurate after-call sequence and a short customer-facing explanation with confirmed timing only.'},
-    engagement:{ask:'Ask what the client receives, how work is delivered, what support is included, and what determines engagement length.',evaluate:'Separate tangible deliverables from outcomes, define scope and boundaries, and distinguish one-time versus ongoing support.',output:'Summarize deliverables, engagement structure, duration if known, and important exclusions without inventing guarantees.'},
-  },
-  booking:{
-    appointments:{ask:'Ask what each appointment actually includes, how long it takes, what it costs if set, and what clients should book first.',evaluate:'Clarify differences among services, realistic appointment lengths, add-ons, and pricing visibility. Do not suggest services beyond my qualifications.',output:'Create an appointment menu with name, inclusions, duration, confirmed price or pricing method, and selection guidance.'},
-    location:{ask:'Ask whether I work at a fixed address, travel to clients, or offer virtual sessions, and what arrival details are essential.',evaluate:'Consider parking, access, accessibility, arrival windows, service-area limits, and privacy; avoid exposing a private address unless intended.',output:'Write accurate location and arrival instructions, plus any details clients must confirm before booking.'},
-    preparation:{ask:'Ask what clients should do or avoid before the appointment and whether any follow-up care is actually required.',evaluate:'Separate required preparation from helpful suggestions. For regulated or health-related services, avoid unverified medical advice and flag professional review.',output:'Produce a practical before-and-after checklist using only verified instructions and any necessary caveats.'},
-    cancellation:{ask:'Ask how much notice I need to refill a slot, how rescheduling affects my schedule, and what flexibility I want to offer.',evaluate:'Compare realistic notice windows, late changes, emergencies, refunds, and customer clarity. Discuss local consumer-protection or contract review where relevant.',output:'After I choose the terms, draft a plain-language cancellation and rescheduling policy with exact confirmed deadlines and consequences.'},
-    deposits:{ask:'Ask whether appointments require advance costs or reserved time, how payments are collected, and what happens with late arrivals or no-shows.',evaluate:'Distinguish deposit, prepayment, and cancellation fee; consider fairness, payment-provider rules, refunds, and enforceability without assuming legal compliance.',output:'Write the confirmed deposit, lateness, and no-show terms separately, marking any unresolved amounts or deadlines.'},
-    bookingTool:{ask:'Ask which scheduling service I currently use, whether it supports my appointment types and policies, and what customers need to do to book.',evaluate:'Compare essential scheduling needs such as availability, confirmation, reminders, deposits, and rescheduling; avoid inventing specific product features or subscription costs.',output:'Summarize my confirmed booking workflow and required tool features. If I have not chosen a tool, give a short selection checklist instead of claiming one is in use.'},
-  },
-  inquiry:{
-    projects:{ask:'Ask what kinds of projects I want, what I can deliver myself, and what work I would decline or refer elsewhere.',evaluate:'Organize project types by deliverables, complexity, and fit; distinguish a service category from a promised deliverable.',output:'Create a confirmed project-type and deliverables list, with exclusions or unanswered scope questions.'},
-    fit:{ask:'Ask what makes a project successful for my business, what resources I need from a client, and which requests are outside my scope.',evaluate:'Develop objective fit criteria around project type, scope, timeline, budget readiness, and collaboration requirements.',output:'Draft a clear good-fit description, out-of-scope examples, and essential qualification questions.'},
-    budget:{ask:'Ask how I estimate time and costs, whether I have a viable minimum project size, and what pricing information I am comfortable publishing.',evaluate:'Explore minimum investment, starting price, and custom-proposal approaches without inventing rates or promising affordability.',output:'Write a truthful budget-expectations statement or a checklist of numbers I must decide before publishing.'},
-    timing:{ask:'Ask how much lead time projects require, how many I can take at once, and whether I have predictable busy periods.',evaluate:'Distinguish inquiry lead time, project start date, and delivery duration. Avoid guaranteed availability without confirmation.',output:'Produce confirmed inquiry timing guidance and an availability statement, or mark the missing scheduling decisions.'},
-    selection:{ask:'Ask how I review inquiries, what information is essential, and whether every inquiry receives a response.',evaluate:'Design a fair screening and follow-up workflow, including missing information, fit review, and next steps.',output:'Write a step-by-step inquiry review process and an accurate customer-facing expectation statement.'},
-    portfolio:{ask:'Ask which completed projects or samples I can show, what my exact role was, and what permissions or client confidentiality limits apply.',evaluate:'Choose examples that demonstrate relevant capabilities without inventing results or claiming collaborators’ work as my own.',output:'Make a portfolio inventory with project, my role, deliverables, share permissions, and factual description; mark gaps rather than fabricating examples.'},
-  },
-};
-function buildDecisionPrompt(q,profile,bpKey,details={}){
-  const profileFields=[
-    ['biz','Business name'],['type','Type of business'],['area','Location or service area'],
-    ['ideal','Ideal customers'],['differentiator','What makes the business different'],
-    ['tone','Preferred communication style'],['since','Year established'],
-    ['anythingElse','Other useful business context'],
-  ];
-  const context=profileFields.filter(([key])=>String(profile[key]||'').trim())
-    .map(([key,label])=>`${label}: ${String(profile[key]).trim()}`).join('\n');
-  const priorFacts=detailQuestions(bpKey).filter(item=>item.id!==q.id).map(item=>{
-    const value=details[item.id]||{};
-    const answer=String(value.answer||'').trim();
-    return value.mode!=='later'&&answer?`${item.label}\n${answer}`:null;
-  }).filter(Boolean).join('\n\n');
-  const guide=(DECISION_GUIDES[bpKey]||{})[q.id]||DECISION_GUIDES.shared[q.id];
-  if(!guide) throw new Error(`Missing planning guidance for question ${bpKey}/${q.id}`);
-  return `I'm working through one practical decision for my business. This request is self-contained; no previous AI conversation is required.\n\nABOUT MY BUSINESS (FROM MY QUESTIONNAIRE)\n${context||'I have not completed my basic business information. Ask only what is necessary.'}\n\n${priorFacts?`OTHER BUSINESS DECISIONS I HAVE ALREADY DOCUMENTED\n${priorFacts}\n\n`:''}THE QUESTION I AM WORKING THROUGH\n${q.label}${q.hint?`\nQuestionnaire guidance: ${q.hint}`:''}\n\nFIRST, FIND OUT WHAT MATTERS\n${guide.ask} Ask up to three specific, relevant questions, then wait for my answers before proposing a solution. Do not repeat facts already supplied above.\n\nHELP ME MAKE AN INFORMED DECISION\n${guide.evaluate} Offer alternatives only when there are meaningful choices; don't force three options when a checklist or process map is more useful. Clearly distinguish suggestions from established facts.\n\nWHAT I NEED TO TAKE BACK TO MY QUESTIONNAIRE\n${guide.output} Once I confirm my decision, give me a concise, clearly labeled answer I can paste into this exact questionnaire field.\n\nIMPORTANT GUARDRAILS\nUse my actual business context. Don't invent services, capabilities, prices, policies, credentials, results, or deadlines. Do not treat an AI suggestion as confirmed until I explicitly approve it. Flag legal, licensing, safety, or professional requirements for appropriate verification. Do not mention any website package or internal website-planning terminology.`;
+// Facts are captured here, not developed by AI. Retain the existing answer IDs and shape.
+function detailAnswer(details,id){
+  const value=details[id]||{};
+  return value.mode==='later'?'':String(value.answer||'').trim();
 }
-function BusinessDetailsStep({profile,details,setDetails,bpKey,bpMeta,onBack,onNext}){
-  const [expanded,setExpanded]=useState({});
-  const [copied,setCopied]=useState('');
+function BusinessDetailsStep({details,setDetails,bpKey,onBack,onNext}){
   const questions=detailQuestions(bpKey);
-  const setAnswer=(id,key,value)=>setDetails(old=>({...old,[id]:{...(old[id]||{}),[key]:value}}));
+  const setAnswer=(id,answer)=>setDetails(old=>({...old,[id]:{answer,mode:'ready'}}));
   return <div className="tpc-stage" style={{flex:1,overflowY:'auto',padding:'32px 22px 70px',background:'#FBF8F6'}}><div style={{maxWidth:840,margin:'0 auto'}}>
-    <div className="tpc-eyebrow">01 / Getting to know your business</div>
-    <h1 className="tpc-heading">Let's get the details straight.</h1>
-    <p className="tpc-intro">Your Business Profile gives us the basics. These answers explain what you actually offer, how you work, and what clients should expect. Answer what you know. If you're still figuring something out, there's help for that.</p>
-    <div className="tpc-note"><strong>Why this matters:</strong> Your answers become the factual foundation of your AI Learning Prompt. You'll enter them once instead of repeating them on every website page. You can still write all your website copy yourself.</div>
-    {questions.map((q,i)=>{const v=details[q.id]||{};const mode=v.mode||'ready';return <div key={q.id} className="tpc-question">
-      <div className="tpc-eyebrow">QUESTION {String(i+1).padStart(2,'0')} / {String(questions.length).padStart(2,'0')}</div>
-      <h2 style={{fontSize:19,fontWeight:550,margin:'5px 0 6px'}}>{q.label}</h2>
+    <div className="tpc-eyebrow">Getting to know your business</div>
+    <h1 className="tpc-heading">Tell us how your business works.</h1>
+    <p className="tpc-intro">Your Business Profile introduced your business. Now document the services you offer, who they're for, how you work, and what customers can expect. These should be details you've already established, even if you're preparing to welcome your very first client.</p>
+    <div className="tpc-note"><strong>Why this matters:</strong> Together, your Business Profile and these answers create a personalized Business Learning Prompt for your chosen AI. It will help you write website content from your actual business facts without having to repeat them for every page. You can also complete the entire content guide without AI.</div>
+    <p style={{fontSize:13,lineHeight:1.7,color:'#625D59'}}>Short notes and bullet points are fine; they don't need to sound like website copy. If a question doesn't apply, write "Not applicable" and explain if helpful. If you don't have reviews or completed projects yet, say so. If a core business detail is still undecided, flag it and discuss it with Victoria before your website is built. Don't guess or use AI to make up an answer.</p>
+    {questions.map(q=><div key={q.id} className="tpc-question">
+      <label htmlFor={'business-detail-'+q.id} style={{display:'block',fontSize:18,fontWeight:550,margin:'0 0 6px'}}>{q.label}</label>
       {q.hint&&<p style={{fontSize:13,color:'#625D59',lineHeight:1.6,marginBottom:13}}>{q.hint}</p>}
-      <div className="tpc-choice-row">{[['ready','I know this'],['help','Help me figure this out'],['later',"I'll decide later"]].map(([id,label])=><button key={id} type="button" className={'tpc-choice '+(mode===id?'selected':'')} onClick={()=>setAnswer(q.id,'mode',id)}>{label}</button>)}</div>
-      {mode==='help'&&<div className="tpc-ai-help"><strong>✦ Work through this decision with AI</strong><p>Copy this personalized prompt into a new or existing AI conversation. It includes your Business Profile and previously confirmed details. No Business Learning Prompt is needed yet. You'll get guidance tailored to this exact question, with practical next steps rather than made-up business facts.</p><button type="button" className="tpc-primary" onClick={async()=>{try{await navigator.clipboard.writeText(buildDecisionPrompt(q,profile,bpKey,details));setCopied(q.id);}catch{setCopied('');}}}>{copied===q.id?'✓ Copied':'Copy planning prompt'}</button></div>}
-      {mode==='later'?<div className="tpc-note">Marked as undecided. You can return later. This will be flagged in your final submission and won't be treated as an established fact by your AI.</div>:<textarea style={{...st.input,minHeight:100,lineHeight:1.65,resize:'vertical'}} value={v.answer||''} onChange={e=>setAnswer(q.id,'answer',e.target.value)} placeholder={mode==='help'?'After choosing an approach, paste your confirmed decision here.':'Write your actual business details here. Short notes or bullet points are fine.'}/>}
-    </div>})}
+      <textarea id={'business-detail-'+q.id} style={{...st.input,minHeight:100,lineHeight:1.65,resize:'vertical'}} value={detailAnswer(details,q.id)} onChange={e=>setAnswer(q.id,e.target.value)} placeholder="Write your actual business details here. Short notes or bullet points are fine."/>
+    </div>)}
     <div style={{display:'flex',justifyContent:'space-between',flexWrap:'wrap',gap:12,marginTop:26}}><button className="tpc-secondary" onClick={onBack}>← Business Profile</button><button className="tpc-primary" onClick={onNext}>Create my AI Learning Prompt →</button></div>
   </div></div>;
 }
+function primaryAction(bpKey){
+  return bpKey==='quote'?'Request a quote':({consultation:'Book a consultation call',booking:'Book an appointment',inquiry:'Submit a project inquiry',shop:'Shop products',speaker:'Submit a speaking inquiry'}[bpKey]||'Contact the business');
+}
 function buildLearningPrompt(profile,bpKey,tier,details={}){
-  const meta=BP_META[bpKey]||BP_META.quote;
-  const facts=PROFILE_LABELS.map(([k,label])=>`${label}: ${String(profile[k]||'Not provided').trim()}`).join('\n');
-  const detailFacts=detailQuestions(bpKey).map(q=>{const v=details[q.id]||{};return `${q.label}: ${v.mode==='later'?'UNDECIDED — do not assume an answer':v.answer?.trim()||'NOT CONFIRMED — ask before using'}`;}).join('\n');
-  return `You are my website content writing partner. I am creating the content for my ${meta.name} website through The Blueprint System (${tier==='elevate'?'Elevate':'Emerge'}). The website is built to help the right visitor take one main action: ${meta.cta}.\n\nFIRST, LEARN MY BUSINESS\n${facts}\n\nMY BUSINESS OPERATIONS AND SERVICES\n${detailFacts}\n\nHOW TO USE THIS CONTEXT\n1. Treat these details as the reference for every website-writing request I send in this same conversation. You will receive a series of section-specific prompts, one at a time. They will tell you the page, section, purpose, fields, length, and desired call to action.\n2. Use my actual audience, services, location, differentiators, and voice. Write clear, natural, specific website copy, not generic advertising language. Do not invent credentials, testimonials, client outcomes, prices, policies, guarantees, statistics, availability, or service details.\n3. When a later prompt lacks information essential for an accurate answer, ask up to three focused questions before drafting. If a detail is optional, use a clearly labeled [confirm this detail] placeholder rather than guessing.\n4. Keep the primary action (${meta.cta}) consistent and make the next step easy to understand. Explain what visitors need to know, why they can trust me, and what happens after they act. Avoid exaggerated promises.\n5. Follow the requested word counts and output fields in each later prompt. Give copy that I can paste directly into the matching content-guide fields, using those field labels as headings. Do not rewrite other sections unless asked.\n6. I will review and edit everything for accuracy and to make it sound like me. Do not claim you have independently verified my information.\n\nFor now, DO NOT write my website copy. Briefly confirm what you understand about my business, my audience, the website's main action, and my preferred tone. Then tell me you are ready for my first section prompt.`;
+  const facts=PROFILE_LABELS.map(([k,label])=>label+': '+(String(profile[k]||'').trim()||'Not provided')).join('\n');
+  const detailFacts=ACTIVE_BLUEPRINTS.includes(bpKey)?detailQuestions(bpKey).map(q=>q.label+'\n'+(detailAnswer(details,q.id)||'NOT PROVIDED — do not assume an answer')).join('\n\n'):'No separate business details questionnaire for this website; refer to my Business Profile and ask for specific established facts when needed.';
+  const action=primaryAction(bpKey);
+  return `You are my website content writing partner. I am preparing the content for my business website. Its main purpose is to help the right prospective customer take this action: ${action}.
+
+I have gathered the information below so you can understand my business before we begin writing individual website sections. Your role is to help me communicate the business I have already established, not to develop a business plan, choose new services, set prices or policies, or make business decisions for me.
+
+BUSINESS PROFILE
+${facts}
+
+BUSINESS DETAILS
+${detailFacts}
+
+HOW WE WILL WORK TOGETHER
+1. Keep these facts as the reference for this conversation. I will send a separate prompt for each website section I need help writing. Use the information relevant to that specific section, and remember any corrections I make later.
+2. Write for my actual customers, in my preferred voice. Make the content clear, specific, human, and appropriate for the page. Explain my services, scope, fit, benefits and next steps using established facts rather than generic marketing language.
+3. Never invent services, prices, policies, credentials, results, testimonials, guarantees, response times, availability, or personal history. A blank, "not provided", "not applicable", or undecided answer is not permission to infer a fact. If something essential is missing, ask me a focused question for the actual information and wait for my answer. If the fact isn't established, mark it for confirmation or omit it instead of recommending a business decision.
+4. Keep the visitor's next step consistent with the website's main action: ${action}. Only say an estimate or consultation is free, no-obligation, or guaranteed if I have explicitly confirmed that.
+5. Follow the particular instructions, requested options, field labels, lengths and formats in each section prompt. For creative copy, provide the requested distinct wording options based on the same facts. For factual or operational content, don't create alternative facts: provide one accurate version. When editing a real customer review, preserve the reviewer's meaning and attribution.
+6. I will review and select the wording I want to use, then paste it into the corresponding content-guide fields. Don't write other sections unasked, and don't treat your earlier draft language as new confirmed business information.
+
+FOR NOW
+Do not draft any website sections yet. Briefly summarize what you understand about my business, services, ideal customers, tone, and the main action visitors should take. If a critical business detail is unclear, flag it for me without trying to establish it yourself. Then tell me you're ready for my first section-specific writing prompt.`;
 }
 
-// A section receives AI assistance only when it has a specific, useful task.
-const NO_AI_SECTIONS=new Set('photos gallphotos images_note creds svcarea contarea phone social social_setup contactform scheduler tax shippingmethod carriers processing fulfillment privacy returns basics productlist extra_prods collections gifting discounts brand video credentials revs revs_e proof testimonials revpage portgrid portcat1 portcat2 portcat3 portidx gall_e press team blogpage blog_teaser featprods choice'.split(' '));
+// Section prompts are deliberately written around the visitor's question and the actual fields.
+// Each entry specifies the writing job, number of alternative phrasings, and relevant fact IDs.
 const AI_SECTION_GUIDES={
-  formfields:['Help me decide which quote-request form questions are essential for an accurate estimate, using my confirmed services and quote factors. Separate required from optional fields, and explain why each is necessary. Do not write promotional copy or invent prices, turnaround times, or policies.',1],
-  inqform:['Help me plan project inquiry questions that reveal project type, scope, budget, and timing where relevant. Keep the form manageable, distinguish required from optional fields, and do not invent qualification rules.',1],
-  custom_qs:['Review the confirmed service process and suggest only useful additional form questions that are not already collected. Explain what decision each question supports. If none are necessary, say so.',1],
-  hero:['Create an opening that clearly identifies the actual service, customer, and value, with a next step.',5],
-  abouthero:['Introduce the real founder story, values, and customer connection without inventing background.',5],
-  svchero:['Introduce confirmed services and help visitors identify the right offering.',5],
-  quotehero:['Explain what visitors can request a quote for and why complete project information matters.',5],
-  bookhero:['Explain the actual consultation or appointment and what visitors can expect.',5],
-  inquirehero:['Introduce the types of projects welcomed and invite qualified inquiries.',5],
-  conthero:['Clarify when to contact the business and when to use its primary action.',5],
-  idx_hero:['Introduce the service index and guide visitors toward the appropriate confirmed service.',5],
-  trust:['Condense genuine, verifiable trust signals. If none are available, suggest what evidence the owner could gather instead of inventing claims.',3],
-  svc_ov:['Create concise cards for services already confirmed in Business Details. Do not add offerings.',3],
-  svc_prev:['Summarize confirmed services and help visitors compare them.',3],
-  idx_cards:['Organize confirmed services into distinct, easy-to-compare cards.',3],
-  svclist:['Describe each actual service, its scope, and who it is for, without inventing inclusions.',3],
-  svcdetail:['Describe bookable services with confirmed duration, price, inclusions, and selection guidance.',3],
-  isvc1:['Explain the first confirmed service in depth, including fit, scope, and next step.',3],
-  isvc2:['Explain the second confirmed service in depth, including fit, scope, and next step.',3],
-  isvc3:['Explain the third confirmed service in depth, including fit, scope, and next step.',3],
-  isvc_names:['Organize confirmed services into distinct individual pages.',3],
-  why_us:['Express genuine, verifiable differences in the business approach without generic superlatives.',3],
-  probsol:['Explain the real customer problem and how the confirmed service addresses it.',3],
-  process:['Turn the established client process into accurate chronological steps.',3],
-  inqprocess:['Explain the real inquiry review and follow-up process.',3],
-  whattoexpect:['Describe the confirmed booking, meeting, or appointment experience step by step.',3],
-  after_submit:['Explain exactly what happens after submission using confirmed channels and timing.',1],
-  trustnote:['Write a brief quote-request reassurance note using confirmed facts; never assume free or no-obligation estimates.',3],
-  inqnote:['Reassure visitors about the confirmed inquiry review process without promising acceptance.',3],
-  booktrust:['Reassure visitors about the real consultation or booking experience.',3],
-  homecta:['Write a natural invitation to take the website’s primary action.',5],
-  aboutcta:['Connect the About-page story to the visitor’s next step.',5],
-  svccta:['Invite visitors to take the next step after reviewing services.',5],
-  idx_cta:['Invite visitors to take the next step after comparing services.',5],
-  portcta:['Invite visitors to inquire after reviewing actual portfolio work.',5],
-  invcta:['Invite visitors to act after reviewing confirmed investment details.',5],
-  story:['Shape the owner’s real story into clear website copy. Ask about missing history rather than inventing it.',3],
-  brandstory:['Tell the actual business origin and product philosophy without fictional milestones.',3],
-  approach:['Explain the real approach and philosophy with concrete examples.',3],
-  workingwme:['Explain the confirmed collaboration process and client expectations.',3],
-  whoiworkwith:['Describe ideal clients based on real needs and service fit.',3],
-  faq:['Answer actual customer questions using confirmed business details. Flag unanswered questions.',1],
-  svcfaq:['Answer actual service, preparation, booking, and policy questions.',1],
-  idx_faq:['Answer questions that help customers choose among confirmed services.',1],
-  invfaq:['Answer investment questions using only confirmed pricing and terms.',1],
-  policies:['Clarify existing approved policies without creating new terms.',1],
-  idx_policies:['Summarize confirmed policies accurately and briefly.',1],
-  quote_factors:['Explain the real factors that affect a quote and the information customers must provide.',1],
-  before_book:['Explain fit, preparation, fees if any, and the confirmed next steps for a consultation.',1],
-  before_appointment:['Help first-time clients select and prepare for the right appointment.',1],
-  project_fit:['Explain accepted project types and confirmed budget or timing boundaries.',1],
-  invvalue:['Explain actual deliverables and the value of the service without inventing results.',3],
-  invpricing:['Organize already-confirmed packages and prices clearly; never invent numbers.',1],
-  port_prev:['Introduce real portfolio examples without fabricating projects.',3],
-  about_prev:['Introduce the owner using verified background and values.',3],
-  topics:['Describe actual speaking topics and intended audiences.',3],
-  funfacts:['Polish only the personal facts the owner supplies.',3],
-  packaging:['Describe confirmed packaging materials and presentation.',1],
-  email_mktg:['Write accurate email opt-in copy based on the intended content and frequency.',3],
-  abandoned_cart:['Write a reminder only after confirming timing, permission, and workflow.',3],
+  hero:{task:'Introduce the business in the first screen. Use a concrete headline that says what the business does and for whom; use the subheadline to explain a real benefit or difference rather than repeating the headline. Write an action-oriented CTA matching the actual next step. Any credibility line must be supported by a genuine fact.',count:5,facts:['services','audience','proof','response']},
+  abouthero:{task:'Give the About page an opening headline that makes the owner and their reason for doing the work feel approachable. Use a specific detail from their background, values, location or approach. This is an introduction to their story, not another services headline.',count:5,facts:['proof','audience']},
+  svchero:{task:'Write the Services page headline and short invitation to explore the menu. Make it clear what kinds of services are available and help visitors recognize the offering that fits their needs. Do not repeat the homepage pitch or name services that are not offered.',count:3,facts:['services','audience']},
+  quotehero:{task:'Write a short headline for someone ready to request an estimate. Set the expectation that they will describe their job so the business can prepare a quote. Do not promise instant, free or no-obligation estimates unless confirmed.',count:5,facts:['estimates','factors','response']},
+  bookhero:{task:'Write an inviting Book a Call headline that reflects the actual purpose of the initial consultation. Make the first conversation feel clear and approachable without implying that booking a call is a commitment, diagnosis, or guarantee of acceptance.',count:5,facts:['fit','call','afterCall']},
+  inquirehero:{task:'Write an inviting inquiry-page headline for someone considering a real project. Reflect the kinds of work the business accepts and invite the visitor to share their plans. Avoid promising availability or immediate acceptance.',count:5,facts:['projects','fit','timing']},
+  conthero:{task:'Write a contact-page headline and brief welcome for general questions. Explain the most appropriate way to reach the business and direct ready-to-act visitors to the main website action. Do not create new contact channels or response promises.',count:3,facts:['response']},
+  idx_hero:{task:'Introduce the service index as a useful starting point for comparing the established offerings. The headline should orient the visitor; the subheadline should make it easier to decide which service page to explore.',count:3,facts:['services','audience']},
+  trust:{task:'Select brief, specific trust markers from verified experience, qualifications, approved feedback, business history or other evidence already supplied. Keep each marker self-contained and concrete. Provide one set of markers; if there are not enough confirmed facts, give fewer rather than padding the list.',count:1,facts:['proof']},
+  svc_ov:{task:'Turn the actual service menu into concise homepage cards. Keep each established service name intact, then write a teaser that explains its scope and why a prospective client might need it. Give alternative descriptions for the same services; do not invent a package, outcome or service name.',count:3,facts:['services','audience']},
+  svc_prev:{task:'Create a quick appointment-menu preview. Help visitors distinguish each confirmed appointment by what it includes, who it suits, and when it is appropriate; list only its actual duration and starting price. Vary the descriptions, not the menu or the numbers.',count:3,facts:['services','appointments','audience','pricing']},
+  idx_cards:{task:'Convert the established service menu into easy-to-scan index cards. Each card should distinguish its service or existing service category from the others so a visitor knows which detail page to explore. Keep names and categories factual; give alternative teaser wording, not alternative offerings.',count:3,facts:['services','audience','appointments']},
+  svclist:{task:'Describe the full established service list, using the exact service names, scope and inclusions. Explain what each service covers and, where requested, who it is for. Make differences between offerings easy to understand; do not imply results or inclusions that were not confirmed.',count:3,facts:['services','audience','pricing']},
+  svcdetail:{task:'Write the bookable appointment menu. For each real appointment, describe what takes place and what the customer receives, including only confirmed preparation or eligibility details if helpful. Reproduce the exact duration and price; alternative versions may change the description but not these facts.',count:3,facts:['services','appointments','preparation','pricing']},
+  isvc1:{task:'Write the detail page for the first service the owner selected for an individual page. Explain the specific service, its fit, what is included, and the established process if requested. Write a CTA appropriate to that service. If a service-specific FAQ field appears, keep it specific to that one service and preserve any entered questions; suggest only additional useful, answerable FAQs within the field limit.',count:3,facts:['services','audience','process','appointments','questions','pricing']},
+  isvc2:{task:'Write the detail page for the second selected service. Show why a customer would choose this service rather than the other established offerings, describe its actual scope and fit, include confirmed practical details requested by the form, and end with the appropriate next step.',count:3,facts:['services','audience','process','appointments','pricing']},
+  isvc3:{task:'Write the detail page for the third selected service. Describe the particular need it addresses, what is included and any meaningful distinctions from the other offerings. Use only established details and approach the CTA from the needs of that service’s customer.',count:3,facts:['services','audience','process','appointments','pricing']},
+  why_us:{task:'Write differentiator statements based on specific ways the business works. Connect each real distinction to a concrete reason a customer would value it, rather than using empty claims such as best, quality or exceptional service. Keep each statement distinct.',count:3,facts:['proof','process','services']},
+  probsol:{task:'Write a pair of short paragraphs: first describe the actual difficulty the ideal client is experiencing without exaggerating it; then explain how the confirmed service helps address it and what the client can reasonably expect to be different. Avoid guaranteed transformations and unsupported promises.',count:3,facts:['audience','services','engagement']},
+  process:{task:'Translate the established customer journey into a simple chronological sequence. For each requested step, name the actual action and explain what happens or what the customer needs to do. Do not add unconfirmed stages or timeframes. Use one factual sequence.',count:1,facts:['process','response','estimates','afterCall']},
+  inqprocess:{task:'Show the actual sequence from submitting a project inquiry through review, follow-up and the next confirmed step. Explain what the customer should expect at each stage. Avoid implying every project is accepted, reserved or booked automatically.',count:1,facts:['selection','response','timing','process']},
+  whattoexpect:{task:'Explain what happens when a visitor schedules and attends the initial consultation. Use the confirmed duration, format, preparation, agenda and next step. Group the real experience into the requested number of concise steps without inventing a new process.',count:1,facts:['call','afterCall','fit','response']},
+  inqnote:{task:'Write a short reassurance immediately next to the inquiry form. Address an actual uncertainty about review, follow-up or what submitting means. Do not restate the whole process or promise acceptance, dates, or availability.',count:3,facts:['selection','response','timing']},
+  booktrust:{task:'Write a brief reassurance for a visitor who is about to schedule a consultation. Reduce a specific confirmed concern, such as purpose, preparation, fee or what happens afterwards; avoid suggesting the call includes services or guarantees it does not.',count:3,facts:['call','fit','afterCall']},
+  homecta:{task:'Write the homepage closing invitation for someone who now understands what the business offers. Pair a concise action-oriented headline with a short button label that describes the actual next step. Do not introduce new promises or a competing action.',count:5,facts:['services','response']},
+  aboutcta:{task:'Write a closing CTA for a visitor who has just learned about the owner and the business. Connect the relationship or trust built on the About page to the actual next step. Keep the headline and button complementary, not repetitive.',count:3,facts:['audience','response']},
+  svccta:{task:'Write the closing invitation for someone who has reviewed the service options and is ready to find the right fit. Make moving from service information to the real next action straightforward; do not summarize the entire service list.',count:3,facts:['services','audience','response']},
+  idx_cta:{task:'Write the closing invitation after a visitor compares service categories. Help someone who knows what they need—or has identified a relevant service—take the confirmed next step; keep the button consistent with the website’s main action.',count:3,facts:['services','response']},
+  portcta:{task:'Write a portfolio-page closing invitation that encourages a visitor who connects with the actual work to describe their own project. Refer to the kind of work the business welcomes, without claiming that sample projects were client work or promising similar results.',count:3,facts:['projects','fit','portfolio']},
+  invcta:{task:'Write a closing CTA for a visitor who has understood the investment, scope and value. Invite them to inquire about an appropriate project without implying a discount, guaranteed price or confirmed availability.',count:3,facts:['budget','projects','selection']},
+  brandstory:{task:'Use the owner’s actual background, origin and product philosophy to write a cohesive brand story. Ask for factual story details if they are absent; do not create an origin story or invent a milestone.',count:3,facts:['services','process']},
+  approach:{task:'Describe the owner’s creative or professional approach through real choices they make when delivering their work. Explain why those choices matter to the client. Ask what the owner actually does or believes if the details are missing; avoid poetic but vague language.',count:3,facts:['process','services','projects']},
+  workingwme:{task:'Describe what collaboration actually feels like from the client’s point of view: communication, responsibilities, decisions and what the owner does to guide the project. Focus on the lived working experience, not another service description or a fictional testimonial.',count:3,facts:['process','selection','projects']},
+  whoiworkwith:{task:'Write a concise description of who the business is best suited to help, using the established audience, needs, readiness and actual service fit. Help visitors recognize themselves without stereotyping, inventing client demographics or changing eligibility.',count:3,facts:['audience','services','fit']},
+  policies:{task:'Turn only the owner’s established appointment policies into clear, warm customer-facing language. Keep confirmed cancellation, rescheduling, deposits, lateness and no-show terms exact. If any policy is undecided, omit it and flag it for the owner; do not choose terms or claim legal validity.',count:1,facts:['cancellation','deposits','preparation']},
+  idx_policies:{task:'Write a concise reminder of the most important confirmed booking policies for someone browsing services. Preserve exact deadlines, fees and conditions if supplied; do not add new rules or replace the full policy.',count:1,facts:['cancellation','deposits','preparation']},
+  quote_factors:{task:'Explain the specific job details that affect an estimate and why they matter. Mention any actual minimum job size or estimate fee only if applicable and confirmed. Do not invent a price range, calculate estimates or make up pricing factors.',count:1,facts:['factors','minimums','estimates','pricing']},
+  before_book:{task:'Explain who the established initial call is intended for and what the visitor should prepare. Accurately describe fee or no-fee status only if confirmed. Keep the two fields clearly separated; do not create new prerequisites.',count:1,facts:['fit','call','afterCall']},
+  before_appointment:{task:'Write first-appointment guidance that helps the visitor select among the actual appointment menu and arrive prepared. Include only confirmed location, arrival and preparation details; avoid creating treatment, medical or policy instructions.',count:1,facts:['appointments','preparation','location','cancellation']},
+  project_fit:{task:'Describe which project types are a good match using the owner’s actual scope and fit criteria. Write a separate budget and timing note where applicable, based on established minimums and lead times. Do not decide new eligibility or pricing requirements.',count:1,facts:['projects','fit','budget','timing']},
+  invhero:{task:'Introduce the Investment page with a clear headline and calm, transparent opening about the established services and investment structure. Explain what visitors will learn about scope and cost; avoid defending prices or inventing a range.',count:3,facts:['budget','pricing','projects']},
+  invvalue:{task:'Explain what the customer is investing in: the real work, expertise, preparation, deliverables or experience included. Help them understand the value beyond the final deliverable without inventing outcomes, hours or qualifications.',count:3,facts:['projects','services','process','proof']},
+  invpricing:{task:'Present the actual packages, collections or starting prices the owner has established. Keep each name, amount or pricing method and inclusions exact; use a single structured list, never suggested prices or packages. If the owner does not publish prices, state the confirmed quote approach only.',count:1,facts:['projects','services','budget','pricing']},
+  about_prev:{task:'Write a short homepage introduction to the actual owner and the work they care about. Use a credible, personal detail and invite the visitor to learn more on the About page. Make it a teaser, not a full biography.',count:3,facts:['proof','services','projects']},
+  topics:{task:'Present the established speaking topics using accurate titles and concise descriptions of their audience and content. Ask for existing topics if not supplied; do not create new signature talks or invent audience takeaways.',count:3,facts:['services','audience']},
+  funfacts:{task:'Help polish personal facts the owner has chosen to share. If none are supplied, ask for a few genuine interests, quirks or experiences and wait. Write one concise sentence per fact, without inventing hobbies, family details or personality traits.',count:1,facts:[]},
+  packaging:{task:'Polish the confirmed customer-facing packaging notes. Use only actual materials and presentation details; do not select packaging or make environmental claims.',count:1,facts:[]},
+  about:{task:'Draft a short speaker bio and a longer bio using the actual background, relevant experience, speaking topics and audiences. Keep the same facts in both versions and ask for missing history instead of inventing accomplishments.',count:3,facts:['proof','services','audience']},
+  whymakes:{task:'Explain the real materials, methods, care and product choices that distinguish these products. Do not invent ingredients, origin, sustainability claims or production methods.',count:3,facts:['services','process']},
+  gallhero:{task:'Write a simple, short gallery heading that describes the work visitors will see; do not add claims about photos the owner has not provided.',count:3,facts:['services']},
+  porthero:{task:'Write a concise portfolio heading that accurately describes the kind of work on display. Do not invent project types, clients or results.',count:3,facts:['projects','portfolio']},
 };
-// Only show AI help where it genuinely supports the task in this section.
-const SECTION_NO_AI=new Set(['formfields','custom_qs','inqform','revs_e']);
-function sectionAIPlan(sec){
-  if(SECTION_NO_AI.has(sec.id))return null;
-  if(sec.id==='revs'||/reviews|testimonials/i.test(sec.name))return {kind:'reviews'};
-  if(sec.id==='story'||/our story|my story|your story/i.test(sec.name))return {kind:'story'};
-  if(['faq','svcfaq','idx_faq','invfaq'].includes(sec.id)||/\bfaq\b/i.test(sec.name))return {kind:'faq'};
-  if(sec.id==='trustnote')return {kind:'trustnote'};
-  if(sec.id==='after_submit')return {kind:'after_submit'};
+// Important distinctions for sections that share an ID across website types.
+const TYPE_SECTION_TASKS={
+  quote:{
+    hero:'Write a local-service homepage opening that makes the actual service and coverage area unmistakable. State a useful reason to choose this business in the subheadline. Use the service-area callout for confirmed cities or radius, and keep the secondary CTA a link to explore services rather than a competing conversion action.',
+    abouthero:'Write a short About-page opening that introduces the business through its actual connection to the community, founder or work ethic. Use only real locations, history or years in business.',
+    process:'Write exactly three chronological steps starting with the customer submitting a quote request, then the real estimate review/assessment and next step. Explain what the customer supplies and what the business does; do not add an on-site visit or response deadline unless confirmed.',
+    conthero:'Write an inviting contact headline and statement for local customers with general questions. Guide estimate-ready visitors toward the quote request; mention phone or other channels only when supplied.'
+  },
+  consultation:{
+    hero:'Write a homepage opening that makes the client’s real need and the consultant’s established area of expertise clear. The subheadline should explain what working together involves or helps address. Invite the visitor to book an initial conversation; use a social-proof line only if supported by verified information.',
+    abouthero:'Write an About-page opening that makes the consultant feel relatable to the audience. Connect a real value, background detail or reason for doing this work to the prospective client’s situation.',
+    process:'Write exactly three steps showing how an actual client starts and works with the consultant: the established first contact or consultation, confirmed engagement and delivery or follow-through. Do not present an outcome as guaranteed.'
+  },
+  booking:{
+    hero:'Write a homepage opening for a customer choosing an appointment-based service. Identify the service, location if relevant, and a concrete benefit or experience. Invite them to book the right appointment; any proof line must reflect verified experience or feedback.',
+    abouthero:'Write an opening headline that helps a first-time visitor feel comfortable meeting the actual service provider. Reflect their personality, approach or verified background instead of repeating the appointment menu.',
+    idx_cards:'Write short descriptions for the owner’s existing appointment categories so a first-time customer knows which group of services to browse. Use established categories only; do not create new service groupings.',
+    svchero:'Write a brief heading and introduction that help visitors choose among the actual bookable appointments. Distinguish any confirmed new-client or consultation requirement without inventing one.'
+  },
+  inquiry:{
+    hero:'Write a homepage opening for the real project-based creative or event service. Name the type of work and the clients or occasions it is suited to, then use the subheadline to communicate the actual approach or experience. Invite the visitor to begin an inquiry without assuming availability.',
+    abouthero:'Write a personal About-page opening grounded in the owner’s actual creative perspective and values. It should feel like an introduction to the person behind the work, not a generic studio tagline.',
+    conthero:'Write a clear contact-page introduction for general, vendor or press questions only where appropriate. Point prospective project clients toward the inquiry form rather than duplicating it.'
+  },
+  shop:{hero:'Write an opening that identifies the actual products, who they are for, and what distinguishes them. Invite the visitor to browse the shop; do not invent products or claims.',process:'Explain how the owner really makes or sources the products, using the confirmed materials and production steps. Do not invent a manufacturing process.'},
+  speaker:{hero:'Write a speaker introduction using the actual name, established topics, audience and focus. Keep the name exact, craft a clear positioning line and invite event organizers to inquire about booking.'}
+};
+const NO_AI_SECTIONS=new Set('photos gallphotos gallery_prev images_note creds creds_e svcarea contarea phone social social_setup contactform scheduler formfields custom_qs inqform tax shippingmethod carriers processing fulfillment privacy returns basics productlist extra_prods collections gifting discounts brand video credentials portgrid portcat1 portcat2 portcat3 portidx port_prev gall_e press team blogpage blog_teaser featprods choice isvc_names bookstalone email_mktg abandoned_cart books inquiry'.split(' '));
+function reviewField(sec){return sec.fields.find(f=>f.type==='cards'&&f.subs.some(s=>s.id==='text'&&( /review|testimonial|quote/i.test(s.label)||/review|testimonial|proof/i.test(sec.name))));}
+function faqField(sec){return sec.fields.find(f=>f.type==='cards'&&f.subs.some(s=>s.id==='q')&&f.subs.some(s=>s.id==='a'));}
+function sectionAIPlan(sec,bpKey){
   if(NO_AI_SECTIONS.has(sec.id))return null;
+  if(reviewField(sec))return {kind:'reviews',count:1};
+  if(sec.id==='story')return {kind:'story',count:3};
+  if(faqField(sec)&&!/^isvc[123]$/.test(sec.id))return {kind:'faq',count:1};
+  if(sec.id==='trustnote')return {kind:'trustnote',count:3,facts:['estimates','minimums','response','validity']};
+  if(sec.id==='after_submit')return {kind:'after_submit',count:1,facts:['response','process','estimates','afterCall','bookingTool','selection']};
   const guide=AI_SECTION_GUIDES[sec.id];
-  return guide?{kind:'copy',task:guide[0],count:guide[1]}:null;
+  return guide?{...guide,kind:'copy',task:TYPE_SECTION_TASKS[bpKey]?.[sec.id]||guide.task}:null;
 }
-function sectionExisting(sec,data){
-  return (sec.fields||[]).filter(f=>f.type!=='upnote').map(f=>{
-    const v=data[sec.id]?.[f.id];
-    if(v===undefined||v===null||v==='')return null;
-    if(Array.isArray(v)){
-      const entries=v.map((item,i)=>typeof item==='object'
-        ?`${i+1}. ${Object.entries(item).map(([k,x])=>`${k}: ${x||'(not entered)'}`).join(' | ')}`
-        :`${i+1}. ${item}`).join('\n');
-      return entries?`${f.label}:\n${entries}`:null;
+function hasContent(value){
+  if(Array.isArray(value))return value.some(hasContent);
+  if(value&&typeof value==='object')return Object.values(value).some(hasContent);
+  return value!==undefined&&value!==null&&String(value).trim()!=='';
+}
+function fieldSpec(f){
+  const guide=f.guidance?' ('+f.guidance+')':'';
+  if(f.type==='cards')return '- '+f.label+guide+': '+(f.min===f.max?'Exactly '+f.max:'Up to '+(f.max||5))+' '+(f.lbl||'item').toLowerCase()+' entries when supported. Each entry: '+f.subs.map(s=>s.label+(s.guidance?' ('+s.guidance+')':'')).join('; ')+'.';
+  if(f.type==='rep')return '- '+f.label+guide+': '+(f.min===f.max?'Exactly '+f.max:'Up to '+(f.max||8))+' entries.';
+  if(f.type==='sel')return '- '+f.label+': select the exact matching option only if confirmed: '+f.options.join(' | ')+'.';
+  return '- '+f.label+guide+'.';
+}
+function sectionExisting(sec,data,fields=sec.fields){
+  return fields.filter(f=>f.type!=='upnote').map(f=>{
+    const value=data[sec.id]?.[f.id];
+    if(!hasContent(value))return '';
+    if(Array.isArray(value)){
+      const entries=value.filter(hasContent).map((item,i)=>typeof item==='object'
+        ?(i+1)+'. '+(f.subs||[]).filter(sub=>hasContent(item[sub.id])).map(sub=>sub.label+': '+item[sub.id]).join(' | ')
+        :(i+1)+'. '+item).join('\n');
+      return f.label+':\n'+entries;
     }
-    return `${f.label}: ${String(v)}`;
+    return f.label+': '+String(value);
   }).filter(Boolean).join('\n\n');
 }
 function buildSectionPrompt(sec,profile,data,bpKey,tier,details={}){
-  const plan=sectionAIPlan(sec);
+  const plan=sectionAIPlan(sec,bpKey);
   if(!plan)return '';
-  const meta=BP_META[bpKey]||BP_META.quote;
-  const context=`Continue in the same AI conversation where I shared my Business Learning Prompt. Use the real facts I provided about my business, services, customers and writing voice. The website's primary action is "${meta.cta}". Do not ask me to repeat my business profile.`;
-  const existing=sectionExisting(sec,data);
-  const facts=detailQuestions(bpKey).map(q=>{
-    const v=details[q.id]||{};
-    return v.mode!=='later'&&v.answer?.trim()?`${q.label}: ${v.answer.trim()}`:null;
-  }).filter(Boolean).join('\n');
-  const preface=`${context}\n\nPAGE: ${sec.page.name}\nSECTION: ${sec.name}\n`;
+  const action=primaryAction(bpKey);
+  const context=`Continue in the same AI conversation where I shared my Business Learning Prompt. Use my established business facts, customer and writing voice. The website's main action is: ${action}. ${String(profile.biz||'').trim()?'Business name: '+String(profile.biz).trim()+'. ':''}Do not assume that a quote, call or appointment is free. If the learning prompt is missing from this conversation, ask me to paste it before drafting. Do not ask me to repeat information you already have.`;
+  const preface=`${context}\n\nPAGE: ${sec.page.name}\nSECTION: ${sec.name}`;
+  const facts=detailQuestions(bpKey).filter(q=>plan.facts?.includes(q.id)).map(q=>{
+    const value=detailAnswer(details,q.id);
+    return value?q.label+'\n'+value:null;
+  }).filter(Boolean).join('\n\n');
+  const factBlock=facts?'\n\nRELEVANT QUESTIONNAIRE NOTES (use only actual, established facts)\n'+facts:'';
+  const writingFields=sec.fields.filter(f=>f.type!=='upnote'&&!/notes for victoria|\burl\b|upload|image choice/i.test(f.label));
+  const specs=writingFields.map(fieldSpec).join('\n');
+  const existing=sectionExisting(sec,data,writingFields);
+  const draftBlock=existing?'\n\nWHAT I HAVE ENTERED IN THIS SECTION\n'+existing:'';
   if(plan.kind==='reviews'){
+    const field=reviewField(sec);
+    const reviewText=sectionExisting(sec,data,[field]);
+    const headline=sec.fields.find(f=>f.id==='headline');
     return `${preface}
-I want help EDITING REAL CUSTOMER REVIEWS, not generating reviews.
 
-FIRST: Review the actual review text I have entered below. If I have not entered any, ask me to paste my genuine reviews before doing anything else. Do not create sample reviews, fictional customer names, or invented experiences.
+Help me refine genuine customer reviews for this section. Do not write new reviews, example testimonials, fictional customer names, or claims.
 
-MY EXISTING REVIEWS
-${existing||'(I have not entered any reviews yet.)'}
+REVIEWS I HAVE ENTERED
+${reviewText||'(No reviews entered yet.)'}
 
-YOUR EDITING JOB
-For each supplied review, preserve the customer's meaning, tone, specific details and level of enthusiasm. Correct spelling and punctuation, improve readability, and trim repetition. Never add claims, results, locations or praise that the reviewer did not actually say. Show the original and a lightly edited version side by side, plus a short note on what changed. Identify the strongest authentic sentence for display if helpful.
+If no genuine reviews are supplied, ask me to paste any reviews I have permission to use; if I have none, stop and leave this section empty. For each supplied review, correct spelling and punctuation, improve readability and trim obvious repetition only where the meaning, details, tone and level of enthusiasm remain unchanged. Preserve attribution exactly as provided; never infer a name, location, service, or result.
 
-IMPORTANT: These are the customer's words, not mine. Any substantive changes must be approved by the reviewer before publication. If I have no reviews yet, help me decide how to request honest feedback, but do not write fake testimonials. Keep the original attribution only if I have permission to publish it.`;
+Return each review in the same order with the original text, a lightly edited alternative under the exact field label "${field.subs.find(s=>s.id==='text')?.label||'Review text'}", the unchanged attribution fields (${field.subs.filter(s=>s.id!=='text').map(s=>s.label).join(', ')}), and a brief note on what changed. Use only reviews I supplied and respect the guide’s maximum of ${field.max||5} entries. Do not stretch a short review to meet a word count. I can keep the original or request the reviewer's approval for substantive edits before publishing.${headline?'\n\nAlso offer three neutral '+headline.label+' options'+(headline.guidance?' ('+headline.guidance+')':'')+' suitable for the real review collection. Do not claim a rating or imply more reviews than I have. I will enter the Google Business Profile URL and select photos myself.':''}`;
   }
   if(plan.kind==='story'){
-    const storyField=sec.fields.find(f=>/story/i.test(f.id)||/story/i.test(f.label));
-    const length=storyField?.guidance||'the length specified in my content guide';
+    const field=sec.fields.find(f=>f.id==='story');
     return `${preface}
-Help me tell MY REAL STORY in a natural, cohesive way. I want it to sound like me, not like a generic founder biography.
 
-WHAT I HAVE ALREADY WRITTEN
-${existing||'(I have not written my story in the form yet.)'}
+Help me refine my own real story into cohesive website copy. I want visitors to understand who is behind the business, what drew me to this work, how I started, and why I do it.
 
-START HERE
-If I already entered a story, first identify its strongest details and ask only for information that would materially improve it. If my story field is empty, ask me up to five thoughtful questions, one conversational batch, about how I started, what drew me to this work, relevant experiences or turning points, why this work matters to me, and what I want clients to understand about my approach. Make it clear that I can skip personal details I do not want to share.
+MY NOTES OR DRAFT
+${existing||'(I have not entered a story yet.)'}
 
-THEN
-Use MY answers to write three cohesive versions with different emphases: personal and warm, direct and professional, and story-led. Aim for ${length}. Keep events, dates, qualifications and motivations accurate. Do not invent an inspirational turning point, struggle, client result or personal detail. Recommend the version that sounds most authentic and explain why. Output the finished copy under "${storyField?.label||'Our story'}" so I can paste it into the form.`;
+If my notes are incomplete, ask up to five thoughtful questions about my actual starting point, relevant background or turning points, what I enjoy about the work, the values behind it, and what I want customers to understand. Wait for my answers and let me skip private details. Don't invent experiences, motivations, dates, qualifications or an inspirational narrative.
+
+Using the details I supply, write THREE complete versions under "${field?.label||'Our story'}" (${field?.guidance||'match the guide’s word count'}): one personal and warm, one straightforward and professional, and one story-led. Keep the facts identical in all three, match my voice, and recommend the one that feels most natural with a brief reason. I will paste my chosen version into the guide.`;
   }
   if(plan.kind==='faq'){
-    const faqField=sec.fields.find(f=>f.type==='cards');
-    const existingFAQ=(data[sec.id]?.[faqField?.id]||[]).filter(item=>item&&((item.q||'').trim()||(item.a||'').trim()));
-    const faqText=existingFAQ.length?existingFAQ.map((item,i)=>`${i+1}. Q: ${item.q||'(question missing)'}\nA: ${item.a||'(answer missing)'}`).join('\n\n'):'(No FAQs entered yet)';
+    const field=faqField(sec);
+    const items=(data[sec.id]?.[field.id]||[]).filter(hasContent);
+    const max=field.max||12;
+    const room=Math.max(0,max-items.length);
+    const focus=sec.id==='invfaq'?'investment, payment, inclusions and the confirmed project or booking process':sec.id==='svcfaq'?'appointment selection, preparation, what is included, and existing booking policies':sec.id==='idx_faq'?'choosing between services and the shared process, scope or policies':sec.id==='faqpage'?'ordering, products, shipping, care and confirmed store policies':'service scope, fit, pricing method, process and questions customers need answered before taking the next step';
     return `${preface}
-Help me improve my FAQ section using my actual business details and the questions my customers are likely to ask.
 
-STEP 1: WORK WITH MY EXISTING FAQs
-I was instructed to enter any questions and answers I already have into the questionnaire BEFORE copying this prompt. Here is what I entered:
-${faqText}
+Help me complete the FAQ for this page. Focus on ${focus}. Use my actual business and the questions a real prospective customer is likely to ask.
 
-First, lightly edit any existing answers for clarity, accuracy and usefulness without changing their meaning. Do not duplicate, delete or replace existing questions.
+FAQS I HAVE ALREADY ENTERED
+${sectionExisting(sec,data,[field])||'(No FAQs entered yet.)'}
 
-STEP 2: FIND THE MISSING QUESTIONS
-Based on my actual services, audience, buying process, and the purpose of this ${sec.page.name} page, suggest up to 12 ADDITIONAL questions that a real prospective customer is likely to ask, EXCLUDING any questions I already entered or close variations of them. Prioritize the questions that help visitors decide whether to work with me, understand the service, and take the next step.
+First, retain my existing questions, and lightly edit supplied answers for clarity without changing their meaning. If an answer is incomplete, ask me for the actual missing fact. Do not replace or repeat my existing questions.
 
-${facts?`CONFIRMED BUSINESS DETAILS TO USE\n${facts}\n\n`:''}For each new question, draft an answer ONLY when confirmed information supports it. If the answer depends on an undecided policy, price, service limit or timeframe, write "Needs your answer" and ask me the specific missing fact. Do not make up FAQs to reach a quota.
+Next, suggest up to ${room} additional nonduplicative questions (the guide allows ${max} total). Prioritize the most useful questions for this page, not generic filler. Draft an answer only if supported by confirmed facts; otherwise mark it "Needs my answer" and ask about the specific missing fact without suggesting a price, rule, or business decision.
 
-OUTPUT
-A. My existing FAQs, refined (if provided).
-B. Additional nonduplicative FAQ suggestions, numbered, each with Question and Answer.
-C. A short list of facts I need to confirm before publishing.
-
-Keep answers concise and customer-friendly. I will choose which suggestions to add using the Add another button in my content guide.`;
+OUTPUT: Separate my refined existing FAQs from new suggestions. For each, return the exact labels Question and Answer${field.subs.find(s=>s.id==='a')?.guidance?' ('+field.subs.find(s=>s.id==='a').guidance+')':''}. I will choose relevant suggestions and use Add another in the guide. Do not make up questions just to fill the available slots.`;
   }
   if(plan.kind==='trustnote'){
     return `${preface}
-I need ONE short reassurance note directly below my quote request form. Its job is to reduce uncertainty about submitting a request, NOT to sell my services again.
 
-Use my confirmed quote process to determine which concern the note can truthfully address: whether submitting commits the customer to anything, whether the estimate costs money, how incomplete requests are handled, or when the customer can expect a response.
+Write a short reassurance note for someone hesitating to submit a quote request. Focus on a specific piece of uncertainty the business can actually resolve: what submitting means, whether an estimate has a fee, how requests are reviewed, or a confirmed response timeframe.${factBlock}${draftBlock}
 
-${facts?`MY CONFIRMED BUSINESS DETAILS\n${facts}\n\n`:''}${existing?`MY DRAFT NOTE\n${existing}\n\n`:''}First tell me which of those facts are actually confirmed. If no useful reassurance fact is confirmed, ask me what happens after a quote request before writing.
+First identify which reassurance facts are established. If none are confirmed, ask for the actual missing information and wait. Do not assume an estimate is free, no-obligation, instant, or guaranteed.
 
-Then give me THREE different reassurance notes, each 15–30 words, with a distinct focus and a short reason for your strongest recommendation. Do not assume quotes are free, no-obligation, same-day, or guaranteed. Label each result "Reassurance note" so I can paste it into that field.`;
+Give THREE genuinely different wording options, each labeled Reassurance note (15–30 words). Each should address one confirmed concern without selling the services again. Recommend the clearest version with a brief reason.`;
   }
   if(plan.kind==='after_submit'){
     return `${preface}
-I need to explain the REAL process after someone submits the ${sec.page.name} form. This is operational guidance, not a promotional headline.
 
-${facts?`WHAT I HAVE ALREADY CONFIRMED ABOUT MY BUSINESS\n${facts}\n\n`:''}${existing?`WHAT I ALREADY ENTERED IN THIS SECTION\n${existing}\n\n`:''}Check whether these specific steps are established: (1) how I receive and review a submission, (2) whether I check for missing details, (3) whether and how I contact the customer, (4) when I can realistically respond, and (5) what happens next, such as a quote, call, approval, or booking.
+Document what actually happens after someone submits the form on this page. This information will tell the web designer how to build the customer's follow-up experience. Describe the real process, not an ideal workflow or promotional copy.${factBlock}${draftBlock}
 
-If an essential step is missing, ask only about those missing steps and WAIT for my answer. Do not invent a response-time promise.
+Check how the request reaches me, how I review it, the actual method of contact, the realistic response time if established, and the next step. If an essential fact is missing, ask me for the actual detail and wait. Don't choose a scheduling process, response deadline, or channel for me.
 
-Once confirmed, produce ONLY the actual fields for this section, with their exact labels:
-${sec.fields.filter(f=>f.type!=='upnote').map(f=>`- ${f.label}${f.guidance?' ('+f.guidance+')':''}`).join('\n')}
-
-Make the process clear and chronological, and explain what the visitor should expect. Do not add extra steps or policies.`;
-  }
-  const fields=sec.fields.filter(f=>f.type!=='upnote');
-  const specs=fields.map(f=>{
-    const detail=f.type==='cards'?` Include ${f.min||1}–${f.max||5} items, each with ${f.subs.map(x=>x.label).join(', ')}.`:
-      f.type==='rep'?` Include ${f.min||1}–${f.max||8} items.`:'';
-    return `- ${f.label}${f.guidance?' ('+f.guidance+')':''}.${detail}`;
-  }).join('\n');
-  return `${preface}
-YOUR WRITING ASSIGNMENT
-${plan.task}
-
-MY CURRENT DRAFT
-${existing||'(Nothing entered yet)'}
-
-${facts?`RELEVANT CONFIRMED BUSINESS DETAILS\n${facts}\n\n`:''}Write ${plan.count===1?'one carefully structured, accurate version':`${plan.count} distinct versions`} for these fields:
+Return ONE factual answer in the following fields, in this order:
 ${specs}
 
-Use my actual information and match the word counts. If something essential is unknown, ask a question about THAT missing fact before drafting. Do not invent business claims. Label the output with the field names so I can paste my chosen version into the guide.`;
+For the dropdown, reproduce the matching option exactly; use Other only if the actual process requires it. In the follow-up description, state the confirmed sequence in plain language. Do not invent a timeframe if none is established.`;
+  }
+  const serviceNumber=/^isvc([123])$/.exec(sec.id)?.[1];
+  const selected=serviceNumber?String(data.isvc_names?.names?.[Number(serviceNumber)-1]||'').trim():'';
+  const serviceBlock=serviceNumber?'\n\nSELECTED SERVICE: '+(selected||String(data[sec.id]?.name||'').trim()||'Not entered. Ask which established service belongs on this page before writing.')+'\nUse that service only. Keep other service pages distinct. If the FAQ field is present, return one accurate FAQ set, not alternative facts.':'';
+  const resultInstruction=plan.count===1?'Return ONE accurate, structured draft, not alternative business facts.':`Return ${plan.count} distinct, complete wording options for this section. Keep the underlying facts, names, prices, policies and process identical; vary the phrasing or emphasis only. Include every requested writing field in each option${serviceNumber&&faqField(sec)?', except the factual FAQ set, which you should provide once after the options':''}, and recommend the clearest version in one sentence.`;
+  return `${preface}
+
+${plan.task}${factBlock}${serviceBlock}${draftBlock}
+
+OUTPUT FOR THIS SECTION
+${specs}
+
+${resultInstruction} Use the exact field labels and stated lengths. If a required fact is missing, ask me for that specific existing detail and wait; if it is undecided, flag it instead of choosing or inventing it. I will paste the final wording into the matching fields.`;
 }
 
 function LearningStep({profile,details,bpKey,tier,bpMeta,onBack,onNext}){
@@ -380,15 +363,15 @@ function LearningStep({profile,details,bpKey,tier,bpMeta,onBack,onNext}){
     <div style={{maxWidth:820,margin:'0 auto'}}>
       <div style={{fontSize:11,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:10}}>Your AI writing setup</div>
       <h1 style={{fontSize:32,fontWeight:400,marginBottom:14}}>Teach your AI about your business first.</h1>
-      <p style={{fontSize:15,lineHeight:1.75,marginBottom:14}}>Your Business Profile and Business Details become one learning prompt. It helps your chosen AI understand who you serve, what makes your business different, and how your website should sound. That way, you won't have to explain your business from scratch for every page.</p>
+      <p style={{fontSize:15,lineHeight:1.75,marginBottom:14}}>Your Business Profile and Business Details become one personalized learning prompt. It gives your chosen AI the established facts about your business, services, customers, process and writing voice before you ask it to draft website content. The AI is there to help you express what you already know, not decide how your business works. Using AI is entirely optional.</p>
       <div style={{background:'#fff',border:'1px solid rgba(37,38,48,0.12)',borderRadius:20,padding:22,marginBottom:20}}>
         <div style={{fontWeight:600,marginBottom:10}}>Do this once before you write your pages</div>
         <ol style={{paddingLeft:20,lineHeight:1.85,fontSize:14}}>
           <li>Click <strong>Copy my learning prompt</strong> below.</li>
           <li>Open ChatGPT, Claude, or another AI assistant and start a <strong>new conversation</strong>.</li>
-          <li>Paste the full prompt and send it. Read the AI's summary and correct anything it misunderstood.</li>
-          <li><strong>Keep that same AI conversation open.</strong> On each page of this guide, copy the section's writing prompt into that conversation.</li>
-          <li>Review every draft, correct facts, and paste your final wording into the matching fields in this guide.</li>
+          <li>Paste the full prompt and send it. Read the AI's summary and correct anything it misunderstood. If a core business fact is missing, clarify it before asking for website copy.</li>
+          <li><strong>Keep that same AI conversation open.</strong> On each page of this guide, copy the optional writing prompt for the specific section into that conversation. If you change your profile or business details, copy and send the updated learning prompt before continuing.</li>
+          <li>Review the wording options where provided, check every fact, and paste the version you choose into the matching fields in this guide. If you prefer to write the copy yourself, simply continue without copying the prompt.</li>
         </ol>
         <p style={{fontSize:12,color:'#625D59',lineHeight:1.65,marginTop:12}}>Privacy tip: The prompt includes details you entered about your business. Review it before sharing with a third-party AI. Do not add confidential client information, passwords, or sensitive personal data.</p>
       </div>
@@ -400,7 +383,7 @@ function LearningStep({profile,details,bpKey,tier,bpMeta,onBack,onNext}){
         <div style={{whiteSpace:'pre-wrap',fontSize:12,lineHeight:1.7,color:'rgba(255,255,255,0.82)',maxHeight:330,overflowY:'auto'}}>{prompt}</div>
       </div>
       <div style={{display:'flex',justifyContent:'space-between',gap:12}}>
-        <button onClick={onBack} style={{border:'1px solid #ddd',background:'transparent',borderRadius:9999,padding:'11px 24px',cursor:'pointer'}}>← Edit business profile</button>
+        <button onClick={onBack} style={{border:'1px solid #ddd',background:'transparent',borderRadius:9999,padding:'11px 24px',cursor:'pointer'}}>← {ACTIVE_BLUEPRINTS.includes(bpKey)?'Business Details':'Business Profile'}</button>
         <button onClick={onNext} style={{border:0,background:bpMeta.color,color:'#fff',borderRadius:9999,padding:'11px 24px',cursor:'pointer'}}>Continue to design preferences →</button>
       </div>
     </div>
@@ -441,7 +424,7 @@ function buildPayload(bp,tier,profile,data,pages,design,details={}){
     'Termageddon':profile.termageddon||'(not provided)',
     'Anything else':profile.anythingElse||'(not provided)',
     '--- Business Details ---':'',
-    ...Object.fromEntries(detailQuestions(bp).map(q=>[q.label,(details[q.id]?.mode==='later'?'UNDECIDED':details[q.id]?.answer?.trim()||'NOT CONFIRMED')])),
+    ...Object.fromEntries(detailQuestions(bp).map(q=>[q.label,(detailAnswer(details,q.id)||'NOT PROVIDED / NOT CONFIRMED')])),
     '--- Content ---':'',
   };
   pages.forEach(page=>{
@@ -496,11 +479,11 @@ const INTAKE_CSS=`
   .tpc-intro{font-size:15px;line-height:1.75;color:#625D59;margin-bottom:20px;}
   .tpc-note{background:#F0E9E4;border-radius:20px;padding:16px 20px;font-size:13px;line-height:1.7;margin:18px 0;color:#252630;}
   .tpc-question{background:#fff;border:1px solid rgba(37,38,48,.12);border-radius:20px;padding:22px;margin:16px 0;}
-  .tpc-choice-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px;}
-  .tpc-choice{background:#FBF8F6;border:1px solid #D8D0C8;border-radius:999px;padding:9px 14px;font-size:12.5px;cursor:pointer;color:#252630;}
-  .tpc-choice.selected{background:#062372;color:white;border-color:#062372;}
-  .tpc-ai-help{background:#F0E9E4;border-radius:16px;padding:16px;margin:12px 0;font-size:13px;line-height:1.65;}
-  .tpc-ai-help p{margin:7px 0 12px;}
+
+
+
+
+
   .tpc-primary{background:#062372;color:white;border:0;border-radius:999px;padding:11px 20px;font-size:13px;cursor:pointer;}
   .tpc-secondary{background:transparent;color:#252630;border:1px solid #D8D0C8;border-radius:999px;padding:11px 20px;font-size:13px;cursor:pointer;}
   .tpc-sidebar-link{display:block;background:none;border:0;padding:5px 6px;color:rgba(255,255,255,.55);font-size:11px;text-align:left;cursor:pointer;}
@@ -547,7 +530,7 @@ const INTAKE_CSS=`
     .tpc-intake-main input,.tpc-intake-main select{min-height:48px;}
     .tpc-intake-main button{min-height:42px;font-size:14px!important;}
     .tpc-question{padding:16px;}
-    .tpc-choice{min-height:44px;font-size:14px;}
+
     .tpc-primary,.tpc-secondary{min-height:44px;font-size:15px;}
     .tpc-intake-footer>button{min-height:46px;flex:1;font-size:15px!important;}
   }
@@ -637,7 +620,7 @@ const QUOTE_EMERGE=[
   {num:'01',id:'home',name:'Home',sections:[
     {id:'hero',name:'Hero',sub:'What you do + where you serve',
       why:'The first thing a visitor reads. Clarity wins over cleverness for local service businesses.',
-      prompt:(p)=>`I run ${p.biz||'[business name]'}, a ${p.type||'[type of business]'} serving ${p.area||'[area]'}${p.since?' since '+p.since:''}. My ideal customer is ${p.ideal||'[ideal customer]'}. Write 5 homepage headlines under 14 words each. Lead with service and location. Tone: ${p.tone||'direct, professional, approachable'}.`,
+
       fields:[
         {id:'headline',label:'Headline',type:'text',guidance:'8–14 words',ph:'e.g. Professional Lawn Care for Austin and Surrounding Areas'},
         {id:'sub',label:'Subheadline',type:'textarea',guidance:'20–40 words',ph:'One key differentiator — response time, years in business, a guarantee, or certification.'},
@@ -647,15 +630,15 @@ const QUOTE_EMERGE=[
       ]},
     {id:'trust',name:'Trust strip',sub:'Quick credibility signals',
       why:'3–4 trust markers just below the hero. Hits credibility notes before visitors scroll further.',
-      prompt:(p)=>`I run ${p.biz||'[business name]'}, a ${p.type||'[type of business]'} in ${p.area||'[area]'}. Facts: [years in business, Google rating, licenses, insurance]. Write 3–4 trust markers, 5–10 words each. Specific, no marketing language.`,
+
       fields:[{id:'markers',label:'Trust markers',type:'rep',guidance:'3–4 markers · 5–10 words each',ph:'e.g. Serving Austin since 2012',min:3,max:4}]},
     {id:'svc_ov',name:'Services overview',sub:'What you offer',
       why:'2–3 service cards giving visitors a quick look at your menu.',
-      prompt:(p)=>`I run ${p.biz||'[business name]'}, a ${p.type||'[type of business]'} in ${p.area||'[area]'}. Services: [list each]. For each write a 1–2 sentence teaser confirming what is included and the result. Tone: ${p.tone||'clear, direct'}.`,
+
       fields:[{id:'cards',label:'Service cards',type:'cards',guidance:'2–3 services',min:2,max:3,lbl:'Service',subs:[{id:'name',label:'Service name',ph:'e.g. Lawn Mowing',guidance:'3–6 words'},{id:'desc',label:'Description',ph:'What is included and what the result looks like.',guidance:'20–35 words',multi:true}]}]},
     {id:'why_us',name:'Why choose us',sub:'Your differentiators',
       why:'Specific, verifiable differentiators. Generic answers do not work.',
-      prompt:(p)=>`Write "Why choose us" for ${p.biz||'my business'}, a ${p.type||'[type]'} in ${p.area||'[area]'}. What sets us apart: ${p.differentiator||'[differentiator]'}. Write 3–4 statements, 10–20 words each. Specific and verifiable.`,
+
       fields:[{id:'diffs',label:'Differentiators',type:'rep',guidance:'3–4 items · 10–20 words each',ph:'e.g. Same-day quotes guaranteed — we respond within 24 hours.',min:3,max:4}]},
     {id:'photos',name:'Work samples',sub:'Photo proof',
       why:'Photos are often the single most persuasive element for local service businesses.',
@@ -676,11 +659,11 @@ const QUOTE_EMERGE=[
   {num:'02',id:'about',name:'About',sections:[
     {id:'abouthero',name:'Hero',sub:'Community-rooted headline',
       why:'Local buyers want to hire local. Lead with your connection to the community.',
-      prompt:(p)=>`I run ${p.biz||'[business name]'}, a ${p.type||'[type]'} serving ${p.area||'[area]'}${p.since?' since '+p.since:''}. Write 5 About page headlines leading with local community connection. Warm, grounded, specific. Under 14 words.`,
+
       fields:[{id:'headline',label:'Opening headline',type:'text',guidance:'6–14 words',ph:'e.g. Proudly Serving Austin Homeowners Since 2009'}]},
     {id:'story',name:'Our story',sub:'The origin',
       why:'Local buyers connect with local stories.',
-      prompt:(p)=>`I run ${p.biz||'[business name]'}${p.owner?', owner: '+p.owner:''}. Story: [how you started, what you did before, why you care]. Differentiator: ${p.differentiator||'[differentiator]'}. Write a 150–180 word origin story. First person. Honest and warm. Tone: ${p.tone||'human, trustworthy'}.`,
+
       fields:[{id:'story',label:'Business origin story',type:'textarea',guidance:'120–200 words',ph:'How and why you started. What drew you to this work. What you believe about doing the job right.'}]},
     {id:'creds',name:'Credentials',sub:'Licensed, insured, certified',
       why:'Homeowners hiring a contractor need to know they are protected.',
@@ -704,7 +687,7 @@ const QUOTE_EMERGE=[
       ]},
     {id:'svclist',name:'Services list',sub:'Each service in detail',
       why:'Visitors want to know exactly what is included before submitting a quote.',
-      prompt:(p)=>`I run ${p.biz||'[business name]'}, a ${p.type||'[type]'} in ${p.area||'[area]'}. Services: [list them]. For each write a scope description, 40–80 words. Be specific. Tone: ${p.tone||'clear, specific'}.`,
+
       fields:[{id:'svcs',label:'Services',type:'cards',guidance:'2–5 services',min:2,max:5,lbl:'Service',subs:[{id:'name',label:'Service name',ph:'e.g. Full Lawn Maintenance',guidance:'3–6 words'},{id:'scope',label:'Scope description',ph:'What is specifically included.',guidance:'40–80 words',multi:true}]}]},
     {id:'faq',name:'FAQ',sub:'Common questions answered',
       why:'FAQs handle objections before the visitor has to ask.',
@@ -722,7 +705,7 @@ const QUOTE_EMERGE=[
       fields:[{id:'headline',label:'Headline',type:'text',guidance:'6–12 words',ph:'e.g. Get your free quote in under 2 minutes.'}]},
     {id:'process',name:'What happens next',sub:'3-step process preview',
       why:'Removes "then what?" anxiety.',
-      prompt:(p)=>`I run ${p.biz||'[business name]'}. Process after quote request: [do you call or email? How quickly? Come out for assessment?]. Write a 3-step process, Step 1 is filling out the form.`,
+
       fields:[{id:'steps',label:'Process steps',type:'cards',guidance:'Exactly 3 steps · 15–25 words each',min:3,max:3,lbl:'Step',subs:[{id:'title',label:'Step title',ph:'e.g. Fill out the form',guidance:'3–6 words'},{id:'desc',label:'Description',ph:'Your actual process and timeline.',guidance:'15–25 words',multi:true}]}]},
     {id:'formfields',name:'Quote form fields',sub:'What do you need?',
       why:'5–7 fields is the sweet spot.',
@@ -875,7 +858,7 @@ const CONSULTATION_EMERGE=[
   {num:'01',id:'home',name:'Home',sections:[
     {id:'hero',name:'Hero',sub:'Who you help and what changes',
       why:'The single most-read line on your site. It needs to land the outcome your ideal client is hoping for — not a list of what you do.',
-      prompt:(p)=>`I am a ${p.type||'[profession]'} who helps ${p.ideal||'[ideal client]'} achieve ${p.differentiator||'[result or shift]'}. Write 5 homepage headlines, each specific enough the right person immediately feels seen. Under 14 words. No phrases like "unlock your potential" or "transform your life." Tone: ${p.tone||'warm, direct, confident'}.`,
+
       fields:[
         {id:'headline',label:'Headline',type:'text',guidance:'8–14 words',ph:'e.g. Clarity, momentum, and a business that finally works the way you do'},
         {id:'sub',label:'Subheadline',type:'textarea',guidance:'25–45 words',ph:'Name your ideal client, the main challenge they face, and broadly how you help.'},
@@ -884,22 +867,22 @@ const CONSULTATION_EMERGE=[
       ]},
     {id:'trust',name:'Trust strip',sub:'Quick credibility signals',
       why:'3 credibility markers just below the hero — creates immediate authority.',
-      prompt:(p)=>`I am a ${p.type||'[profession]'} at ${p.biz||'[business]'}. My credentials: [years in practice, number of clients, certifications, notable results]. Write 3 trust markers, 5–10 words each. Scannable, factual.`,
+
       fields:[{id:'markers',label:'Trust markers',type:'rep',guidance:'3 markers · 5–10 words each',ph:'e.g. 200+ clients served across 14 industries',min:3,max:3}]},
     {id:'probsol',name:'Problem and solution',sub:'The gap you fill',
       why:'Naming their problem accurately is the fastest way to build trust before asking for anything.',
-      prompt:(p)=>`I am a ${p.type||'[profession]'} who works with ${p.ideal||'[ideal client]'}. Problem they come with: [describe]. Shift I help them make: [describe the after state]. Write a 40–60 word problem/solution section. Acknowledge the problem, then name the path forward. Tone: ${p.tone||'empathetic, direct, hopeful'}.`,
+
       fields:[
         {id:'problem',label:'The problem — what they are dealing with',type:'textarea',guidance:'25–45 words',ph:'Describe their situation before working with you. The more specific, the more they will feel seen.'},
         {id:'solution',label:'The shift — what becomes possible',type:'textarea',guidance:'25–45 words',ph:'The outcome, the change, the after state.'},
       ]},
     {id:'svc_ov',name:'Services overview',sub:'What you offer',
       why:'2–3 service cards that create a clear picture of the different ways you help people.',
-      prompt:(p)=>`I am a ${p.type||'[profession]'} at ${p.biz||'[business]'}. Services: [list each]. For each write a 1–2 sentence teaser: who it is for and what it helps them achieve. Tone: ${p.tone||'warm, direct'}.`,
+
       fields:[{id:'cards',label:'Service cards',type:'cards',guidance:'2–3 services',min:2,max:3,lbl:'Service',subs:[{id:'name',label:'Service name',ph:'e.g. 1:1 Business Coaching',guidance:'3–8 words'},{id:'desc',label:'Description',ph:'Who it is for and what it helps them achieve.',guidance:'20–40 words',multi:true}]}]},
     {id:'process',name:'Process',sub:'How it works — 3 steps',
       why:'Removes the "how does this work?" uncertainty that stops people from booking.',
-      prompt:(p)=>`I am a ${p.type||'[profession]'} at ${p.biz||'[business]'}. My process from first contact to working together: [describe]. Write a 3-step "How it works." Step title (3–5 words) and description (20–30 words) each.`,
+
       fields:[{id:'steps',label:'How it works steps',type:'cards',guidance:'Exactly 3 steps',min:3,max:3,lbl:'Step',subs:[{id:'title',label:'Step title',ph:'e.g. Start with a free discovery call',guidance:'3–6 words'},{id:'desc',label:'Description',ph:'What happens in this step.',guidance:'20–30 words',multi:true}]}]},
     {id:'proof',name:'Social proof',sub:'Testimonials',
       why:'Testimonials that speak to transformation and results are far more powerful than generic praise.',
@@ -914,15 +897,15 @@ const CONSULTATION_EMERGE=[
   {num:'02',id:'about',name:'About',sections:[
     {id:'abouthero',name:'Hero',sub:'Personal headline',
       why:'The About page is where people decide if they trust you enough to work with you.',
-      prompt:(p)=>`I am ${p.owner||'[name]'}, a ${p.type||'[profession]'} at ${p.biz||'[business]'} in ${p.area||'[location]'}. Write 5 About page headlines leading with who I am and who I serve. Under 14 words. Personal, warm. No phrases like "passionate about helping people."`,
+
       fields:[{id:'headline',label:'Opening headline',type:'text',guidance:'6–14 words',ph:'e.g. I help overwhelmed founders find the strategy that actually moves the needle.'}]},
     {id:'whoiworkwith',name:'Who I work with',sub:'Your ideal client',
       why:'Naming your ideal client specifically tells the right person they belong here.',
-      prompt:(p)=>`I am a ${p.type||'[profession]'} who works best with ${p.ideal||'[ideal client]'}. Write a 40–60 word "Who I work with" section. Specific enough that the right person recognizes themselves immediately. Tone: ${p.tone||'direct, warm, honest'}.`,
+
       fields:[{id:'whofor',label:'Who I work with',type:'textarea',guidance:'40–70 words',ph:'Name the person, their situation, what they are dealing with, what they are ready for. The more accurate, the more qualified your inquiries will be.'}]},
     {id:'story',name:'My story',sub:'The origin',
       why:'People hire people they connect with. Your story is a credential.',
-      prompt:(p)=>`I am ${p.owner||'[name]'}, a ${p.type||'[profession]'} at ${p.biz||'[business]'}. My background: [how I got into this, what I did before, what changed personally, why I care]. Write a 180–220 word personal story. First person, honest, specific — not a career summary. Tone: ${p.tone||'warm, direct, human'}.`,
+
       fields:[{id:'story',label:'Your story',type:'textarea',guidance:'150–250 words',ph:'What led you to this work? What did you do before? What changed for you personally? Why do you care? Write naturally — this should sound like you.'}]},
     {id:'funfacts',name:'Fun facts or personal details',sub:'The human side',
       why:'3–5 personal details that make you feel like a real person, not a resume.',
@@ -943,11 +926,11 @@ const CONSULTATION_EMERGE=[
       ]},
     {id:'svclist',name:'Services',sub:'Each service in detail',
       why:'Enough detail that visitors can self-select the right service without needing to call.',
-      prompt:(p)=>`I am a ${p.type||'[profession]'} at ${p.biz||'[business]'}. Services: [list each]. For each: name (3–8 words), who it is for (20–30 words), what is included (30–50 words), transformation or outcome (20–30 words). Tone: ${p.tone||'warm, specific'}.`,
+
       fields:[{id:'svcs',label:'Services',type:'cards',guidance:'2–5 services',min:2,max:5,lbl:'Service',subs:[{id:'name',label:'Service name',ph:'e.g. 1:1 Business Coaching',guidance:'3–8 words'},{id:'whofor',label:'Who it is for',ph:'Specific description of the right client.',guidance:'20–35 words',multi:true},{id:'whats',label:'What is included',ph:'What they get and what the engagement looks like.',guidance:'30–60 words',multi:true}]}]},
     {id:'faq',name:'FAQ',sub:'',
       why:'FAQs about process, timeline, and how you work reduce friction before the first call.',
-      prompt:(p)=>`I am a ${p.type||'[profession]'} at ${p.biz||'[business]'}. Questions I get most often before booking: [list 4–6]. Write conversational FAQ answers, 2–4 sentences each. Honest, specific. Tone: ${p.tone||'warm, helpful'}.`,
+
       fields:[{id:'faqs',label:'FAQ items',type:'cards',guidance:'Up to 12 questions (add only what is useful)',min:1,max:12,lbl:'Question',subs:[{id:'q',label:'Question',ph:'e.g. How long does a coaching engagement typically last?',guidance:''},{id:'a',label:'Answer',ph:'',guidance:'30–80 words',multi:true}]}]},
     {id:'svccta',name:'Closing CTA',sub:'',
       why:'Visitors who have read through your services are ready to act.',
@@ -962,7 +945,7 @@ const CONSULTATION_EMERGE=[
       fields:[{id:'headline',label:'Headline',type:'text',guidance:'6–14 words',ph:'e.g. Let\'s spend 20 minutes figuring out if we\'re a good fit.'}]},
     {id:'whattoexpect',name:'What to expect',sub:'3-step process',
       why:'Telling visitors what happens in and after the call dramatically increases show rates.',
-      prompt:(p)=>`I am a ${p.type||'[profession]'} at ${p.biz||'[business]'}. What happens on and after a discovery call with me: [how long, what do we talk about, what happens after, when do they hear back]. Write a 3-step "What to expect."`,
+
       fields:[{id:'steps',label:'What to expect',type:'cards',guidance:'Exactly 3 steps',min:3,max:3,lbl:'Step',subs:[{id:'title',label:'Step title',ph:'e.g. Tell me about where you are',guidance:'3–6 words'},{id:'desc',label:'Description',ph:'What happens in this step.',guidance:'15–25 words',multi:true}]}]},
     {id:'scheduler',name:'Scheduling tool (if applicable)',sub:'Optional — only complete if you use a booking tool',
       why:'If you use a scheduling tool like Calendly or Acuity, Victoria will embed it here. If you follow up with clients yourself via email or phone, skip this section and describe your process in the next section.',
@@ -1100,7 +1083,7 @@ const BOOKING_EMERGE=[
   {num:'01',id:'home',name:'Home',sections:[
     {id:'hero',name:'Hero',sub:'Book now — make it the obvious first step',
       why:'For appointment-based businesses, the homepage hero should make booking feel fast, easy, and worth it.',
-      prompt:(p)=>`I run ${p.biz||'[business name]'}, a ${p.type||'[type]'} in ${p.area||'[area]'}${p.since?' since '+p.since:''}. My ideal client: ${p.ideal||'[ideal client]'}. Write 5 homepage headlines under 14 words. Lead with the service and experience, not a tagline. Tone: ${p.tone||'warm, professional, inviting'}.`,
+
       fields:[
         {id:'headline',label:'Headline',type:'text',guidance:'6–14 words',ph:'e.g. Austin\'s favorite lash studio — now booking for June'},
         {id:'sub',label:'Subheadline',type:'textarea',guidance:'20–40 words',ph:'One thing that makes your experience stand out — atmosphere, technique, results, or guarantee.'},
@@ -1109,11 +1092,11 @@ const BOOKING_EMERGE=[
       ]},
     {id:'trust',name:'Trust strip',sub:'Quick credibility signals',
       why:'3 trust markers that signal experience, quality, and reliability.',
-      prompt:(p)=>`I run ${p.biz||'[business name]'}, a ${p.type||'[type]'}. My facts: [years in business, certifications, client count]. Write 3 trust markers, 5–10 words each. Specific.`,
+
       fields:[{id:'markers',label:'Trust markers',type:'rep',guidance:'3 markers · 5–10 words each',ph:'e.g. Certified lash artist · 5 years experience',min:3,max:3}]},
     {id:'svc_prev',name:'Services preview',sub:'What you offer — with booking CTA per card',
       why:'Each service card should have its own book button — do not make clients hunt for it.',
-      prompt:(p)=>`I run ${p.biz||'[business name]'}, a ${p.type||'[type]'} in ${p.area||'[area]'}. Services: [list each with price and duration]. For each write a 1–2 sentence teaser: service, who it is for, what makes it worth booking. Tone: ${p.tone||'warm, clear, inviting'}.`,
+
       fields:[{id:'cards',label:'Service cards',type:'cards',guidance:'3–5 services',min:3,max:5,lbl:'Service',subs:[{id:'name',label:'Service name',ph:'e.g. Classic Full Set',guidance:''},{id:'desc',label:'Description',ph:'Who it\'s for and what makes it worth booking.',guidance:'20–35 words',multi:true},{id:'duration',label:'Duration',ph:'e.g. 90 min',guidance:''},{id:'price',label:'Starting price',ph:'e.g. Starting at $120',guidance:''}]}]},
     {id:'gallery_prev',name:'Gallery teaser',sub:'Photo proof of your work',
       why:'For booking businesses, seeing the work is often what tips the decision.',
@@ -1134,11 +1117,11 @@ const BOOKING_EMERGE=[
   {num:'02',id:'about',name:'About',sections:[
     {id:'abouthero',name:'Hero',sub:'Personal and welcoming',
       why:'The About page is where clients decide if they like you enough to sit in your chair.',
-      prompt:(p)=>`I run ${p.biz||'[business name]'}${p.owner?', my name is '+p.owner:''}. Write 5 About page headlines. Warm, personal, specific. Goal: make someone feel like they already know me before they book. Tone: ${p.tone||'friendly, genuine, professional'}.`,
+
       fields:[{id:'headline',label:'Opening headline',type:'text',guidance:'6–14 words',ph:'e.g. Hi — I\'m Ashley. I\'ve been doing this for 7 years and I still love every appointment.'}]},
     {id:'story',name:'Your story',sub:'The origin',
       why:'Clients want to know who they are trusting with their time and appearance.',
-      prompt:(p)=>`I run ${p.biz||'[business name]'}${p.owner?', and I am '+p.owner:''}. My background: [how I got into this, what I did before, what I love about the work, what I believe about my craft]. Write a 150–200 word personal story. First person, warm, specific. Tone: ${p.tone||'friendly, genuine'}.`,
+
       fields:[{id:'story',label:'Your story',type:'textarea',guidance:'120–200 words',ph:'How did you get into this field? What do you love about it? What do you believe about your craft and your clients?'}]},
     {id:'creds',name:'Credentials and training',sub:'Your qualifications',
       why:'Clients want to know you are trained, licensed, and experienced.',
@@ -1162,7 +1145,7 @@ const BOOKING_EMERGE=[
       ]},
     {id:'svcdetail',name:'Services with booking',sub:'Full service menu with prices and booking CTAs',
       why:'Give enough detail that clients know exactly what they are booking.',
-      prompt:(p)=>`I run ${p.biz||'[business name]'}, a ${p.type||'[type]'}. Services: [list all with details]. For each: who it is for, what happens during the service, what the result looks like. 40–60 words each.`,
+
       fields:[{id:'svcs',label:'Services',type:'cards',guidance:'All services — full detail',min:3,max:12,lbl:'Service',subs:[{id:'name',label:'Service name',ph:'e.g. Signature Facial',guidance:''},{id:'desc',label:'Description',ph:'Who it\'s for, what happens, and what the result looks like.',guidance:'40–70 words',multi:true},{id:'duration',label:'Duration',ph:'e.g. 60 minutes',guidance:''},{id:'price',label:'Price',ph:'e.g. $85 or Starting at $85',guidance:''}]}]},
     {id:'policies',name:'Policies',sub:'Cancellation, deposits, late arrival',
       why:'Booking businesses need clear policies — protects you and sets professional expectations.',
@@ -1310,7 +1293,7 @@ const INQUIRY_EMERGE=[
   {num:'01',id:'home',name:'Home',sections:[
     {id:'hero',name:'Hero',sub:'Emotional headline + hero image',
       why:'The hero IMAGE is chosen first — the headline responds to the feeling the image creates. Copy does not sell here. It creates atmosphere.',
-      prompt:(p)=>`I am a ${p.type||'[profession]'} at ${p.biz||'[business]'} in ${p.area||'[area]'}. I work with ${p.ideal||'[ideal client]'}. Write 5 homepage headlines that speak to the feeling of the work — not the service itself. Under 14 words each. Emotional, specific, atmospheric. Tone: ${p.tone||'evocative, warm, elevated'}.`,
+
       fields:[
         {id:'heroimage',label:'Hero image choice',type:'upnote',guidance:'1 image · your single strongest portfolio piece · full-resolution · the most important content decision on your site'},
         {id:'headline',label:'Headline',type:'text',guidance:'6–14 words',ph:'e.g. The moments that matter most — captured the way you\'ll want to remember them.'},
@@ -1325,7 +1308,7 @@ const INQUIRY_EMERGE=[
       ]},
     {id:'about_prev',name:'About teaser',sub:'Brief intro and photo',
       why:'A short introduction on the homepage gives visitors a glimpse of the person behind the work.',
-      prompt:(p)=>`I am ${p.owner||'[name]'}, a ${p.type||'[profession]'} at ${p.biz||'[business]'} based in ${p.area||'[area]'}. Write a 40–60 word homepage About teaser. Warm, personal, specific. Should make someone feel like they have met me. End with an invitation to the About page. Tone: ${p.tone||'warm, genuine, inviting'}.`,
+
       fields:[
         {id:'teaser',label:'About teaser text',type:'textarea',guidance:'40–70 words',ph:'Brief intro — who you are, where you are based, and what drives your work.'},
         {id:'photo',label:'Your photo',type:'upnote',guidance:'1 warm, approachable photo of you · not a formal headshot'},
@@ -1343,15 +1326,15 @@ const INQUIRY_EMERGE=[
   {num:'02',id:'about',name:'About',sections:[
     {id:'abouthero',name:'Hero',sub:'Personal, location-specific headline',
       why:'The About page is where the client decides if they trust you with one of the most important moments of their lives.',
-      prompt:(p)=>`I am ${p.owner||'[name]'}, a ${p.type||'[profession]'} based in ${p.area||'[area]'}. Write 5 About page headlines. Personal, warm, grounded in who I am and where I work. Under 14 words. Should feel like meeting someone, not reading a bio.`,
+
       fields:[{id:'headline',label:'Opening headline',type:'text',guidance:'6–14 words',ph:'e.g. I\'m Naomi — a Portland-based photographer who lives for the unguarded moments.'}]},
     {id:'approach',name:'Approach and philosophy',sub:'How you work and what you believe',
       why:'For creative inquiry businesses, your philosophy is part of what people are buying.',
-      prompt:(p)=>`I am a ${p.type||'[profession]'} at ${p.biz||'[business]'}. What I believe about my work: ${p.differentiator||'[your philosophy]'}. Write a 60–90 word "My approach" section. Conveys creative point of view and what makes working with me different. Tone: ${p.tone||'warm, thoughtful, distinctive'}.`,
+
       fields:[{id:'approach',label:'Your approach and philosophy',type:'textarea',guidance:'60–100 words',ph:'What do you believe about your work? What do you prioritize that others do not? What is the experience of working with you like?'}]},
     {id:'story',name:'Your story',sub:'The origin — give it the length it deserves',
       why:'The Inquiry Blueprint About page has the most room for personal story of all four Blueprints. Use it.',
-      prompt:(p)=>`I am ${p.owner||'[name]'}, a ${p.type||'[profession]'} in ${p.area||'[area]'}. My story: [what drew me to this work, what I did before, a turning point, what I believe, who I am outside of work]. Write a 300–380 word personal story. Raw and real — not a career summary. Read it out loud. If any sentence sounds like a LinkedIn profile, rewrite it. Tone: ${p.tone||'genuine, specific, human'}.`,
+
       fields:[{id:'story',label:'Your story',type:'textarea',guidance:'280–400 words · give it the full length it deserves',ph:'What drew you to this work? What did you do before? Was there a turning point? What do you believe about your craft? Who are you outside of work? Write as if you are talking to someone you already like.'}]},
     {id:'workingwme',name:'What to expect working with me',sub:'The experience',
       why:'Removes unknowns — especially important for high-stakes occasions.',
@@ -1386,11 +1369,11 @@ const INQUIRY_EMERGE=[
   {num:'04',id:'inquire',name:'Inquire',sections:[
     {id:'inquirehero',name:'Hero',sub:'Warm, personal, makes reaching out feel easy',
       why:'One job: make the act of reaching out feel like the start of something good, not a form to fill out.',
-      prompt:(p)=>`I am ${p.owner||'[name]'}, a ${p.type||'[profession]'} at ${p.biz||'[business]'}. Write 3 Inquire page headline options. Warm, open, personal. Should feel like I am genuinely excited to hear from them. Under 14 words each. Tone: ${p.tone||'warm, genuine, inviting'}.`,
+
       fields:[{id:'headline',label:'Headline',type:'text',guidance:'6–14 words',ph:'e.g. Tell me about your day — I\'d love to hear what you\'re planning.'}]},
     {id:'inqprocess',name:'What happens next',sub:'3-step process preview',
       why:'Removes "then what?" anxiety at the highest-stakes moment on the site.',
-      prompt:(p)=>`I am a ${p.type||'[profession]'} at ${p.biz||'[business]'}. My process after receiving an inquiry: [how quickly do you respond, what does the first conversation look like, when does contract/booking happen]. Write a 3-step process. Step 1 is submitting the inquiry.`,
+
       fields:[{id:'steps',label:'Process steps',type:'cards',guidance:'Exactly 3 steps',min:3,max:3,lbl:'Step',subs:[{id:'title',label:'Step title',ph:'e.g. Tell me about your event',guidance:'3–6 words'},{id:'desc',label:'Description',ph:'What happens and when.',guidance:'15–25 words',multi:true}]}]},
     {id:'inqform',name:'Inquiry form fields',sub:'What do you need to evaluate the inquiry?',
       why:'Collect enough to have a real first conversation — not so much that it becomes a barrier.',
@@ -1492,21 +1475,21 @@ const INQUIRY_ELEVATE=[
   {num:'08',id:'investment',name:'Investment [Elevate — unique to Inquiry Blueprint]',tag:'elevate',sections:[
     {id:'invhero',name:'Hero',sub:'Transparent, confident, warm',
       why:'Unique to the Inquiry Blueprint. A visitor who reads this page is pre-qualifying themselves — they want to know if they can afford you.',
-      prompt:(p)=>`I am a ${p.type||'[profession]'} at ${p.biz||'[business]'}. I want to write an Investment page. My work is priced at [your range] and clients who are the right fit understand the investment reflects experience, skill, time, and what they are trusting me to create. Write a 60–80 word opening that reframes pricing as a value conversation — not defensive, not apologetic. Tone: ${p.tone||'confident, warm, transparent'}.`,
+
       fields:[
         {id:'headline',label:'Page headline',type:'text',guidance:'6–14 words',ph:'e.g. An honest conversation about investment'},
         {id:'intro',label:'Opening copy',type:'textarea',guidance:'50–80 words',ph:'Frame the Investment page confidently. This is not where you apologize for your pricing — it is where you make the case for it.'},
       ]},
     {id:'invvalue',name:'The value of the investment',sub:'What they are really paying for',
       why:'Help clients understand what is behind the price — not just deliverables, but experience, expertise, and intangibles.',
-      prompt:(p)=>`I am a ${p.type||'[profession]'} charging [price range]. What clients often do not realize they are paying for: [list — years of training, equipment, editing time, preparation, the experience itself]. Write a 60–80 word "What you are investing in" section. Specific and honest — not defensive.`,
+
       fields:[{id:'value',label:'What they are investing in',type:'textarea',guidance:'60–90 words',ph:'Everything that goes into the work that clients might not see — training, equipment, editing time, process, the experience itself. Make the price feel earned.'}]},
     {id:'invpricing',name:'Package overview',sub:'Starting prices or ranges',
       why:'"Wedding collections starting at $X" tells the right client they are in the right place.',
       fields:[{id:'packages',label:'Packages or starting prices',type:'cards',guidance:'1–6 packages',min:1,max:6,lbl:'Package',subs:[{id:'name',label:'Package or collection name',ph:'e.g. Elopement Collection',guidance:''},{id:'price',label:'Starting price or range',ph:'e.g. Starting at $2,800',guidance:''},{id:'includes',label:'What is included',ph:'e.g. 4 hours, 400+ edited images, online gallery',guidance:'20–50 words',multi:true}]}]},
     {id:'invfaq',name:'Investment FAQ',sub:'Booking, payment, deposit questions',
       why:'Answering these here makes the inquiry conversation more productive.',
-      prompt:(p)=>`I am a ${p.type||'[profession]'} at ${p.biz||'[business]'}. Questions about my booking process and payment: [list them]. Write conversational FAQ answers, 2–4 sentences each. Honest and specific.`,
+
       fields:[{id:'faqs',label:'Investment FAQ',type:'cards',guidance:'Up to 12 questions (add only what is useful)',min:1,max:12,lbl:'Question',subs:[{id:'q',label:'Question',ph:'e.g. Do you offer payment plans?',guidance:''},{id:'a',label:'Answer',ph:'',guidance:'30–80 words',multi:true}]}]},
     {id:'invcta',name:'Investment page CTA',sub:'Warm closing',
       why:'A visitor who has read the entire Investment page and is still here is a pre-qualified lead.',
@@ -1522,7 +1505,7 @@ const SHOP_EMERGE=[
   {num:'01',id:'home',name:'Home',sections:[
     {id:'hero',name:'Hero',sub:'Brand story + featured products',
       why:'The homepage hero leads with brand vibe and shows products immediately. Visitor needs to feel the brand and see what you sell in one scroll.',
-      prompt:(p)=>`I run ${p.biz||'[business name]'}, a ${p.type||'[type]'} based in ${p.area||'[area]'}${p.since?' founded in '+p.since:''}. I sell ${p.ideal||'[describe products]'}. Write 5 homepage headlines under 14 words that lead with brand story and make someone want to browse. Tone: ${p.tone||'warm, distinctive, inviting'}.`,
+
       fields:[
         {id:'headline',label:'Headline',type:'text',guidance:'6–14 words',ph:'e.g. Small-batch skincare made with ingredients you can actually pronounce'},
         {id:'sub',label:'Subheadline',type:'textarea',guidance:'20–40 words',ph:'Brand story in two sentences — who makes it, why, and what makes it different.'},
@@ -1533,7 +1516,7 @@ const SHOP_EMERGE=[
       fields:[{id:'prods',label:'Products to feature on homepage',type:'cards',guidance:'4–6 products · your bestsellers or signature items',min:4,max:6,lbl:'Product',subs:[{id:'name',label:'Product name',ph:'e.g. Lavender Honey Face Serum',guidance:''},{id:'tagline',label:'One-line description',ph:'e.g. Deeply hydrating · for dry and sensitive skin',guidance:'10–20 words'},{id:'price',label:'Price',ph:'e.g. $38',guidance:''}]}]},
     {id:'brandstory',name:'Brand story teaser',sub:'Brief origin + CTA to About',
       why:'2–3 sentences that build trust and connection before the visitor reaches the About page.',
-      prompt:(p)=>`I run ${p.biz||'[business name]'}, a ${p.type||'[type]'} in ${p.area||'[area]'}. Brand story: [how it started, what problem it solves, who makes it, what makes it different]. Write a 60–80 word homepage brand story teaser. Warm, specific. Tone: ${p.tone||'warm, authentic'}.`,
+
       fields:[{id:'story',label:'Brand story teaser',type:'textarea',guidance:'50–80 words',ph:'How did the brand start? What problem does it solve? Who makes it? What makes it different?'}]},
     {id:'proof',name:'Testimonials and reviews',sub:'2–3 product reviews',
       why:'Product reviews are among the most powerful conversion tools in e-commerce.',
@@ -1642,25 +1625,25 @@ const SHOP_EMERGE=[
   {num:'05',id:'policies',name:'Store Policies',sections:[
     {id:'returns',name:'Return policy',sub:'',
       why:'A clear return policy removes one of the biggest hesitations a new customer has before buying. Answer the questions first, then use the AI prompt to draft your policy.',
-      prompt:(p)=>`Write a return policy for my online shop, ${p.biz||'[business name]'}. Here are my details: I [do / do not] accept returns. If yes, customers have [X] days from delivery. Items must be [unopened and unused / in original condition / etc.]. The following are NOT returnable: [list]. To request a return, customers should [contact email / fill out a form / etc.]. Refunds are issued as [original payment / store credit]. Write this as 80–120 words of plain-language policy.`,
+
       fields:[
         {id:'accept_returns',label:'Do you accept returns?',type:'sel',options:['Yes','No — all sales final','It depends — I\'ll explain in notes']},
         {id:'return_window',label:'If yes — how many days from delivery?',type:'text',guidance:'',ph:'e.g. 14 days'},
         {id:'return_condition',label:'Condition required for return',type:'text',guidance:'',ph:'e.g. Unopened and unused, in original packaging'},
         {id:'non_returnable',label:'Items that are NOT returnable',type:'textarea',guidance:'',ph:'e.g. Personal care items, digital products, sale items, custom orders'},
         {id:'refund_type',label:'Refunds issued as',type:'sel',options:['Original payment method','Store credit','Exchange only','Assessed case by case']},
-        {id:'return_policy_draft',label:'Your return policy (draft or final)',type:'textarea',guidance:'Use the AI prompt above to generate a draft, then edit to sound like you',ph:''},
+        {id:'return_policy_draft',label:'Your return policy (draft or final)',type:'textarea',guidance:'Enter your established return policy in plain language',ph:''},
       ]},
     {id:'fulfillment',name:'Fulfillment policy',sub:'',
       why:'Especially important if your products are made to order. Sets expectations before checkout so customers aren\'t surprised after they\'ve paid.',
-      prompt:(p)=>`Write a fulfillment policy for my online shop, ${p.biz||'[business name]'}. I fulfill orders by [shipping from stock / making to order / both]. If made to order, production takes [X] business days before shipping. Order confirmations are sent automatically. Shipping confirmations with tracking are sent automatically. Order cancellations are [accepted any time before shipping / accepted within X hours / not accepted for made-to-order items]. Write this as 60–90 words of plain-language policy.`,
+
       fields:[
         {id:'fulfill_method',label:'How do you fulfill orders?',type:'sel',options:['Ship from existing stock — orders go out as received','Made to order — each item is made after purchase','Mix of both — some in stock, some made to order','Digital delivery — sent automatically after purchase']},
         {id:'made_to_order_time',label:'If made to order — production time before shipping',type:'text',guidance:'',ph:'e.g. 5–7 business days'},
         {id:'cancellations',label:'Order cancellations',type:'sel',options:['Accepted any time before shipping','Accepted within a limited window (specify below)','Not accepted for made-to-order items','Assessed case by case']},
         {id:'cancel_window',label:'Cancellation window (if limited)',type:'text',guidance:'',ph:'e.g. Within 24 hours of placing the order'},
         {id:'digital_delivery',label:'For digital products — how are they delivered?',type:'sel',options:['Automatic download link sent via email after purchase','Link provided on confirmation page','Delivered manually by me','N/A — I don\'t sell digital products']},
-        {id:'fulfill_policy_draft',label:'Your fulfillment policy (draft or final)',type:'textarea',guidance:'Use the AI prompt above to generate a draft',ph:''},
+        {id:'fulfill_policy_draft',label:'Your fulfillment policy (draft or final)',type:'textarea',guidance:'Enter your established fulfillment policy in plain language',ph:''},
       ]},
     {id:'privacy',name:'Privacy policy',sub:'',
       why:'Any store that collects customer information is legally required to have a privacy policy in most jurisdictions. This is not optional.',
@@ -1669,11 +1652,11 @@ const SHOP_EMERGE=[
   {num:'06',id:'about',name:'About',sections:[
     {id:'abouthero',name:'Hero',sub:'Brand founder story',
       why:'The About page builds the trust that converts browsers into buyers — especially for premium or handmade products.',
-      prompt:(p)=>`I run ${p.biz||'[business name]'}, a ${p.type||'[type]'} in ${p.area||'[area]'}. Write 5 About page headlines that lead with the brand founder story. Warm, specific, human. Under 14 words each.`,
+
       fields:[{id:'headline',label:'Opening headline',type:'text',guidance:'6–14 words',ph:'e.g. Made by hand, with ingredients I\'d give my own family'}]},
     {id:'brandstory',name:'Full brand story',sub:'Origin, mission, values',
       why:'Product buyers want to know who made this, why, and what they stand for.',
-      prompt:(p)=>`I run ${p.biz||'[business name]'}, a ${p.type||'[type]'}. Brand story: [how it started, what problem it solves, who is behind it, values, what makes it different]. Write a 200–250 word About page story. First person or "we." Honest, warm, specific. Tone: ${p.tone||'authentic, brand-specific'}.`,
+
       fields:[{id:'story',label:'Full brand story',type:'textarea',guidance:'180–260 words',ph:'How did this brand start? What problem were you solving? Who is behind it? What do you believe about the products you make and the people who use them?'}]},
     {id:'whymakes',name:'What makes your products different',sub:'Your differentiator',
       why:'Often in the ingredients, process, sourcing, or values.',
@@ -1777,7 +1760,7 @@ const SPEAKER_BLUEPRINT=[
   {num:'01',id:'speaker',name:'The Speaker Blueprint — One Page',sections:[
     {id:'hero',name:'Hero',sub:'Your photo, name, and one-line positioning',
       why:'The first thing an event planner sees. It needs to say who you are and what you speak about — clearly enough that they know in five seconds whether to keep reading.',
-      prompt:(p)=>`I am ${p.owner||'[name]'}, a speaker who talks about ${p.differentiator||'[your core topic or area of expertise]'}. My audience is typically ${p.ideal||'[type of event / audience]'}. Write 5 one-line positioning statements for a speaker website hero, under 14 words each. Should communicate who I help and what I speak about — not a job title. Tone: ${p.tone||'confident, warm, direct'}.`,
+
       fields:[
         {id:'photo',label:'Speaker photo or speaking shot',type:'upnote',guidance:'1 image · high-resolution · ideally you on stage or a strong portrait'},
         {id:'name',label:'Name as it should appear',type:'text',guidance:'',ph:'e.g. Dr. Sabrina Jackson'},
@@ -1786,7 +1769,7 @@ const SPEAKER_BLUEPRINT=[
       ]},
     {id:'topics',name:'Speaking topics',sub:'2–4 talks or topic areas',
       why:'This is what event planners are actually shopping for. A planner scans this section before anything else — without it, the rest of the site can\'t do its job.',
-      prompt:(p)=>`I am a speaker who talks about ${p.differentiator||'[core topic]'} for audiences like ${p.ideal||'[type of audience]'}. List 2–4 signature talks or topic areas. For each, write a title (3–8 words) and a 2–3 sentence description of what the audience walks away with. Tone: ${p.tone||'confident, specific, outcome-focused'}.`,
+
       fields:[{id:'talks',label:'Speaking topics',type:'cards',guidance:'2–4 topics',min:2,max:4,lbl:'Topic',subs:[
         {id:'title',label:'Talk title',ph:'e.g. From Burnout to Breakthrough',guidance:'3–8 words'},
         {id:'desc',label:'Description',ph:'What this talk covers and what the audience walks away with.',guidance:'30–60 words',multi:true},
@@ -1805,7 +1788,7 @@ const SPEAKER_BLUEPRINT=[
       ]},
     {id:'about',name:'About',sub:'Who you are, beyond the topics',
       why:'A short, warm bio paired with a portrait. This is where a planner gets a sense of you as a person — not just a subject-matter expert.',
-      prompt:(p)=>`I am ${p.owner||'[name]'}, a speaker who talks about ${p.differentiator||'[core topic]'}. Background: [your story — what led you to this work, relevant experience, what you care about]. Write two versions of my bio: a short version (40–60 words) and a long version (120–160 words). Warm, specific, third person. Tone: ${p.tone||'warm, credible, approachable'}.`,
+
       fields:[
         {id:'bioshort',label:'Short bio',type:'textarea',guidance:'40–60 words',ph:'A quick-read version — who you are and what you speak about.'},
         {id:'biolong',label:'Long bio',type:'textarea',guidance:'120–160 words',ph:'The fuller story — background, what led you to this work, what you care about.'},
@@ -2222,8 +2205,9 @@ function LandingPage({onStart,driveUrl,bpMeta,tier,onGenerator}){
     'Your logo file (PNG or SVG with transparent background)',
     'Brand colors — hex codes if you have them',
     'Your best photos — finished work, headshots, or product images',
-    '3 reviews or testimonials you can reference',
-    'Your services list and what each one includes',
+    'Any genuine reviews or testimonials you have permission to share (if available)',
+    'Your established service list, inclusions and ideal client for each service',
+    'Your confirmed prices or pricing method, client process and relevant policies',
     'Any credentials, certifications, or professional standing',
     'Your social media profile links',
   ];
@@ -2258,7 +2242,7 @@ function LandingPage({onStart,driveUrl,bpMeta,tier,onGenerator}){
       </div>}
       <div style={{background:'#252630',borderRadius:12,padding:'16px 20px',marginBottom:32,fontSize:13,color:'rgba(255,255,255,0.65)',lineHeight:1.7}}>
         <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',display:'block',marginBottom:4}}>AI writing prompts</span>
-        After completing your Business Profile, you will receive a personalized learning prompt. Paste it into your chosen AI first, then use each page and section prompt in that same conversation. Check every draft for accuracy and make it yours.
+        After completing your Business Profile and Business Details, you'll receive one personalized learning prompt. If you choose to use AI, paste it into a new conversation first, then copy the optional section-specific writing prompts into that same conversation. You can also write every section yourself.
       </div>
       <button className="lp-btn" onClick={onStart} style={{background:bpMeta.color,color:'white',border:'none',borderRadius:9999,padding:'15px 36px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:18,fontWeight:400,cursor:'pointer',letterSpacing:'0.01em',transition:'all 0.15s',display:'inline-flex',alignItems:'center',gap:10}}>
         Start my intake →
@@ -2288,7 +2272,7 @@ function ProfileStep({profile,setProfile,onNext,bpMeta}){
       <span style={{fontFamily:"'Google Sans Flex', sans-serif"}}>Business </span>
       <span style={{fontFamily:"'Google Sans Flex', sans-serif",color:'#252630'}}>profile</span>
     </h1>
-    <p style={{fontSize:13,color:'#625D59',marginBottom:20}}>First, tell us about your business. Next, you will get one personalized prompt to teach your chosen AI about it before you start writing your website.</p>
+    <p style={{fontSize:13,color:'#625D59',marginBottom:20}}>First, tell us about your business. Next, document your established business details. Together, these answers create the optional learning prompt that prepares your AI to help you write your website.</p>
     <div style={{background:`${bpMeta.color}0e`,borderLeft:`2px solid ${bpMeta.color}`,padding:'10px 14px',marginBottom:24,fontSize:13,lineHeight:1.65,color:'#252630'}}>
       <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',display:'block',marginBottom:4}}>How this is used</span>
       Your answers will be used to generate a business learning prompt for you to review and copy into an AI tool of your choice. They are also included in your completed intake submission. Only share information you are comfortable sending to that AI provider.
@@ -2397,7 +2381,7 @@ function Intake({profile,details,driveUrl,bpMeta,pages,bpKey,tier,design,onGoToP
   const next=()=>{setDone(p=>new Set([...p,step]));setAi(false);if(step<total-1)setStep(step+1);};
   const back=()=>{setAi(false);if(step>0)setStep(step-1);};
   const jump=i=>{setAi(false);setStep(i);setMobileNav(false);};
-  const aiPlan=sectionAIPlan(cur);
+  const aiPlan=sectionAIPlan(cur,bpKey);
   const promptText=aiPlan?buildSectionPrompt(cur,profile,data,bpKey,tier,details):'';
   useEffect(()=>{if(!isMobile)setMobileNav(false);},[isMobile]);
 
@@ -2519,12 +2503,13 @@ function Intake({profile,details,driveUrl,bpMeta,pages,bpKey,tier,design,onGoToP
           <span style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',display:'block',marginBottom:4}}>Why it matters</span>
           {cur.why}
         </div>}
-        {sectionAIPlan(cur)?.kind==='faq'&&<div className="tpc-note">Start by adding any questions and answers you already have in the fields below. Then open the optional AI prompt. It will use your existing FAQs and suggest additional questions without repeating them. You can add up to 12 FAQs here.</div>}
-        {sectionAIPlan(cur)?.kind==='reviews'&&<div className="tpc-note">Enter your genuine customer reviews below first. The optional AI prompt can help refine their wording for clarity, not create new reviews. Get the reviewer's approval for substantive edits before publishing.</div>}
-        {sectionAIPlan(cur)?.kind==='story'&&<div className="tpc-note">Write a few rough notes about how you started, what drew you to the work, and why you do it. The optional AI prompt can help shape your own story into finished copy.</div>}
+        {sectionAIPlan(cur,bpKey)?.kind==='faq'&&<div className="tpc-note">Start by adding any questions and answers you already have in the fields below. Then open the optional AI prompt. It will use your existing FAQs and suggest additional questions without repeating them. Use Add another to include the questions you choose, up to the limit shown in this section.</div>}
+        {sectionAIPlan(cur,bpKey)?.kind==='reviews'&&<div className="tpc-note">Enter your genuine customer reviews below first. The optional AI prompt can help refine their wording for clarity, not create new reviews. Get the reviewer's approval for substantive edits before publishing.</div>}
+        {/^isvc[123]$/.test(cur.id)&&faqField(cur)&&<div className="tpc-note">If you already have questions about this particular service, enter them before copying the optional prompt. Use the service-specific FAQ suggestions only if they are accurate and relevant.</div>}
+        {sectionAIPlan(cur,bpKey)?.kind==='story'&&<div className="tpc-note">Write a few rough notes about how you started, what drew you to the work, and why you do it. The optional AI prompt can help shape your own story into finished copy.</div>}
         {promptText&&<div style={{marginTop:4}}>
-          <div style={{fontSize:13,marginBottom:9,color:'#625D59'}}>Optional: use AI to work on this specific section, or complete the fields yourself. For FAQs and reviews, enter your existing content below before copying the prompt.</div><button className="ai-btn" onClick={()=>setAi(!ai)} style={{background:'none',border:'1px solid rgba(37,38,48,0.12)',borderRadius:9999,padding:'6px 12px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.06em',textTransform:'uppercase',color:'#625D59',cursor:'pointer',display:'inline-flex',alignItems:'center',gap:5,transition:'all 0.15s'}}>
-            ✦ {aiPlan?.count===1?'Help me prepare this section':'Help me write this section'} {ai?'↑':'↓'}
+          <div style={{fontSize:13,marginBottom:9,color:'#625D59'}}>Optional: copy this section's prompt into the AI conversation where you shared your Business Learning Prompt. Review the output and paste your chosen wording into the fields below, or fill them in yourself.</div><button className="ai-btn" onClick={()=>setAi(!ai)} style={{background:'none',border:'1px solid rgba(37,38,48,0.12)',borderRadius:9999,padding:'6px 12px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.06em',textTransform:'uppercase',color:'#625D59',cursor:'pointer',display:'inline-flex',alignItems:'center',gap:5,transition:'all 0.15s'}}>
+            ✦ {aiPlan?.kind==='reviews'?'Help me refine my reviews':aiPlan?.kind==='faq'?'Help me develop my FAQ':aiPlan?.kind==='story'?'Help me tell my story':'Help me write this section'} {ai?'↑':'↓'}
           </button>
           {ai&&<div style={{background:'#252630',borderRadius:20,padding:14,marginTop:9}}>
             <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',color:'#D6A03B',marginBottom:7}}>Copy into the same AI conversation as your business learning prompt</div>
@@ -2589,7 +2574,7 @@ export default function App(){
     <div className="tpc-app-root" style={{height:'100dvh',minHeight:0,display:'flex',flexDirection:'column'}}>
       {screen==='landing'&&<LandingPage onStart={()=>setScreen('profile')} driveUrl={driveUrl} bpMeta={bpMeta} tier={tier} onGenerator={()=>setScreen('generator')}/>}
       {screen==='profile'&&<><Header/><div style={{flex:1,overflowY:'auto'}}><ProfileStep profile={profile} setProfile={setProfile} onNext={()=>setScreen(ACTIVE_BLUEPRINTS.includes(bpKey)?'details':'learning')} bpMeta={bpMeta}/></div></>}
-      {screen==='details'&&<><Header/><BusinessDetailsStep profile={profile} details={details} setDetails={setDetails} bpKey={bpKey} bpMeta={bpMeta} onBack={()=>setScreen('profile')} onNext={()=>setScreen('learning')}/></>}
+      {screen==='details'&&<><Header/><BusinessDetailsStep details={details} setDetails={setDetails} bpKey={bpKey} onBack={()=>setScreen('profile')} onNext={()=>setScreen('learning')}/></>}
       {screen==='learning'&&<><Header/><LearningStep profile={profile} details={details} bpKey={bpKey} tier={tier} bpMeta={bpMeta} onBack={()=>setScreen(ACTIVE_BLUEPRINTS.includes(bpKey)?'details':'profile')} onNext={()=>setScreen('design')}/></>}
       {screen==='design'&&<><Header/><div style={{flex:1,overflowY:'auto',display:'flex',flexDirection:'column'}}><DesignStep bpKey={bpKey} bpMeta={bpMeta} design={design} setDesign={setDesign} onNext={()=>setScreen('intake')} onBack={()=>setScreen('profile')}/></div></>}
       {screen==='intake'&&<Intake profile={profile} details={details} driveUrl={driveUrl} bpMeta={bpMeta} pages={pages} bpKey={bpKey} tier={tier} design={design} onGoToProfile={()=>setScreen('profile')} onGoToDetails={()=>setScreen('details')} onGoToLearning={()=>setScreen('learning')} onGoToDesign={()=>setScreen('design')} step={step} setStep={setStep} data={data} setData={setData} done={done} setDone={setDone}/>}
