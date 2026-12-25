@@ -384,7 +384,7 @@ function LearningStep({profile,details,bpKey,tier,bpMeta,onBack,onNext}){
       </div>
       <div style={{display:'flex',justifyContent:'space-between',gap:12}}>
         <button onClick={onBack} style={{border:'1px solid #ddd',background:'transparent',borderRadius:9999,padding:'11px 24px',cursor:'pointer'}}>← {ACTIVE_BLUEPRINTS.includes(bpKey)?'Business Details':'Business Profile'}</button>
-        <button onClick={onNext} style={{border:0,background:bpMeta.color,color:'#fff',borderRadius:9999,padding:'11px 24px',cursor:'pointer'}}>Continue to design preferences →</button>
+        <button onClick={onNext} style={{border:0,background:bpMeta.color,color:'#fff',borderRadius:9999,padding:'11px 24px',cursor:'pointer'}}>Continue to The Color Studio →</button>
       </div>
     </div>
   </div>;
@@ -394,15 +394,11 @@ function getParam(k){try{return new URLSearchParams(window.location.search).get(
 
 function buildPayload(bp,tier,profile,data,pages,design,details={}){
   const meta=BP_META[bp]||BP_META.quote;
-  const dd=DESIGN_DATA[bp]||DESIGN_DATA.quote;
-  const selPal=dd.palettes.find(p=>p.id===(design?.paletteId||'A'))||dd.palettes[0];
-  const selFont=dd.fonts.find(f=>f.id===(design?.fontId||'A'))||dd.fonts[0];
   const payload={
     _subject:`${meta.name} (${meta.name==='Speaker Blueprint'?'One-Page':(tier==='elevate'?'Elevate':'Emerge')}) — ${profile.biz||'New Client'} Submission`,
     _format:'plain',
     '--- Design Selections ---':'',
-    'Color palette':`${selPal.name} — ${selPal.vibe} | Primary: ${selPal.primary} · BG: ${selPal.bg} · Dark: ${selPal.dark} · Text: ${selPal.text} · Accent: ${selPal.accent}`,
-    'Font pairing':`${selFont.name} — ${selFont.vibe} | Heading: ${selFont.heading} · Body: ${selFont.body} · Eyebrow: ${selFont.eyebrow}`,
+    ...ColorStudioModule.designFields(design,profile,bp),
     '--- Business Profile ---':'',
     'Business name':profile.biz||'(not provided)',
     'Owner':profile.owner||'(not provided)',
@@ -468,7 +464,7 @@ const st={
 };
 
 const FONTS=`
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,500&family=Plus+Jakarta+Sans:wght@400;500;800&display=swap');
 `;
 const INTAKE_CSS=`
   :root{--bp-color:#062372;--tpc-blue:#062372;}
@@ -1820,207 +1816,299 @@ const SPEAKER_BLUEPRINT=[
     {id:'brand',name:'Branding and footer',sub:'Colors, social links, and final details',
       why:'Your site is branded around you — colors and fonts that match your voice, plus the social links and legal essentials that round out the footer.',
       fields:[
-        {id:'colornote',label:'Color preferences',type:'textarea',guidance:'Optional',ph:'e.g. "Use the colors from my book cover" or "I like warm, earthy tones." If left blank, Victoria will choose from your Design Preferences selection.'},
+        {id:'colornote',label:'Color preferences',type:'textarea',guidance:'Optional',ph:'e.g. "Use the colors from my book cover" or "I like warm, earthy tones." If left blank, Victoria will choose from your Color Studio selection.'},
         {id:'social',label:'Social links for the footer',type:'rep',guidance:'Add as many as apply',ph:'e.g. instagram.com/yourname',min:1,max:6},
         {id:'privacy',label:'Privacy policy',type:'sel',options:['Use Termageddon (recommended — $149/yr billed annually)','I already have a privacy policy','I will handle it myself later']},
       ]},
   ]},
 ];
 
-/* ─── Design Data ────────────────────────────────────────── */
-const DESIGN_DATA = {
-  quote: {
-    palettes: [
-      { id:'A', name:'Forest & Slate',   vibe:'Outdoorsy & earthy',          primary:'#3B5640', bg:'#F5F4F0', dark:'#1E2420', text:'#3D3D35', accent:'#8C6D3F' },
-      { id:'B', name:'Navy & Stone',     vibe:'Authoritative & professional', primary:'#1E3A5F', bg:'#F4F3EF', dark:'#151E2B', text:'#363636', accent:'#C17F3B' },
-      { id:'C', name:'Deep Slate',       vibe:'Clean & versatile',            primary:'#374151', bg:'#F9F8F5', dark:'#111827', text:'#4B5563', accent:'#B45309' },
-    ],
-    fonts: [
-      { id:'A', name:'Modern & Bold',       vibe:'Confident, no-nonsense',   heading:'Syne',              body:'Inter',          eyebrow:'Space Mono',    gp:'family=Syne:wght@700&family=Inter:wght@400;500&family=Space+Mono' },
-      { id:'B', name:'Strong & Direct',     vibe:'Solid, reliable, clear',   heading:'Oswald',            body:'Source Sans 3',  eyebrow:'IBM Plex Mono', gp:'family=Oswald:wght@400;600&family=Source+Sans+3:wght@400;500&family=IBM+Plex+Mono' },
-      { id:'C', name:'Clean & Utilitarian', vibe:'Practical, approachable',  heading:'Barlow Condensed',  body:'Barlow',         eyebrow:'Inconsolata',   gp:'family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&family=Inconsolata' },
-    ],
-  },
-  consultation: {
-    palettes: [
-      { id:'A', name:'Dusty Sage',   vibe:'Grounded & approachable', primary:'#6B7F6E', bg:'#F7F5F0', dark:'#252B26', text:'#454540', accent:'#C4956A' },
-      { id:'B', name:'Deep Teal',    vibe:'Credentialed & focused',  primary:'#2C5F6A', bg:'#F5F7F7', dark:'#1A2E33', text:'#3D4A4C', accent:'#B07D5A' },
-      { id:'C', name:'Warm Taupe',   vibe:'Warm & relational',       primary:'#8C7B6B', bg:'#FAF8F5', dark:'#2C2420', text:'#4A3F38', accent:'#5B7FA6' },
-    ],
-    fonts: [
-      { id:'A', name:'Elegant & Credentialed', vibe:'Expert, refined, trustworthy', heading:'Cormorant Garamond', body:'Nunito Sans',    eyebrow:'DM Mono',      gp:'family=Cormorant+Garamond:wght@400;600&family=Nunito+Sans:wght@400;500&family=DM+Mono' },
-      { id:'B', name:'Clean & Professional',   vibe:'Clear, modern, dependable',   heading:'Libre Franklin',    body:'Mulish',         eyebrow:'Space Mono',   gp:'family=Libre+Franklin:wght@400;600&family=Mulish:wght@400;500&family=Space+Mono' },
-      { id:'C', name:'Warm & Authoritative',   vibe:'Human, wise, approachable',   heading:'Lora',              body:'Source Sans 3',  eyebrow:'Courier Prime', gp:'family=Lora:wght@400;600&family=Source+Sans+3:wght@400;500&family=Courier+Prime' },
-    ],
-  },
-  booking: {
-    palettes: [
-      { id:'A', name:'Blush & Champagne', vibe:'Soft & feminine',           primary:'#C4907A', bg:'#FBF8F5', dark:'#2B1F1A', text:'#4D3A33', accent:'#8B7355' },
-      { id:'B', name:'Rich Plum',         vibe:'Luxurious & editorial',     primary:'#6B4C6E', bg:'#F8F5FA', dark:'#1E1220', text:'#3D2E40', accent:'#C4956A' },
-      { id:'C', name:'Warm Slate',        vibe:'Clean & wellness-forward',  primary:'#4A6670', bg:'#F5F8F9', dark:'#1A2428', text:'#364248', accent:'#C49A6C' },
-    ],
-    fonts: [
-      { id:'A', name:'Classic Beauty',    vibe:'Timeless, aspirational',     heading:'Playfair Display', body:'Lato',    eyebrow:'Jost',         gp:'family=Playfair+Display:wght@400;700&family=Lato:wght@400&family=Jost:wght@400;500' },
-      { id:'B', name:'Luxury & Airy',     vibe:'High-end, refined, elegant', heading:'Cormorant',        body:'DM Sans', eyebrow:'Space Mono',   gp:'family=Cormorant:wght@400;600&family=DM+Sans:wght@400;500&family=Space+Mono' },
-      { id:'C', name:'Soft & Boutique',   vibe:'Gentle, personal, inviting', heading:'Marcellus',        body:'Nunito',  eyebrow:'Courier Prime', gp:'family=Marcellus&family=Nunito:wght@400;500&family=Courier+Prime' },
-    ],
-  },
-  inquiry: {
-    palettes: [
-      { id:'A', name:'Warm Neutral',   vibe:'Timeless & editorial',        primary:'#A0856A', bg:'#FAF7F3', dark:'#1E1712', text:'#4A3B30', accent:'#6B8C7A' },
-      { id:'B', name:'Moody Green',    vibe:'Organic & lush',              primary:'#4A6355', bg:'#F5F7F4', dark:'#161E18', text:'#364040', accent:'#B8956A' },
-      { id:'C', name:'Deep Burgundy',  vibe:'Dramatic & romantic',         primary:'#7A3B45', bg:'#FAF5F5', dark:'#1E1012', text:'#4A2B30', accent:'#C4A882' },
-    ],
-    fonts: [
-      { id:'A', name:'Editorial & Cinematic', vibe:'Documentary, weighty, honest',    heading:'Libre Baskerville', body:'Raleway', eyebrow:'Courier Prime', gp:'family=Libre+Baskerville:wght@400;700&family=Raleway:wght@400;500&family=Courier+Prime' },
-      { id:'B', name:'Romantic & Modern',     vibe:'Refined, elevated, atmospheric',  heading:'Cormorant Garamond',body:'Jost',    eyebrow:'Space Mono',    gp:'family=Cormorant+Garamond:wght@400;600&family=Jost:wght@400;500&family=Space+Mono' },
-      { id:'C', name:'Moody & Artistic',      vibe:'Expressive, raw, unforgettable',  heading:'IM Fell English',   body:'Lato',    eyebrow:'DM Mono',       gp:'family=IM+Fell+English&family=Lato:wght@400&family=DM+Mono' },
-    ],
-  },
-  shop: {
-    palettes: [
-      { id:'A', name:'Artisan Warm',    vibe:'Handcrafted & tactile',         primary:'#B07848', bg:'#FBF8F3', dark:'#241A10', text:'#4A3828', accent:'#6B8C6E' },
-      { id:'B', name:'Clean & Modern',  vibe:'Elevated & minimalist',         primary:'#3D6B6B', bg:'#F4F8F8', dark:'#141E1E', text:'#334040', accent:'#C4956A' },
-      { id:'C', name:'Bold & Playful',  vibe:'Energetic & statement-making',  primary:'#C4483C', bg:'#FFF8F5', dark:'#1E0E0C', text:'#4A2820', accent:'#F0A832' },
-    ],
-    fonts: [
-      { id:'A', name:'Boutique & Editorial', vibe:'High-contrast, packaging-worthy', heading:'Bodoni Moda',   body:'Karla',  eyebrow:'Space Grotesk', gp:'family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700&family=Karla:wght@400;500&family=Space+Grotesk:wght@400;500' },
-      { id:'B', name:'Classic & Clean',      vibe:'Timeless, trustworthy, polished', heading:'Playfair Display',body:'Mulish', eyebrow:'DM Mono',      gp:'family=Playfair+Display:wght@400;700&family=Mulish:wght@400;500&family=DM+Mono' },
-      { id:'C', name:'Bold & Playful',       vibe:'Fun, memorable, full of energy',  heading:'Abril Fatface', body:'Nunito', eyebrow:'Jost',          gp:'family=Abril+Fatface&family=Nunito:wght@400;500&family=Jost:wght@400;500' },
-    ],
-  },
-  speaker: {
-    palettes: [
-      { id:'A', name:'Editorial Plum',  vibe:'Literary & confident',    primary:'#6B4E71', bg:'#F8F6F3', dark:'#221E26', text:'#463F47', accent:'#C97B4A' },
-      { id:'B', name:'Warm Clay',       vibe:'Grounded & approachable', primary:'#8C5A3C', bg:'#FAF7F2', dark:'#2A2521', text:'#4A4038', accent:'#5C7A6E' },
-      { id:'C', name:'Modern Indigo',   vibe:'Sharp & contemporary',    primary:'#3F4A6B', bg:'#F5F6F8', dark:'#1A1D2B', text:'#3A3E4D', accent:'#C9A24A' },
-    ],
-    fonts: [
-      { id:'A', name:'Editorial & Classic', vibe:'Polished, credentialed, magazine-like', heading:'Libre Baskerville', body:'Source Sans 3', eyebrow:'Space Mono',    gp:'family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;500&family=Space+Mono' },
-      { id:'B', name:'Warm & Literary',     vibe:'Distinctive, a little unexpected',      heading:'Fraunces',         body:'Inter',          eyebrow:'IBM Plex Mono', gp:'family=Fraunces:opsz,wght@9..144,350&family=Inter:wght@400;500&family=IBM+Plex+Mono' },
-      { id:'C', name:'Modern & Direct',     vibe:'Contemporary, TED-talk energy',         heading:'Syne',             body:'Inter',          eyebrow:'IBM Plex Mono', gp:'family=Syne:wght@700&family=Inter:wght@400;500&family=IBM+Plex+Mono' },
-    ],
-  },
-};
-
-/* ─── Design Step Component ──────────────────────────────── */
-function DesignStep({bpKey,bpMeta,design,setDesign,onNext,onBack}){
-  const isMobile=useIsMobile();
-  const dd=DESIGN_DATA[bpKey]||DESIGN_DATA.quote;
-  const selPal=dd.palettes.find(p=>p.id===design.paletteId)||dd.palettes[0];
-  const selFont=dd.fonts.find(f=>f.id===design.fontId)||dd.fonts[0];
-
-  useEffect(()=>{
-    const id='design-fonts-'+bpKey;
-    if(!document.getElementById(id)){
-      const allGp=dd.fonts.map(f=>f.gp).join('&');
-      const link=document.createElement('link');
-      link.id=id; link.rel='stylesheet';
-      link.href=`https://fonts.googleapis.com/css2?${allGp}&display=swap`;
-      document.head.appendChild(link);
+/* ─── The Blueprint Color Studio (embedded design step) ─── */
+const COLOR_STUDIO_CSS=".cs-root{background:#FBF8F6;color:#252630;font:15px 'Google Sans Flex',sans-serif;max-width:1160px;width:100%;margin:auto;color-scheme:light}.cs-root *{box-sizing:border-box}.cs-root h1,.cs-root h2{font-family:'Google Sans Flex',sans-serif!important;font-weight:500!important;line-height:1.05;letter-spacing:-.04em;color:#252630!important;margin:14px 0}.cs-root h1{font-size:clamp(28px,4vw,42px)}.cs-root h2{font-size:clamp(23px,3vw,32px)}.cs-root p{line-height:1.65;margin:8px 0}.cs-root small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:#A77518}.cs-mast{display:flex;justify-content:space-between;align-items:center;padding:24px 4%;border-bottom:1px solid #D8D0C8}.cs-mast>span{font:500 28px 'Google Sans Flex',sans-serif}.cs-section{padding:25px 4%;border-bottom:1px solid #D8D0C8}.cs-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:16px 0}.cs-root .cs-btn{border:1px solid #062372;border-radius:100px;padding:11px 19px;min-height:44px;background:transparent;color:#062372;font:500 .875rem 'Google Sans Flex',sans-serif!important;text-transform:uppercase;letter-spacing:.05em;cursor:pointer}.cs-root .cs-btn.active,.cs-root .cs-btn:hover:not(:disabled){background:#062372;color:#FBF8F6}.cs-btn:disabled{opacity:.4;cursor:default}.cs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.cs-root .cs-tile{background:#fff;color:#252630;text-align:left;padding:10px;border:1px solid #D8D0C8;border-radius:8px;cursor:pointer;min-width:0}.cs-tile.selected{outline:2px solid #062372;outline-offset:1px}.cs-mini{height:75px;display:flex;border-radius:4px;overflow:hidden}.cs-swatches{display:flex;height:14px;border-radius:4px;overflow:hidden;margin:10px 0}.cs-swatches span{flex:1}.cs-muted{font-size:12px;color:#625D59}.cs-pagination{display:flex;justify-content:center;align-items:center;gap:14px}.cs-preview{padding:10px;background:#F0E9E4;border-radius:8px}.cs-site{container-type:inline-size;background:var(--bg);color:var(--head);font-family:var(--bf);margin:auto;border:1px solid var(--border);overflow:hidden}.cs-site small{color:var(--head)!important}.cs-site nav,.cs-site footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 6%;border-bottom:1px solid var(--border);font-size:11px;color:var(--head)!important;background:var(--bg)}.cs-site nav strong{font-family:var(--hf);font-weight:var(--hw);font-size:26px;color:var(--head)!important}.cs-site .cs-headline,.cs-site .cs-subhead{font-family:var(--hf)!important;font-weight:var(--hw)!important;line-height:var(--lh);letter-spacing:var(--ls);color:var(--head)!important;margin:14px 0;opacity:1!important}.cs-headline{font-size:clamp(27px,6.5cqw,64px)}.cs-subhead{font-size:clamp(24px,4.8cqw,44px)}.cs-site p{color:var(--body)!important;font-size:clamp(12px,1.9cqw,17px);line-height:1.65}.cs-action{display:inline-block;border-radius:40px;background:var(--cta);color:var(--ctat)!important;padding:13px 20px;font-size:10px;text-transform:uppercase;font-weight:600}.cs-hero{padding:8% 6%;display:grid;grid-template-columns:1.1fr 1fr;gap:7%;align-items:center}.cs-hero img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--soft)}.cs-services{padding:8% 6%;background:var(--soft);color:var(--sh)!important}.cs-site .cs-services .cs-subhead,.cs-site .cs-services small,.cs-site .cs-services strong{color:var(--sh)!important}.cs-site .cs-services p{color:var(--sb)!important}.cs-servicegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:28px}.cs-servicegrid>div{border-top:1px solid var(--border);padding-top:18px}.cs-number{font-family:var(--hf);font-weight:var(--hw);font-size:26px;margin-bottom:12px}.cs-end{padding:9% 7%;background:var(--dark);color:var(--di)!important}.cs-site .cs-end .cs-headline,.cs-site .cs-end p,.cs-site .cs-end small{color:var(--di)!important}.cs-end .cs-action{background:var(--eb);color:var(--et)!important}.cs-site.mobile{max-width:340px}.cs-site.mobile .cs-hero,.cs-site.mobile .cs-servicegrid{grid-template-columns:1fr;gap:24px}.cs-site.mobile nav>div{display:none}.cs-root input:not([type=color]),.cs-root select,.cs-root textarea{background:white;color:#252630;border:1px solid #D8D0C8;border-radius:6px;padding:12px;font:inherit}.cs-root label{display:block;font-size:13px}.cs-root label input:not([type=color]),.cs-root textarea{display:block;width:100%;margin:8px 0}.cs-root textarea{min-height:90px}.cs-root input[type=color]{width:100%;height:44px}.cs-root details{margin-top:24px}.cs-root summary{cursor:pointer}.cs-check{display:flex;justify-content:space-between;border-bottom:1px solid #D8D0C8;padding:10px 0;font-size:13px}.cs-root button:focus-visible,.cs-root input:focus-visible{outline:2px solid #062372;outline-offset:3px}@container(max-width:390px){.cs-hero,.cs-servicegrid{grid-template-columns:1fr;gap:24px}.cs-site nav>div{display:none}}@media(max-width:600px){.cs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-root .cs-btn{padding:10px 15px;font-size:11px!important}.cs-mast>span{font-size:22px}.cs-preview{padding:4px}}\n\n .cs-root{padding-bottom:24px} .cs-site .cs-hero>img{min-width:0}\n.cs-root .cs-row>div,.cs-root .cs-row>span{max-width:100%;min-width:0}\n.cs-root .cs-row select{max-width:100%;min-width:0;min-height:44px}\n.cs-root .cs-action{max-width:100%;white-space:normal;overflow-wrap:anywhere}\n.cs-root .cs-site *{font-family:inherit}\n.cs-root .cs-site .cs-number{font-family:var(--hf)}\n.cs-root .cs-site nav strong{font-family:var(--hf);min-width:0;overflow-wrap:anywhere}\n.cs-root .cs-site .cs-hero>div{min-width:0}\n.cs-root .cs-site .cs-servicegrid{grid-template-columns:repeat(3,minmax(0,1fr))}\n.cs-root .cs-site .cs-servicegrid>div{min-width:0;overflow-wrap:anywhere}\n.cs-root .cs-preview{width:100%;min-width:0}\n.cs-root .cs-site.mobile .cs-servicegrid{grid-template-columns:1fr}\n.cs-root .cs-mode{justify-content:flex-start}\n.cs-root .cs-mode .cs-btn{white-space:normal}\n.cs-root .cs-summary{padding:16px 18px;background:#F0E9E4;border-radius:12px;margin:14px 0;overflow-wrap:anywhere}\n.cs-root .cs-summary strong{display:block;margin-bottom:5px}\n.cs-root .cs-check{gap:12px;align-items:start}\n.cs-root .cs-check span{text-align:right;white-space:nowrap}\n.cs-root .cs-footer-actions{justify-content:flex-end;gap:10px}\n.cs-root .cs-footer-actions .cs-btn:first-child{margin-right:auto}\n.cs-root .cs-empty{padding:14px;background:#F0E9E4;border-radius:10px}\n@container(max-width:520px){.cs-root .cs-site .cs-hero,.cs-root .cs-site .cs-servicegrid{grid-template-columns:1fr;gap:24px}.cs-site nav>div{display:none}}\n@media(max-width:600px){\n .cs-root{font-size:14px}.cs-section{padding:20px 16px}\n .cs-root .cs-btn{min-height:44px;padding:10px 14px;font-size:12px!important;letter-spacing:.025em}\n .cs-root .cs-grid{gap:9px}.cs-root .cs-tile{padding:8px;overflow-wrap:anywhere}\n .cs-root .cs-mode .cs-btn{width:100%}.cs-root .cs-row{justify-content:flex-start}\n .cs-root .cs-pagination{gap:8px;flex-wrap:wrap}\n .cs-root .cs-site nav,.cs-root .cs-site footer{padding:12px 6%}\n .cs-root .cs-site nav strong{font-size:21px}.cs-root .cs-headline{line-height:1.12}\n .cs-root .cs-check{font-size:12px}.cs-root .cs-footer-actions .cs-btn{width:100%;margin:0}\n}\n";
+const ColorStudioModule=(()=>{
+const raw = `Editorial minimal|The Edit|FAF9F6 EAE6DF 222320 222320 494945 222320 FFFFFF 92734F D5D0C8|CIQB
+Editorial minimal|Paper & Ink|FDFCF8 EDEBE5 252A34 252A34 484C54 252A34 FFFFFF 9C7952 D8D6CF|CI
+Editorial minimal|Monograph|FFFFFF F0F0EE 171717 171717 484848 B92324 FFFFFF D93632 DADADA|CIQ
+Quiet luxury|Studio Stone|F5F2ED E4DED5 403B35 38332E 59534C 51483E FFFFFF A79783 CFC6BA|CBIQ
+Quiet luxury|Cashmere|FBF8F4 EBE3D9 4A3931 40342D 60544B 695447 FFFFFF B7A18B D9CFC3|BCI
+Quiet luxury|Limestone|F7F6F1 E6E5DC 383D36 333830 51564D 414C3D FFFFFF A9AB91 D1D2C6|BQIC
+Bold contemporary|Electric Modern|FFFFFF EFEDFF 2922B5 201C35 454153 3026D1 FFFFFF DDF65B DCD9E8|CIQ
+Bold contemporary|Signal Orange|FFFFFF F4F1EC 20242B 20242B 454952 B83C0D FFFFFF FF713D DDDDD7|QIC
+Bold contemporary|Ultramarine|F9FAFF E7ECFF 152D9A 17254D 3C4760 2048CE FFFFFF 87BFFF D3DDF5|CQI
+Modern professional|Modern Heritage|FFFFFF EDF1F5 172D46 172D46 414C58 174E82 FFFFFF A9C5DC D2DAE4|CQ
+Modern professional|Pacific|F8FCFC E1F0F0 123F49 123F49 37545A 12616A FFFFFF 7BD4C6 CADFDF|CBQ
+Modern professional|Clear Perspective|FFFFFF EEF1F7 252D42 252D42 4A5264 3D507C FFFFFF B5C2DB D5DCE8|CQ
+Organic luxury|Maison Verde|FAF7EF E6E8DC 183B30 183B30 424C43 183B30 FFFFFF B69A64 D5D9CA|BCI
+Organic luxury|Olive Atelier|FBFAF3 E9E9D8 333D25 333D25 505440 515F32 FFFFFF C7B56E D7DAC6|BQIC
+Organic luxury|Cypress|F6F5EF DDE8E0 12392F 163B32 3B5147 1F604B FFFFFF A6C5A0 C6D9CC|BCQ
+Warm contemporary|Sienna House|FFF9F3 F2E3D5 482C24 482C24 59483F A23E28 FFFFFF D9A478 E3CDBB|BIQ
+Warm contemporary|Adobe|FBF5EC ECD9C5 533B2C 4D362A 624F43 87472F FFFFFF D7A16B DCC8B6|QBI
+Warm contemporary|Honey & Cocoa|FFFDF6 F7EBD1 35271D 35271D 594B3E 79501D FFFFFF EBBE58 E7D7B7|BCIQ
+Feminine editorial|Plum Theory|FCFAF7 F0E8EF 45213E 45213E 534650 713B66 FFFFFF DCE8B5 DED3DB|BIC
+Feminine editorial|Rosewood|FFF9F7 F4E4E3 572C38 572C38 634B50 873D50 FFFFFF E1A6AC E6D2D4|BI
+Feminine editorial|Mulberry|FDF9F6 EEE5ED 342137 342137 58465A 693568 FFFFFF CAA9D3 DED1DF|BCI
+Industrial modern|Foundry|F5F5F2 E3E4E1 24292C 24292C 4B5154 9B3D20 FFFFFF D58A54 CDD0CD|QIC
+Industrial modern|Concrete & Steel|F8F9FA E2E7EA 28343D 28343D 46545D 31566D FFFFFF 94B3C3 CDD6DC|QC
+Industrial modern|Carbon|FFFFFF ECEDEB 1C211F 1C211F 444C48 1C211F FFFFFF E2C943 D2D5D2|QI
+Soft contemporary|Blue Hour|FAFCFF E6EFF9 233D61 233D61 45566D 355E92 FFFFFF B6D4F0 D3DFED|BCI
+Soft contemporary|Butter Studio|FFFEF8 F9F0D2 3C3A2C 3C3A2C 565346 505B37 FFFFFF ECD16E E7DFC6|BIC
+Soft contemporary|Lilac Form|FDFBFF F0EAF7 39304D 39304D 51495E 635082 FFFFFF C9B5E8 E2D9EC|BCI
+Heritage luxury|Oxblood|FBF7EE EDE3D4 4B1724 4B1724 584346 711F35 FFFFFF B89A60 DED0BC|CIB
+Heritage luxury|Racing Green|FAF8EF E8E8DA 133C2F 133C2F 435147 235340 FFFFFF C4A66B D6D8C7|CQBI
+Heritage luxury|Old Money Blue|FAF7F0 EAE5DA 1E2D43 1E2D43 454D59 293F61 FFFFFF BFA67D D8D1C3|CIQ
+Playful sophisticated|Digital Garden|FAFCF5 E8F0E1 183D31 183D31 3D5046 205642 FFFFFF DDFB55 D1DFCC|BICQ
+Playful sophisticated|Sunday Club|FFFCF2 F6EED8 253D83 253D83 424B64 304DA0 FFFFFF F3A4BB E4DCCB|BIC
+Playful sophisticated|Poolside|FFFFFF E2F4F2 15444B 15444B 38565A 006B78 FFFFFF FF8B71 CCE5E2|BIQ
+Dark editorial|Midnight Society|151C2A 222C3C 0D1320 F7F2E8 C7CEDA E0BD79 171D29 E0BD79 414C5D|CI
+Dark editorial|Espresso Noir|261E1B 382B25 191310 F9EFE5 D8C6B9 DAB997 261E1B DAB997 59463B|BIC
+Dark editorial|Night Garden|142B25 213D33 0D211A F3F2E6 C4D4C8 C7E4A2 142B25 C7E4A2 415B4F|BCIQ`;
+const palettes = raw.split('\n').map((r, id) => { const [family, name, hex, tags] = r.split('|'); return { id, family, name, colors: hex.split(' ').map(x => '#' + x), tags }; });
+const roles = ['Main background', 'Soft background', 'Dark background', 'Headings', 'Body text', 'Primary CTA', 'CTA text', 'Accent', 'Border'];
+const types = [{ name: 'Editorial', heading: 'Newsreader', weight: 300, body: 'DM Sans', line: 1.05, tracking: '-.04em', desc: 'Refined & expressive' }, { name: 'Modern', heading: 'Manrope', weight: 500, body: 'DM Sans', line: 1.1, tracking: '-.045em', desc: 'Clean & confident' }, { name: 'Approachable', heading: 'Plus Jakarta Sans', weight: 800, body: 'Plus Jakarta Sans', line: 1.12, tracking: '-.045em', desc: 'Bold & welcoming' }];
+const initial = { id: 3, type: 0, favorites: [], overrides: {}, preferences: [], notes: '', business: '', blueprint: 'consultation', mode: 'explore' };
+const colorsFor = (s, id) => s.overrides[id] || palettes[id].colors;
+function specification(value, profile={}, blueprint='quote') {
+    const s={...initial,...value};
+    const mode=['explore','existing','later'].includes(s.mode)?s.mode:'explore';
+    const spec={mode,business:profile.biz||'',blueprint,confirmed:!!s.confirmed,preferences:s.preferences,notes:s.notes};
+    if(mode==='explore') {
+        const p=palettes[s.id]||palettes[initial.id], t=types[s.type]||types[initial.type];
+        Object.assign(spec,{
+            palette:p.name,aesthetic:p.family,
+            typography:{...t,bodyWeight:400},
+            colors:Object.fromEntries(roles.map((r,i)=>[r,colorsFor(s,p.id)[i].toUpperCase()])),
+            favorites:s.favorites.filter(id=>palettes[id]).map(id=>({
+                name:palettes[id].name,
+                colors:Object.fromEntries(roles.map((r,i)=>[r,colorsFor(s,id)[i].toUpperCase()]))
+            }))
+        });
+    } else if(mode==='existing') {
+        spec.existingColors=profile.existingColors||'Not provided';
+        spec.existingFonts=profile.existingFonts||'Not provided';
     }
-  },[bpKey]);
-
-  const setPal=id=>setDesign(d=>({...d,paletteId:id}));
-  const setFont=id=>setDesign(d=>({...d,fontId:id}));
-
-  // Live preview card
-  const preview=<div style={{
-    background:selPal.bg,border:`1px solid ${selPal.accent}33`,borderRadius:16,
-    padding:'28px 32px',marginBottom:32,transition:'all 0.3s ease',
-    boxShadow:`0 2px 20px ${selPal.dark}10`,
-  }}>
-    <div style={{fontFamily:`'${selFont.eyebrow}', monospace`,fontSize:9.5,letterSpacing:'0.14em',textTransform:'uppercase',color:selPal.accent,marginBottom:10,transition:'all 0.3s'}}>{bpMeta.name.replace(' Blueprint','')} · Live Preview</div>
-    <div style={{fontFamily:`'${selFont.heading}', serif`,fontSize:26,fontWeight:700,color:selPal.dark,lineHeight:1.15,marginBottom:10,transition:'all 0.3s'}}>{
-      {quote:'Professional services, delivered right.', consultation:'Clarity and momentum, starting here.',
-       booking:'Book your appointment in seconds.', inquiry:'The work. The feeling. The story.',
-       shop:'Handcrafted with intention.'}[bpKey]||'Your website, your way.'
-    }</div>
-    <div style={{fontFamily:`'${selFont.body}', sans-serif`,fontSize:13.5,color:selPal.text,lineHeight:1.7,marginBottom:18,maxWidth:400,transition:'all 0.3s'}}>
-      Every detail of your site is designed around how your business actually converts visitors into clients — so it works while you focus on the work.
-    </div>
-    <div style={{display:'flex',alignItems:'center',gap:12,flexWrap:'wrap'}}>
-      <button style={{background:selPal.primary,color:selPal.bg,border:'none',borderRadius:9999,padding:'9px 20px',fontFamily:`'${selFont.body}', sans-serif`,fontSize:13,fontWeight:500,cursor:'default',transition:'all 0.3s'}}>{bpMeta.cta}</button>
-      <div style={{display:'flex',gap:6}}>
-        {[selPal.primary,selPal.bg,selPal.dark,selPal.text,selPal.accent].map((c,i)=>(
-          <div key={i} style={{width:18,height:18,borderRadius:'50%',background:c,border:`1px solid ${selPal.dark}20`,transition:'background 0.3s'}}/>
-        ))}
-      </div>
-    </div>
-    <div style={{marginTop:16,paddingTop:14,borderTop:`1px solid ${selPal.dark}10`,display:'flex',gap:16,flexWrap:'wrap'}}>
-      <span style={{fontFamily:`'${selFont.eyebrow}', monospace`,fontSize:9,color:selPal.accent,letterSpacing:'0.1em',textTransform:'uppercase'}}>Heading: {selFont.heading}</span>
-      <span style={{fontFamily:`'${selFont.eyebrow}', monospace`,fontSize:9,color:selPal.text,letterSpacing:'0.1em',textTransform:'uppercase'}}>Body: {selFont.body}</span>
-      <span style={{fontFamily:`'${selFont.eyebrow}', monospace`,fontSize:9,color:selPal.text,letterSpacing:'0.1em',textTransform:'uppercase'}}>Eyebrow: {selFont.eyebrow}</span>
-    </div>
-  </div>;
-
-  // Palette cards
-  const paletteCards=<div style={{marginBottom:32}}>
-    <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:6}}>Color palette</div>
-    <p style={{fontSize:13,color:'#625D59',marginBottom:14}}>Choose the palette that feels most like your brand — or the direction you want to grow into.</p>
-    <div style={{display:'grid',gridTemplateColumns:isMobile?'1fr':'repeat(3,1fr)',gap:12}}>
-      {dd.palettes.map(pal=>{
-        const isSel=design.paletteId===pal.id||((!design.paletteId)&&pal.id==='A');
-        return<div key={pal.id} onClick={()=>setPal(pal.id)} style={{
-          border:`2px solid ${isSel?bpMeta.color:'rgba(37,38,48,0.12)'}`,
-          borderRadius:16,padding:12,cursor:'pointer',background:isSel?`${bpMeta.color}06`:'#fff',
-          transition:'all 0.15s',
-        }}>
-          <div style={{display:'flex',gap:5,marginBottom:9}}>
-            {[pal.primary,pal.bg,pal.dark,pal.text,pal.accent].map((c,i)=>(
-              <div key={i} style={{flex:1,height:22,borderRadius:3,background:c,border:'1px solid rgba(0,0,0,0.06)'}}/>
-            ))}
-          </div>
-          <div style={{fontSize:12,fontWeight:500,color:'#252630',marginBottom:2}}>{pal.name}</div>
-          <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,color:'#625D59',letterSpacing:'0.04em'}}>{pal.vibe}</div>
-          {isSel&&<div style={{marginTop:6,fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,color:bpMeta.color,letterSpacing:'0.06em',textTransform:'uppercase'}}>✓ Selected</div>}
-        </div>;
-      })}
-    </div>
-  </div>;
-
-  // Font cards
-  const fontCards=<div style={{marginBottom:32}}>
-    <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:6}}>Font pairing</div>
-    <p style={{fontSize:13,color:'#625D59',marginBottom:14}}>All three options are curated for {bpMeta.industry}. See how each one feels in the preview above.</p>
-    <div style={{display:'grid',gridTemplateColumns:isMobile?'1fr':'repeat(3,1fr)',gap:12}}>
-      {dd.fonts.map(font=>{
-        const isSel=design.fontId===font.id||((!design.fontId)&&font.id==='A');
-        return<div key={font.id} onClick={()=>setFont(font.id)} style={{
-          border:`2px solid ${isSel?bpMeta.color:'rgba(37,38,48,0.12)'}`,
-          borderRadius:16,padding:14,cursor:'pointer',background:isSel?`${bpMeta.color}06`:'#fff',
-          transition:'all 0.15s',
-        }}>
-          <div style={{fontFamily:`'${font.eyebrow}', monospace`,fontSize:8.5,letterSpacing:'0.1em',textTransform:'uppercase',color:'#625D59',marginBottom:5}}>{font.eyebrow}</div>
-          <div style={{fontFamily:`'${font.heading}', serif`,fontSize:17,fontWeight:700,color:'#252630',lineHeight:1.2,marginBottom:5}}>{font.heading}</div>
-          <div style={{fontFamily:`'${font.body}', sans-serif`,fontSize:11.5,color:'#252630',lineHeight:1.5,marginBottom:8}}>Body text in {font.body}. Clear and readable.</div>
-          <div style={{fontSize:11,fontWeight:500,color:'#252630',marginBottom:1}}>{font.name}</div>
-          <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,color:'#625D59',letterSpacing:'0.03em'}}>{font.vibe}</div>
-          {isSel&&<div style={{marginTop:6,fontFamily:"'Google Sans Flex', sans-serif",fontSize:9,color:bpMeta.color,letterSpacing:'0.06em',textTransform:'uppercase'}}>✓ Selected</div>}
-        </div>;
-      })}
-    </div>
-  </div>;
-
-  return<div style={{flex:1,overflowY:'auto',padding:isMobile?'18px 16px 40px':'26px 34px 40px',background:'#FBF8F6'}}>
-    <div style={{fontFamily:"'Google Sans Flex', sans-serif",fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',color:'#A77518',marginBottom:6}}>Step 02 of 03</div>
-    <h1 style={{fontSize:26,fontWeight:400,color:'#252630',lineHeight:1.2,margin:'0 0 4px'}}>
-      <span style={{fontFamily:"'Google Sans Flex', sans-serif"}}>Design </span>
-      <span style={{fontFamily:"'Google Sans Flex', sans-serif",color:'#252630'}}>preferences</span>
-    </h1>
-    <p style={{fontSize:13,color:'#625D59',marginBottom:24,lineHeight:1.6}}>Choose a color palette and font pairing. The preview above updates live as you select. You can always change these — this just gives Victoria a strong starting point for your build.</p>
-    {preview}
-    {paletteCards}
-    {fontCards}
-    <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',paddingTop:8}}>
-      <button onClick={onBack} style={{background:'none',color:'#252630',border:'1px solid rgba(37,38,48,0.12)',borderRadius:9999,padding:'10px 24px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:13.5,cursor:'pointer'}}>← Back</button>
-      <button onClick={onNext} style={{background:bpMeta.color,color:'#fff',border:'none',borderRadius:9999,padding:'12px 28px',fontFamily:"'Google Sans Flex', sans-serif",fontSize:13.5,fontWeight:500,cursor:'pointer',display:'inline-flex',alignItems:'center',gap:6}}>
-        Start content intake →
-      </button>
-    </div>
-  </div>;
+    return spec;
+}
+const modeLabel=mode=>({explore:'Explore a new design direction',existing:'Keep existing brand',later:'Decide with Victoria'}[mode]||'Not provided');
+function designFields(value,profile,blueprint) {
+    const spec=specification(value,profile,blueprint);
+    const fields={
+        'Design direction':modeLabel(spec.mode),
+        'Design selection status':spec.confirmed?'Confirmed by client':'Not yet confirmed',
+        'Visual preferences':spec.preferences.join(', ')||'(none selected)',
+        'Design notes':spec.notes||'(not provided)'
+    };
+    if(spec.mode==='explore'){
+        fields['Color palette']=spec.palette;
+        fields['Palette aesthetic']=spec.aesthetic;
+        fields['Font pairing']=spec.typography.name+' — Heading: '+spec.typography.heading+' '+spec.typography.weight+' · Body: '+spec.typography.body+' '+spec.typography.bodyWeight;
+        fields['Color Studio color roles']=Object.entries(spec.colors).map(([role,hex])=>role+': '+hex).join('\n');
+        fields['Color Studio favorites']=spec.favorites.length?spec.favorites.map((f,i)=>(i+1)+'. '+f.name+' — '+Object.entries(f.colors).map(([r,v])=>r+': '+v).join(' | ')).join('\n'):'(none selected)';
+    } else if(spec.mode==='existing'){
+        fields['Color palette']='Use existing brand — '+spec.existingColors;
+        fields['Font pairing']='Use existing brand — '+spec.existingFonts;
+    } else {
+        fields['Color palette']='To be decided with Victoria';
+        fields['Font pairing']='To be decided with Victoria';
+    }
+    return fields;
+}
+function designSummary(value,profile,blueprint) {
+    return ['THE BLUEPRINT COLOR STUDIO — DESIGN DIRECTION','Business: '+(profile.biz||'Not provided'),'Blueprint: '+blueprint,'',...Object.entries(designFields(value,profile,blueprint)).map(([label,val])=>label+': '+val)].join('\n');
+}
+const actions = { consultation: 'Book a consultation', booking: 'Book an appointment', quote: 'Request a quote', inquiry: 'Send an inquiry', shop: 'Shop now', speaker: 'Inquire about booking' };
+const lum = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+const ratio = (a, b) => (Math.max(lum(a), lum(b)) + .05) / (Math.min(lum(a), lum(b)) + .05);
+const ink = h => ratio('#FFFFFF', h) > ratio('#000000', h) ? '#FFFFFF' : '#000000';
+const photo1 = 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85', photo2 = 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=85';
+function ColorStudio({ value, onChange, profile, blueprint, onNext, onBack }) {
+    const s = { ...initial, ...value, business: profile.biz||'', blueprint: blueprint||'quote' };
+    const update = p => onChange({ ...s, ...p, confirmed: p.confirmed===true });
+    const [family, setFamily] = useState('All'), [recommended, setRecommended] = useState(false), [short, setShort] = useState(false), [page, setPage] = useState(0), [mobile, setMobile] = useState(false), [status, setStatus] = useState('');
+    const tag = s.blueprint === 'consultation' ? 'C' : s.blueprint === 'booking' ? 'B' : s.blueprint === 'quote' ? 'Q' : 'I', list = palettes.filter(p => (family === 'All' || p.family === family) && (!recommended || p.tags.includes(tag)) && (!short || s.favorites.includes(p.id))).sort((a, b) => Number(b.tags.includes(tag)) - Number(a.tags.includes(tag)));
+    const pages = Math.max(1, Math.ceil(list.length / 6)), pg = Math.min(page, pages - 1);
+    const p = palettes[s.id], t = types[s.type], c = colorsFor(s, s.id), [bg, soft, dark, head, body, cta, ctat, accent, border] = c, di = ink(dark), sh = ratio(head, soft) >= 4.5 ? head : ink(soft), sb = ratio(body, soft) >= 4.5 ? body : ink(soft), eb = ratio(accent, dark) >= 3 ? accent : di;
+    const vars = { '--bg': bg, '--soft': soft, '--dark': dark, '--head': head, '--body': body, '--cta': cta, '--ctat': ctat, '--border': border, '--sh': sh, '--sb': sb, '--di': di, '--eb': eb, '--et': ink(eb), '--hf': `"${t.heading}",${s.type === 0 ? 'serif' : 'sans-serif'}`, '--bf': `"${t.body}",sans-serif`, '--hw': t.weight, '--lh': t.line, '--ls': t.tracking };
+    const action = actions[s.blueprint] || actions.inquiry, btn = (label, fn, active = false) => React.createElement("button", { type: "button", className: 'cs-btn ' + (active ? 'active' : ''), onClick: fn }, label);
+    const exportData = () => designSummary(s,profile,blueprint);
+    const download = () => { const url = URL.createObjectURL(new Blob([exportData()], { type: 'text/plain;charset=utf-8' })); const a = document.createElement('a'); a.href = url; a.download = 'blueprint-color-direction.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
+    return React.createElement("div", { className: "cs-root" },
+        React.createElement("section", { className: "cs-section" },
+            React.createElement("small", null, "The Blueprint Color Studio"),
+            React.createElement("h1", null, "Find a look that feels like you."),
+            React.createElement("p", null, "Choose a visual direction for your website, or keep your existing brand. Your choices are saved with your intake and sent to Victoria when you submit the guide."),
+            React.createElement("div", { className: "cs-row cs-mode" },
+                btn('Explore a new direction', () => update({ mode: 'explore' }), s.mode === 'explore'),
+                btn('Keep my existing brand', () => update({ mode: 'existing' }), s.mode === 'existing'),
+                btn('Decide with Victoria', () => update({ mode: 'later' }), s.mode === 'later'))),
+        s.mode === 'explore' && React.createElement("div", null,
+            React.createElement("section", { className: "cs-section" },
+                React.createElement("div", { className: "cs-row" },
+                    React.createElement("select", { "aria-label": "Aesthetic", value: family, onChange: e => { setFamily(e.target.value); setPage(0); } }, ['All', ...new Set(palettes.map(x => x.family))].map(x => React.createElement("option", { key: x, value: x }, x === 'All' ? 'All aesthetics' : x))),
+                    btn('Recommended for my Blueprint', () => { setRecommended(!recommended); setPage(0); }, recommended),
+                    btn(`♡ Favorites (${s.favorites.length})`, () => { setShort(!short); setPage(0); }, short)),
+                React.createElement("div", { className: "cs-row" },
+                    React.createElement("strong", null, "Explore color directions"),
+                    React.createElement("span", null,
+                        list.length,
+                        " directions")),
+                React.createElement("div", { className: "cs-grid" }, list.slice(pg * 6, pg * 6 + 6).map(x => { const a = colorsFor(s, x.id); return React.createElement("button", { type: "button", key: x.id, className: 'cs-tile ' + (s.id === x.id ? 'selected' : ''), onClick: () => update({ id: x.id }) },
+                    React.createElement("div", { className: "cs-mini", style: { background: a[0], color: a[3] } },
+                        React.createElement("div", { style: { flex: 2, padding: 10, font: '300 30px Newsreader,serif' } },
+                            "Aa.",
+                            React.createElement("div", { style: { height: 5, width: '50%', background: a[5], borderRadius: 5 } })),
+                        React.createElement("div", { style: { flex: 1, background: a[2], borderBottom: `12px solid ${a[7]}` } })),
+                    React.createElement("div", { className: "cs-swatches" }, [0, 1, 2, 5, 7].map(i => React.createElement("span", { key: i, style: { background: a[i] } }))),
+                    React.createElement("strong", null,
+                        x.name,
+                        " ",
+                        s.favorites.includes(x.id) && '♥'),
+                    React.createElement("div", { className: "cs-muted" }, x.family)); })),
+                !list.length && React.createElement("p", {className:"cs-empty"}, "No directions match these filters. Clear Favorites or change the aesthetic to browse more."),
+                list.length>0 && React.createElement("div", { className: "cs-pagination" },
+                    React.createElement("button", { type: "button", className: "cs-btn", disabled: !pg, onClick: () => setPage(pg - 1) }, "Previous"),
+                    pg + 1,
+                    " of ",
+                    pages,
+                    React.createElement("button", { type: "button", className: "cs-btn", disabled: pg === pages - 1, onClick: () => setPage(pg + 1) }, "Next"))),
+            React.createElement("section", { className: "cs-section" },
+                React.createElement("small", null, "Typography direction"),
+                React.createElement("h2", null, "Give your colors a voice."),
+                React.createElement("p", null, "Try any typography style with any color direction."),
+                React.createElement("div", { className: "cs-grid" }, types.map((x, i) => React.createElement("button", { type: "button", key: x.name, className: 'cs-tile ' + (s.type === i ? 'selected' : ''), onClick: () => update({ type: i }) },
+                    React.createElement("div", { style: { fontFamily: x.heading, fontWeight: x.weight, fontSize: 38 } }, "Aa."),
+                    React.createElement("strong", null, x.name),
+                    React.createElement("div", { className: "cs-muted" }, x.desc)))),
+                React.createElement("div", { className: "cs-row" },
+                    React.createElement("div", null,
+                        React.createElement("small", null, "Selected direction"),
+                        React.createElement("h2", null, p.name),
+                        React.createElement("span", null,
+                            p.family,
+                            " \u00B7 ",
+                            t.name)),
+                    btn(s.favorites.includes(s.id) ? '♥ Saved' : '♡ Save direction', () => { if (s.favorites.includes(s.id))
+                        update({ favorites: s.favorites.filter(x => x !== s.id) });
+                    else if (s.favorites.length < 3)
+                        update({ favorites: [...s.favorites, s.id] });
+                    else
+                        setStatus('Remove a favorite before adding another.'); })),
+                status==='Remove a favorite before adding another.' && React.createElement("p",{role:"status",className:"cs-muted"},status),
+                React.createElement("div", { className: "cs-row" },
+                    React.createElement("span", null, "Live website preview"),
+                    React.createElement("div", null,
+                        btn('Desktop', () => setMobile(false), !mobile),
+                        " ",
+                        btn('Mobile', () => setMobile(true), mobile))),
+                React.createElement("div", { className: "cs-preview" },
+                    React.createElement("div", { className: 'cs-site ' + (mobile ? 'mobile' : ''), style: vars },
+                        React.createElement("nav", null,
+                            React.createElement("strong", null, s.business || 'Forma.'),
+                            React.createElement("div", null,
+                                "About\u3000 Services\u3000 ",
+                                React.createElement("span", { className: "cs-action" }, action))),
+                        React.createElement("div", { className: "cs-hero" },
+                            React.createElement("div", null,
+                                React.createElement("small", null, "A thoughtful approach"),
+                                React.createElement("div", { className: "cs-headline" },
+                                    "Good work.",
+                                    React.createElement("br", null),
+                                    "Meaningful connections."),
+                                React.createElement("p", null, "Personalized services for people who value quality, care, and a more considered experience."),
+                                React.createElement("span", { className: "cs-action" },
+                                    action,
+                                    " \u2197")),
+                            React.createElement("img", { src: photo1, alt: "Illustrative workspace photograph", loading:"lazy" })),
+                        React.createElement("div", { className: "cs-services" },
+                            React.createElement("small", null, "What you can expect"),
+                            React.createElement("div", { className: "cs-subhead" }, "Care in every detail."),
+                            React.createElement("div", { className: "cs-servicegrid" }, ['Personal attention', 'Thoughtful solutions', 'A clear process'].map((x, i) => React.createElement("div", { key: x },
+                                React.createElement("div", { className: "cs-number" },
+                                    "0",
+                                    i + 1,
+                                    "."),
+                                React.createElement("strong", null, x),
+                                React.createElement("p", null, "Considered support for your individual needs."))))),
+                        React.createElement("div", { className: "cs-hero" },
+                            React.createElement("img", { src: photo2, alt: "Illustrative work-in-progress photograph", loading:"lazy" }),
+                            React.createElement("div", null,
+                                React.createElement("small", null, "The difference"),
+                                React.createElement("div", { className: "cs-subhead" }, "Designed around you."),
+                                React.createElement("p", null, "Every person and every project is different. Your experience should reflect that."),
+                                React.createElement("span", { style: { borderBottom: `2px solid ${accent}` } }, "Get to know us \u2197"))),
+                        React.createElement("div", { className: "cs-end" },
+                            React.createElement("small", null, "Your next step"),
+                            React.createElement("div", { className: "cs-headline" }, "Something good starts with a conversation."),
+                            React.createElement("p", null, "Tell us what you're looking for."),
+                            React.createElement("span", { className: "cs-action" },
+                                action,
+                                " \u2197")),
+                        React.createElement("footer", null,
+                            s.business || 'Forma.',
+                            " ",
+                            React.createElement("span", null, "Thoughtfully delivered.")))),
+                React.createElement("div", { className: "cs-swatches", style: { height: 40 } }, [0, 1, 2, 3, 5, 7].map(i => React.createElement("span", { key: i, style: { background: c[i] } }))),
+                React.createElement("p", { className: "cs-muted" }, "Illustrative preview. Final design and photography will be tailored to your business."))),
+        React.createElement("section", { className: "cs-section" },
+            React.createElement("small", null, "Make it personal"),
+            React.createElement("h2", null, "Your preferences."),
+            s.mode === 'existing' && React.createElement("p", null,
+                "Existing colors: ",
+                (profile === null || profile === void 0 ? void 0 : profile.existingColors) || 'Not provided',
+                React.createElement("br", null),
+                "Existing fonts: ",
+                (profile === null || profile === void 0 ? void 0 : profile.existingFonts) || 'Not provided',
+                React.createElement("br", null),
+                "You can edit these in Business Profile. Add any additional guidance below."),
+            s.mode === 'later' && React.createElement("p", null,"You can share a few visual preferences or notes with Victoria without choosing a palette or fonts today."),
+            React.createElement("div", { className: "cs-row" }, ['More understated', 'More colorful', 'Lighter', 'Darker', 'Warmer', 'Cooler', 'More luxurious', 'More approachable', 'Not sure yet'].map(x => React.createElement("span", { key: x }, btn(x, () => update({ preferences: s.preferences.includes(x) ? s.preferences.filter(v => v !== x) : x==='Not sure yet' ? [x] : [...s.preferences.filter(v=>v!=='Not sure yet'),x] }), s.preferences.includes(x))))),
+            React.createElement("label", null,
+                "Notes",
+                React.createElement("textarea", { value: s.notes, onChange: e => update({ notes: e.target.value }), placeholder: "Tell your designer what you like or would change." })),
+            s.mode === 'explore' && React.createElement("details", null,
+                React.createElement("summary", null, "Advanced color customization (optional)"),
+                React.createElement("div", { className: "cs-grid" }, c.map((v, i) => React.createElement("label", { key: i },
+                    React.createElement("input", { type: "color", value: v, onChange: e => update({ overrides: { ...s.overrides, [s.id]: c.map((x, j) => i === j ? e.target.value : x) } }) }),
+                    roles[i],
+                    React.createElement("br", null),
+                    v))),
+                btn('Reset original colors', () => { const o = { ...s.overrides }; delete o[s.id]; update({ overrides: o }); }),
+                React.createElement("h3", null, "Color contrast checks"),
+                [['Main heading', head, bg], ['Main body', body, bg], ['Alternate heading', sh, soft], ['Alternate body', sb, soft], ['Primary button', ctat, cta], ['Dark text', di, dark], ['Dark button', ink(eb), eb]].map(([n, a, b]) => React.createElement("div", { className: "cs-check", key: n },
+                    n,
+                    React.createElement("span", null,
+                        ratio(a, b).toFixed(2),
+                        ":1 \u00B7 ",
+                        ratio(a, b) >= 4.5 ? 'AA pass' : 'Needs review'))))),
+        React.createElement("section", { className: "cs-section" },
+            React.createElement("small", null, "Review your design direction"),
+            React.createElement("h2", null, "Ready to continue?"),
+            React.createElement("div", { className: "cs-summary" },
+                React.createElement("strong", null, modeLabel(s.mode)),
+                s.mode==='explore' ? React.createElement("div",null,
+                    React.createElement("p",null,p.name," · ",p.family," · ",t.name),
+                    React.createElement("div", {className:"cs-swatches",style:{height:24}},c.map((color,i)=>React.createElement("span",{key:i,style:{background:color},title:roles[i]+": "+color}))),
+                    React.createElement("p",{className:"cs-muted"},"Favorites: "+(s.favorites.map(i=>palettes[i].name).join(' · ')||'None saved')+" — your current selection is the primary direction."),
+                    s.favorites.length>0 && React.createElement("div",{className:"cs-row"},s.favorites.map(id=>React.createElement("button",{type:"button",key:id,className:"cs-btn",onClick:()=>{update({id});setStatus("Selected "+palettes[id].name+".");}},palettes[id].name)))
+                ) : s.mode==='existing' ? React.createElement("p",null,"Your existing brand colors and fonts will be included in the intake from your Business Profile.") : React.createElement("p",null,"No new color palette or font pairing will be submitted as selected. Victoria will receive your preferences and notes.")),
+            React.createElement("p", null, "Your design direction will be included automatically when you submit your completed intake. No separate email or upload is needed."),
+            React.createElement("div", { className: "cs-row" },
+                btn('Download a copy', download),
+                btn('Copy summary', async () => { try {
+                    await navigator.clipboard.writeText(exportData());
+                    setStatus('Summary copied.');
+                }
+                catch {
+                    setStatus('Clipboard unavailable. Download a copy instead.');
+                } })),
+            React.createElement("p", { role: "status" }, status),
+            React.createElement("div",{className:"cs-row cs-footer-actions"},
+                btn('← Back',onBack),
+                btn('Continue to content guide →',()=>{update({confirmed:true});onNext();},true))));
 }
 
+return { ColorStudio, designFields, specification, initial };
+})();
+const ColorStudio=ColorStudioModule.ColorStudio;
 
 /* ─── Tour Overlay ───────────────────────────────────────── */
 const TOUR_STOPS = [
@@ -2434,7 +2522,7 @@ function Intake({profile,details,driveUrl,bpMeta,pages,bpKey,tier,design,onGoToP
           <button className="tpc-menu-link" onClick={()=>{setMobileNav(false);onGoToDetails();}}>Business Details</button>
           <button className="tpc-menu-link" onClick={()=>{setMobileNav(false);onGoToLearning();}}>AI Learning Prompt</button>
         </>}
-        <button className="tpc-menu-link" onClick={()=>{setMobileNav(false);onGoToDesign();}}>Design Preferences</button>
+        <button className="tpc-menu-link" onClick={()=>{setMobileNav(false);onGoToDesign();}}>The Color Studio</button>
         <div className="tpc-menu-group-label">Website content</div>
         {pages.map(pg=>{
           const first=ALL.findIndex(s=>s.page.id===pg.id);
@@ -2467,7 +2555,7 @@ function Intake({profile,details,driveUrl,bpMeta,pages,bpKey,tier,design,onGoToP
           <button onClick={onGoToDesign} style={{display:'flex',alignItems:'center',gap:6,background:'none',border:'none',padding:'4px 6px 4px 0',cursor:'pointer',color:'#C5C5CD',fontFamily:"'Google Sans Flex', sans-serif",fontSize:11,width:'100%',textAlign:'left',transition:'color 0.15s'}}
             onMouseEnter={e=>e.currentTarget.style.color='rgba(255,255,255,0.7)'}
             onMouseLeave={e=>e.currentTarget.style.color='#C5C5CD'}>
-            <span style={{fontSize:9}}>←</span> Design Preferences
+            <span style={{fontSize:9}}>←</span> The Color Studio
           </button>
         </div>
         {pages.map(pg=>{
@@ -2544,7 +2632,8 @@ export default function App(){
   const[screen,setScreen]=useState('landing');
   const[profile,setProfile]=useState({});
   const[details,setDetails]=useState({});
-  const[design,setDesign]=useState({paletteId:'A',fontId:'A'});
+  const[design,setDesign]=useState(()=>({...ColorStudioModule.initial}));
+  const[designFromIntake,setDesignFromIntake]=useState(false);
   // Keep content answers and current section alive when navigating to profile, details or design.
   const[step,setStep]=useState(0);
   const[data,setData]=useState({});
@@ -2575,9 +2664,9 @@ export default function App(){
       {screen==='landing'&&<LandingPage onStart={()=>setScreen('profile')} driveUrl={driveUrl} bpMeta={bpMeta} tier={tier} onGenerator={()=>setScreen('generator')}/>}
       {screen==='profile'&&<><Header/><div style={{flex:1,overflowY:'auto'}}><ProfileStep profile={profile} setProfile={setProfile} onNext={()=>setScreen(ACTIVE_BLUEPRINTS.includes(bpKey)?'details':'learning')} bpMeta={bpMeta}/></div></>}
       {screen==='details'&&<><Header/><BusinessDetailsStep details={details} setDetails={setDetails} bpKey={bpKey} onBack={()=>setScreen('profile')} onNext={()=>setScreen('learning')}/></>}
-      {screen==='learning'&&<><Header/><LearningStep profile={profile} details={details} bpKey={bpKey} tier={tier} bpMeta={bpMeta} onBack={()=>setScreen(ACTIVE_BLUEPRINTS.includes(bpKey)?'details':'profile')} onNext={()=>setScreen('design')}/></>}
-      {screen==='design'&&<><Header/><div style={{flex:1,overflowY:'auto',display:'flex',flexDirection:'column'}}><DesignStep bpKey={bpKey} bpMeta={bpMeta} design={design} setDesign={setDesign} onNext={()=>setScreen('intake')} onBack={()=>setScreen('profile')}/></div></>}
-      {screen==='intake'&&<Intake profile={profile} details={details} driveUrl={driveUrl} bpMeta={bpMeta} pages={pages} bpKey={bpKey} tier={tier} design={design} onGoToProfile={()=>setScreen('profile')} onGoToDetails={()=>setScreen('details')} onGoToLearning={()=>setScreen('learning')} onGoToDesign={()=>setScreen('design')} step={step} setStep={setStep} data={data} setData={setData} done={done} setDone={setDone}/>}
+      {screen==='learning'&&<><Header/><LearningStep profile={profile} details={details} bpKey={bpKey} tier={tier} bpMeta={bpMeta} onBack={()=>setScreen(ACTIVE_BLUEPRINTS.includes(bpKey)?'details':'profile')} onNext={()=>{setDesignFromIntake(false);setScreen('design');}}/></>}
+      {screen==='design'&&<><Header/><style>{COLOR_STUDIO_CSS}</style><div style={{flex:1,minHeight:0,overflowY:'auto',overflowX:'hidden'}}><ColorStudio value={design} onChange={setDesign} profile={profile} blueprint={bpKey} onNext={()=>setScreen('intake')} onBack={()=>setScreen(designFromIntake?'intake':'learning')}/></div></>}
+      {screen==='intake'&&<Intake profile={profile} details={details} driveUrl={driveUrl} bpMeta={bpMeta} pages={pages} bpKey={bpKey} tier={tier} design={design} onGoToProfile={()=>setScreen('profile')} onGoToDetails={()=>setScreen('details')} onGoToLearning={()=>setScreen('learning')} onGoToDesign={()=>{setDesignFromIntake(true);setScreen('design');}} step={step} setStep={setStep} data={data} setData={setData} done={done} setDone={setDone}/>}
     </div>
   </>;
 }
